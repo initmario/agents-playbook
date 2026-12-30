@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 600 382" role="img" aria-label="Los puntos de control de una curva se superponen a la referencia y se convierten en una interfaz.">
+  <defs>
+    <path id="spline" d="M22 119C42 15 128 164 175 42"/>
+    <pattern id="pixel" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 9V0H9" stroke-width=".7" opacity=".45"/>
+    </pattern>
+  </defs>
+  <g data-move="0 -85">
+    <path d="M132 270v8l197 88 141-69v-9" class="side"/>
+    <g transform="matrix(1 .45 -1 .49 273 201)">
+      <rect width="197" height="141" rx="5" class="surface"/>
+      <rect width="197" height="21" rx="4" class="wash"/>
+      <circle cx="11" cy="11" r="3" class="ink"/><circle cx="22" cy="11" r="3"/><circle cx="33" cy="11" r="3"/>
+      <rect x="12" y="31" width="173" height="98" rx="3" fill="url(#pixel)"/>
+      <path d="M22 119C42 15 128 164 175 42V119Z" class="side"/>
+      <use href="#spline" stroke-width="3.5"/>
+    </g>
+  </g>
+  <path class="guide" d="M132 89v181m197-92v180m141-251v181" data-fade="" data-range=".85 0"/>
+  <g data-move="0 94">
+    <g transform="matrix(1 .45 -1 .49 273 20)">
+      <rect width="197" height="141" rx="1" class="surface"/>
+      <rect width="197" height="141" fill="url(#pixel)"/>
+      <use href="#spline" stroke-width="3"/>
+      <path d="M22 119 42 15M175 42l-47 122"/>
+      <circle cx="42" cy="15" r="5" class="surface"/><circle cx="128" cy="164" r="5" class="surface"/>
+      <path d="M16 113h12v12H16zM169 36h12v12h-12Z" class="ink"/>
+      <path d="M-4-4h8v8h-8zM193-4h8v8h-8zM-4 137h8v8h-8zM193 137h8v8h-8z" class="wash"/>
+    </g>
+  </g>
+  <g data-move="-40 112">
+    <path d="M446 64l14 64 14-16 15 26 13-8-16-25 21-5Z" class="deep"/>
+    <path d="M446 58l14 64 14-16 15 26 13-8-16-25 21-5Z" class="surface"/>
+    <path d="M451 63l-35-24m24 19-24-19 10 1m-10-1 4 9" class="guide"/>
+  </g>
+  <g data-fade="" data-range=".5 0">
+    <text class="label" x="39" y="147">VECTOR</text><path d="M115 142h69l-6-3m6 3-6 3"/>
+    <text class="label" x="446" y="348">PÍXEL</text><path d="M431 343h-49l6 3m-6-3 6-3"/>
+  </g>
+</svg>
