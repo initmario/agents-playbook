@@ -124,3 +124,32 @@
     render();
   }
 })();
+
+// A fixed answer passes the first case. The next input exposes it.
+(() => {
+  const demo = document.querySelector(".proof");
+  if (!demo) return;
+  const run = demo.querySelector("[data-run]");
+  const version = demo.querySelector("[data-version]");
+  const screen = demo.querySelector("[data-screen]");
+  const message = demo.querySelector("p");
+  let fixed = true;
+  let attempt = 0;
+  function render() {
+    const a = attempt === 2 ? 7 : 2;
+    const result = fixed ? 5 : a + 3;
+    const label = fixed ? "A" : "B";
+    const conclusion = !attempt ? "El agente dice «ya está»."
+      : attempt === 1 ? "2 + 3 da 5. Cambia la entrada."
+      : fixed ? "7 + 3 da 5. ¡Devuelve siempre 5!"
+      : "7 + 3 da 10. Pasó los dos casos.";
+    screen.textContent = attempt ? result : "";
+    demo.querySelector("[data-shell]").style.opacity = attempt ? 0 : 1;
+    demo.dataset.attempt = attempt;
+    message.textContent = `0${attempt + 1} · Versión ${label} · ${conclusion}`;
+    run.textContent = ["Probar 2 + 3 →", "Probar 7 + 3 →", "Reiniciar ↺"][attempt];
+  }
+  run.addEventListener("click", () => { attempt = (attempt + 1) % 3; render(); });
+  version.addEventListener("click", () => { fixed = !fixed; render(); });
+  render();
+})();

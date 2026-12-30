@@ -5,21 +5,16 @@ from pathlib import Path
 
 ART = Path(__file__).resolve().parent / "illustrations"
 
-def drawing(name: str, action: str) -> str:
-    svg = (ART / f"{name}.svg").read_text(encoding="utf-8").strip()
-    return (
-        f'<button type="button" class="stage drawing" aria-label="{escape(action)}">'
-        f'{svg}</button>'
-    )
-
-
-def section_intro(title: str, lead: str, illustration: str = "") -> str:
-    return (
-        '<div class="intro">'
-        f'<h2>{escape(title)}</h2>'
-        f'<p class="section-lead">{lead}</p>'
-        f'{illustration}</div>'
-    )
+def hero() -> str:
+    svg = (ART / "ciclo.svg").read_text(encoding="utf-8")
+    return f"""<div class="proof" role="group" aria-label="Comprueba una suma">
+        <div class="hero-art"><div class="drawing">{svg}</div></div>
+        <div class="run">
+          <button type="button" data-run>Probar 2 + 3 <span aria-hidden="true">→</span></button>
+          <button type="button" data-version>Cambiar versión</button>
+        </div>
+        <p aria-live="polite">01 · Versión A · El agente dice «ya está».</p>
+      </div>"""
 
 
 def switch(label: str, checked: bool = True) -> str:

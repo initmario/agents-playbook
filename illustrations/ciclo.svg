@@ -96,7 +96,8 @@
     <g transform="matrix(1 .41 0 1 197 61)">
       <rect x="0" y="0" width="92" height="53" rx="6" class="side"/>
       <rect x="4" y="4" width="84" height="45" rx="5" class="ink"/>
-      <path d="M30 18l10 9-10 9m17-1h15" stroke="var(--paper)" stroke-linecap="square" stroke-width="4.5"/>
+      <path data-shell="" d="M30 18l10 9-10 9m17-1h15" stroke="var(--paper)" stroke-linecap="square" stroke-width="4.5"/>
+      <text data-screen="" x="46" y="37" text-anchor="middle" fill="var(--paper)" stroke="none" font-family="monospace" font-size="32"></text>
       <path d="M104 5h10m-10 4h10m-10 4h10m-10 4h10m-10 4h10m-10 4h10" class="fine"/>
       <circle cx="109" cy="42" r="6" class="wash"/><circle cx="109" cy="42" r="3" class="ink"/>
     </g>

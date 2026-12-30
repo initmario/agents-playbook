@@ -8,6 +8,7 @@ from pathlib import Path
 
 from principles import section_html
 import workshop as w
+from illustrations import hero
 from workshop import REFS
 
 from sources import source as src, must_contain, sources_html
@@ -990,17 +991,22 @@ def build() -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo construir con agentes de IA</title>
   <meta name="description" content="Guía práctica en español para construir software con agentes de IA: prompts, comandos y listas de revisión con enlace a la fuente.">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="simulators.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="guide">
   <a class="skip" href="#empieza">Saltar al contenido</a>
-  <header class="hero">
-    <div class="wrap">
+  <header>
+    <div class="wrap theme-bar"><p class="kicker"><img src="favicon.svg" width="29" height="30" alt="">Taller de Mario · 30 días</p><div class="theme-picker"></div></div>
+    <div class="wrap hero">
       <!-- ilustracion: Aprender a verificar. Sin una prueba el agente solo declara éxito, con ella el fallo se reproduce. Interacción sugerida, cambia la versión y corre el caso. -->
-      <p class="kicker">Taller de Mario · 30 días</p>
-      <h1>Cómo construir con agentes de IA</h1>
+      <div class="cover">
+      <h1>Cómo construir con <em>agentes de IA</em></h1>
       <p class="lede">Elige un proyecto, intenta romper la solución y guarda la prueba para mañana.</p>
+      </div>
+      {hero()}
     </div>
   </header>
   {nav}
@@ -1015,6 +1021,10 @@ def build() -> str:
     </div>
   </footer>
   <script src="app.js"></script>
+  <script src="simulations/workshop.js"></script>
+  <script src="simulations/practices.js"></script>
+  <script src="simulations/guide.js"></script>
+  <script src="simulators.js"></script>
 </body>
 </html>
 """

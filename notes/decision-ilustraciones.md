@@ -129,3 +129,4 @@ Estas escenas comparten piezas como los folios, el reloj y la caja, y cambian el
 - **28.** Un mapa con una pista menos deja ver dónde se atasca el relevo.
 - **29.** Dos cajas con folios distintos protegen el caso anterior al corregir el nuevo.
 - **30.** Una lista se enfrenta a un ejemplo reservado para decidir si ahorra pasos.
+- **Lector.** Un carril de mensajes permite saltar del inicio del hilo a la respuesta citada por su ID y comparar el texto de ambos.
