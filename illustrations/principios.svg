@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 382" class="blueprint" role="img" aria-label="Una brújula alinea su aguja con una referencia estable aunque cambie la dirección de partida.">
+  <defs>
+    <g id="rose">
+      <circle r="125" fill="var(--paper)"/><circle r="117"/><circle r="110" fill="var(--wash)"/>
+      <circle r="101" stroke-linecap="butt" stroke-dasharray="1 7.81" stroke-width="11"/><circle r="94"/>
+      <circle r="88" stroke-linecap="butt" stroke-dasharray="2 21" stroke-width="12"/>
+      <circle r="74" fill="var(--paper)"/>
+      <path d="M0-74 12-25 53-53 25-12 74 0 25 12 53 53 12 25 0 74-12 25-53 53-25 12-74 0-25-12-53-53-12-25Z" fill="var(--side)"/>
+      <path d="M0-74V74M-74 0H74M-53-53 53 53M53-53-53 53" stroke-width=".85"/>
+      <circle r="24" fill="var(--paper)"/><circle r="14" fill="var(--side)"/><circle r="5" fill="currentColor" stroke="none"/>
+    </g>
+    <g id="ring">
+      <path d="M166 0a134 62 0 1 0 268 0 134 62 0 1 0-268 0M176 0a124 56 0 1 1 248 0 124 56 0 1 1-248 0" fill-rule="evenodd" fill="var(--wash)"/>
+    </g>
+  </defs>
+  <g data-move="0 -64">
+    <path d="M166 266v29a134 63 0 0 0 268 0v-29" class="side"/>
+    <path d="M166 286a134 63 0 0 0 268 0M166 291a134 63 0 0 0 268 0" class="fine"/>
+    <path d="M411 240l28-13 19 11-26 13z" class="surface"/>
+    <path d="M458 238v13l-26 13v-13z" class="side"/>
+    <ellipse cx="464" cy="227" rx="32" ry="16" stroke-width="6"/>
+    <ellipse cx="300" cy="266" rx="134" ry="63" class="wash"/>
+    <use href="#rose" transform="translate(300 266) scale(1 .47)"/>
+  </g>
+  <g class="guide" data-fade="" data-range=".9 0"><path d="M166 84v180M434 84v180M300 77v179"/></g>
+  <g data-move="0 27">
+    <path d="M193 209l104-67 110-9-104 67Z" class="surface"/>
+    <path d="M193 209l107-38 3 29z" class="side"/>
+    <path d="M297 142l110-9-104 67-3-29z" class="ink"/>
+    <path d="M300 171l107-38" stroke="var(--paper)"/>
+    <ellipse cx="300" cy="171" rx="16" ry="8" class="wash"/>
+    <ellipse cx="300" cy="169" rx="8" ry="4" class="side"/>
+  </g>
+  <g data-move="0 115">
+    <path d="M166 77v8a134 62 0 0 0 268 0v-8a134 62 0 0 1-268 0Z" class="side"/>
+    <use href="#ring" y="77"/>
+    <path d="M296 21l4 9 4-9M296 133l4-9 4 9M177 75l12 2-12 2M423 75l-12 2 12 2" class="ink"/>
+    <path d="M289 34 202 76m68-19-56 27m137-43-98 48" class="fine"/>
+  </g>
+  <g data-fade="" data-range=".4 0">
+    <text x="22" y="84" class="label">REFERENCIA</text>
+    <path d="M125 79h33l-6-3m6 3-6 3"/>
+    <text x="469" y="135" class="label">CRITERIO</text>
+    <path d="M457 130h-40l6 3m-6-3 6-3"/>
+  </g>
+</svg>

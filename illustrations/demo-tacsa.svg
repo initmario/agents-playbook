@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 520 270" role="img" aria-label="Diez puestos de almacén se ocupan con cada recepción. Puedes distinguir las cajas duplicadas por el folio.">
+  <defs>
+    <g id="crate">
+      <path d="M0 0l31-15L69 3 38 19Z" fill="var(--wash)"/>
+      <path d="M0 0v41l38 19V19Z" fill="var(--paper)"/>
+      <path d="M38 19v41l31-16V3Z" fill="var(--side)"/>
+      <path d="M12-6 50 13v14l8-4V9L20-10Z" fill="currentColor"/>
+      <path d="M7 30l21 10m-21-4 16 8"/>
+    </g>
+  </defs>
+  <path d="M17 113l123-62 364 102-123 63z" class="wash"/>
+  <path d="M17 113v9l364 103 123-63v-9l-123 63z" class="side"/>
+  <g data-part="stock"></g>
+  <text x="260" y="251" text-anchor="middle" data-text="count">0 DE 10 CAJAS</text>
+  <text x="486" y="45" text-anchor="end" data-text="folio">R1 · 4 CAJAS</text>
+</svg>

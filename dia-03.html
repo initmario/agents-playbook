@@ -4,17 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Día 03 — Prepara una ruta de verificación</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="simulators.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <div class="theme-bar"><nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav><div class="theme-picker"></div></div>
     <!-- ilustracion: Prepara una ruta de verificación. Sin la práctica, se instala sin saber qué falta. Con ella, identificas la dependencia. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 03 — Prepara una ruta de verificación</h1>
     <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
     <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Dobla la esquina de la plaza.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Simula un envío fallido.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Simula el doble toque en Cobrar.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Registra dos veces el folio R1.</p>
     <p>Una skill reúne instrucciones reutilizables. Si ya usas pstack, revisa primero si tienes una para abrir la app.</p>
+    <div class="micro" role="group" aria-label="La sesión no consigue abrir el simulador.">
+      <div class="decision"><span>01 / 03</span> La sesión no consigue abrir el simulador.</div>
+      <svg class="blueprint routes" viewBox="0 0 520 140" aria-hidden="true">
+        <path d="M202 57h-57l8-6m-8 6 8 6M318 57h57l-8-6m8 6-8 6" class="guide"/>
+        <g class="branch node-0" transform="translate(38 13)">
+          <use href="#pieza-enchufe"/>
+          <text x="48" y="111" text-anchor="middle">1 falta</text>
+        </g><g class="branch node-1" transform="translate(212 13)">
+          <use href="#pieza-pantalla"/>
+          <text x="48" y="111" text-anchor="middle">Error</text>
+        </g><g class="branch node-2" transform="translate(386 13)">
+          <use href="#pieza-caja"/>
+          <text x="48" y="111" text-anchor="middle">3 extras</text>
+        </g>
+        <circle cx="260" cy="56" r="6" class="traveler ink"/>
+      </svg>
+      <div class="paths">
+        <button type="button" data-option="0" aria-pressed="false">Repetir el arranque</button>
+        <button type="button" data-option="2" aria-pressed="false">Instalar un paquete</button>
+      </div>
+      <div class="consequence" aria-live="polite">
+        <p>Elige una acción y predice qué pasará.</p>
+        <p hidden>El primer error identifica la conexión que falta. Solo hay que resolver esa dependencia.</p>
+        <p hidden>El error persiste tras añadir tres herramientas.</p>
+      </div>
+      <button class="reveal" type="button" hidden>Ver resultado →</button>
+    </div>
     <h2>Pedido para el chat</h2>
     <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
     <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
@@ -33,6 +62,29 @@
     <button>Guardar avance</button> <output aria-live="polite"></output></form>
     <details><summary>Nota opcional para X</summary><p>¿Qué faltaba para arrancar la app sin pedir ayuda? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-02.html">← Día 2</a>3 de 30<a href="dia-04.html">Día 4 →</a></nav>
   </main>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <!-- Cada pieza ocupa 96 × 84. Las caras reciben el color de la lámina que las usa. -->
+    <g id="pieza-caja">
+      <path d="M7 22l41-19 41 19-41 20Z" fill="var(--wash)"/><path d="M7 22v39l41 20V42Z" fill="var(--paper)"/>
+      <path d="M48 42l41-20v39L48 81Z" fill="var(--side)"/><path d="M22 15l41 20v13l10-5V30L32 10Z" fill="currentColor"/>
+      <path d="M14 43l23 11v14L14 57Zm5 7 11 5m-11-1 6 3"/>
+    </g>
+    <g id="pieza-pantalla">
+      <path d="M20 7h72v52l-8 6H11V13Z" fill="var(--side)"/><path d="M11 13h73v52H11Zm27 52v8l-12 6h45l-10-6v-8Z" fill="var(--paper)"/>
+      <path d="M18 21h59v33H18Z" fill="currentColor"/><path d="M29 30l8 7-8 7m16-1h15" stroke="var(--paper)" stroke-width="3"/>
+      <path d="M84 13l8-6M36 74h24M23 60h8m5 0h4"/>
+    </g>
+    <g id="pieza-enchufe">
+      <path d="M12 75q0-16 12-22l17-9M49 21 74 8M69 32l22-12" stroke-width="6"/>
+      <path d="M18 35l28-17 35 17-3 12-29 17-31-16Z" fill="var(--side)"/><path d="M18 35l28-17 35 17-31 16Z" fill="var(--paper)"/>
+      <path d="M50 51v13M28 37l28-15m-20 19 28-15m-20 19 28-15"/>
+    </g>
+  </defs>
+</svg>
+
   <script src="app.js"></script>
+  <script src="challenges.js"></script>
+
 </body>
 </html>

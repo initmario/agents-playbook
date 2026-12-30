@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 600 382" role="img" aria-label="La lupa recorre el código y aísla un cambio de dos líneas para su revisión.">
+  <defs>
+    <g id="listing">
+      <path d="M0 0h41m-31 10h89M10 20h65m-55 10h105M10 40h51M0 50h20"/>
+      <path d="M-15 0h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6m-6 10h6" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <path class="side" d="M104 205v8l165 88 221-111v-8"/>
+  <g transform="matrix(1 .53 -1 .5 325 95)">
+    <rect width="165" height="221" rx="4" class="surface"/>
+    <rect x="7" y="7" width="151" height="207" rx="2" class="wash"/>
+    <rect x="8" y="8" width="149" height="18" class="side"/>
+    <path d="M17 17h23" stroke-dasharray="4 4" stroke-width="4"/>
+    <path d="M52 17h77M30 26v188" class="fine"/>
+    <g transform="translate(37 36)">
+      <use href="#listing"/>
+      <path d="M-20 60h133v24H-20z" class="side"/>
+      <path d="M-19 73h133M-14 66h6m-6 13h6m-3-3v6M0 66h89M0 79h74"/>
+      <use href="#listing" y="94"/>
+      <path d="M-14 157h6m-6 10h6M0 157h64m-53 10h84"/>
+    </g>
+  </g>
+  <path class="guide" d="M222 110v62m183-58v91" data-fade="" data-range=".8 0"/>
+  <g data-move="-16 89">
+    <path d="M217 98v16a99 51 0 0 0 198 0V98" class="side"/>
+    <ellipse cx="316" cy="98" rx="99" ry="51" class="wash"/>
+    <ellipse cx="316" cy="98" rx="90" ry="45" class="deep"/>
+    <ellipse cx="316" cy="102" rx="86" ry="40" class="surface"/>
+    <g transform="matrix(1 .53 -1 .5 304 67)" stroke-width="2.4">
+      <path d="M9-5h46m-50 45h36M-15 6H-5M-15 26H-5m-5-5v10"/>
+      <path d="M0 6h73m-73 20h53" stroke-width="5"/>
+    </g>
+    <path class="fine" d="M243 106l56-27m-53 31 39-18"/>
+    <path d="M384 145q12-21 21-17l33 17-18 18Z" class="wash"/>
+    <path class="ink" d="M420 163q-2-21 18-23l94 47q10 17-16 26Z"/>
+    <path d="M434 169q0-14 16-21m58 60q1-15 16-22" stroke="var(--paper)"/>
+  </g>
+  <g data-fade="" data-range=".55 0">
+    <text class="label" x="89" y="100">PESO</text><path d="M140 95h66l-6-3m6 3-6 3"/>
+    <text class="label" x="363" y="288">FOTOS</text><path d="M351 283h-30l8-4m-8 4 8 4"/>
+  </g>
+<g transform="translate(135 325)"><g data-part="photo0"><rect x="0" width="48" height="34" rx="3" class="surface"/><path d="M4 28l14-17 11 12 6-4 9 9Z" class="side"/></g><g data-part="photo1"><rect x="64" width="48" height="34" rx="3" class="surface"/><path d="M68 28l14-17 11 12 6-4 9 9Z" class="side"/></g><g data-part="photo2"><rect x="128" width="48" height="34" rx="3" class="surface"/><path d="M132 28l14-17 11 12 6-4 9 9Z" class="side"/></g><g data-part="photo3"><rect x="192" width="48" height="34" rx="3" class="surface"/><path d="M196 28l14-17 11 12 6-4 9 9Z" class="side"/></g></g>
+</svg>

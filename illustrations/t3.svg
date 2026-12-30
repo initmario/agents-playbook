@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 600 382" role="img" aria-label="Un paquete sale de la terminal local y llega a un servidor remoto que confirma la conexión.">
+  <defs>
+    <g id="rack">
+      <path d="M0 0l83-42 110 53-83 42z" fill="var(--wash)"/>
+      <path d="M0 0v45l110 53V53z" fill="var(--paper)"/>
+      <path d="M110 53v45l83-42V11z" fill="var(--side)"/>
+      <g transform="matrix(1 .48 0 1 7 11)">
+        <rect width="95" height="28" rx="2"/>
+        <path d="M7 14h57" stroke-linecap="butt" stroke-width="16" stroke-dasharray="2 3"/>
+        <circle cx="82" cy="14" r="5" fill="var(--side)"/>
+        <circle cx="82" cy="14" r="2" fill="currentColor"/>
+      </g>
+      <path d="M125 62l54-27" stroke-dasharray="1 4" stroke-width="19" stroke-linecap="butt"/>
+    </g>
+  </defs>
+  <g transform="translate(335 85)">
+    <use href="#rack" y="92"/><use href="#rack" y="46"/><use href="#rack"/>
+    <path d="M34 5l52-26m-43 30 52-26M52 13l52-26M61 17l52-26" class="fine"/>
+    <g data-part="correct">
+      <path d="M24-36l31 18 40-42" stroke-width="8"/>
+    </g>
+  </g>
+  <path data-part="wrong" d="M382 25l42 42m0-42-42 42" stroke-width="8"/>
+  <path class="guide" d="M229 198l128-65"/>
+  <g data-part="transfer">
+    <path d="M230 179l20-10 20 10-20 10z" class="surface"/>
+    <path d="M230 179v21l20 10v-21z" class="side"/>
+    <path d="M250 189v21l20-10v-21z" class="ink"/>
+  </g>
+  <g transform="translate(72 230)">
+    <path d="M0 50v9l150 72 116-59v-9z" class="deep"/>
+    <path d="M0 50l150 72 116-59-150-72z" class="wash"/>
+    <g transform="matrix(1 .48 -1 .51 118 3)">
+      <rect width="136" height="54" rx="3" class="surface"/>
+      <path d="M6 9h124M6 21h124M6 33h124M6 45h124" stroke-width="8" stroke-linecap="butt" stroke-dasharray="7 3"/>
+      <rect x="40" y="63" width="55" height="29" rx="2"/>
+    </g>
+    <path d="M116-9l-13-98 6-3 149 71 8 102-6 3Z" class="side"/>
+    <g transform="matrix(1 .48 .1 1 103 -107)">
+      <rect width="148" height="100" rx="5" class="wash"/>
+      <rect x="6" y="6" width="136" height="86" rx="2" class="surface"/>
+      <path d="M17 23l6 5-6 5m10 0h7m8-5h68M18 45h75m-75 9h47m-47 9h111" stroke-width="2"/>
+      <rect x="17" y="71" width="8" height="12" class="ink"/>
+      <path d="M65 84h60" stroke-width="5" data-fade="" data-range=".8 1"/>
+    </g>
+  </g>
+  <g class="label"><text x="57" y="107">LOCAL</text><text x="419" y="321">REMOTO</text></g>
+  <path d="M122 102h27l21 16-3-7m3 7-8-1M406 315h-29v-48l-3 6m3-6 3 6"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 520 275" role="img" aria-label="Tres fichas de dominó transmiten un caso de prueba, su resultado y las instrucciones para repetirlo.">
+  <defs>
+    <g id="relay-tile">
+      <path d="M0 0l22-11 71 34-22 11Z" fill="var(--wash)"/>
+      <path d="M0 0l71 34v123L0 123Z" fill="var(--paper)"/>
+      <path d="M71 34l22-11v123l-22 11Z" fill="var(--side)"/>
+      <path d="M0 62l71 34m0 0 22-11M6 10l59 28v108L6 118Z"/>
+      <path d="M12 87l27 13m-27-4 40 19m-40-10 34 16" class="fine"/>
+    </g>
+  </defs>
+  <path class="guide" d="M67 214l75-36h299M43 229h422l35-17"/>
+  <g data-part="last"><use href="#relay-tile" x="368" y="52"/>
+    <path d="M381 85l38 18v25l-38-18zm0 0 19 25 19-7"/>
+  </g>
+  <g data-part="middle"><use href="#relay-tile" x="210" y="52"/>
+    <path d="M227 91l35 17m-35-7 35 17" stroke-width="4"/>
+  </g>
+  <g data-part="first"><use href="#relay-tile" x="52" y="52"/>
+    <path d="M76 87v30l25-3Z" class="ink"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="98" y="258">01 PROBAR</text><text x="255" y="258">02 ANOTAR</text><text x="414" y="258">03 PASAR</text>
+    <text data-text="result" x="260" y="25">?</text>
+  </g>
+</svg>

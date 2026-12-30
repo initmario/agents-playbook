@@ -4,17 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Día 26 — Pon una meta que se pueda medir</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="simulators.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <div class="theme-bar"><nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav><div class="theme-picker"></div></div>
     <!-- ilustracion: Pon una meta que se pueda medir. Sin la práctica, solo importa la velocidad. Con ella, también se cuentan errores. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 26 — Pon una meta que se pueda medir</h1>
     <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
     <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Guarda y recupera la posición del jugador.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Repite el envío sin crear dos solicitudes.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Compara el ticket con el registro de cargos.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Repite un lote con dos entregas distintas de cuatro cajas.</p>
     <p>Los 500 ms del ejemplo pertenecen a ese pedido. Elige tu propio objetivo y protege otra métrica.</p>
+    <div class="micro" role="group" aria-label="Una optimización baja de 5 a 2 segundos, pero pierde dos pedidos.">
+      <div class="decision"><span>01 / 03</span> Una optimización baja de 5 a 2 segundos, pero pierde dos pedidos.</div>
+      <svg class="blueprint routes" viewBox="0 0 520 140" aria-hidden="true">
+        <path d="M202 57h-57l8-6m-8 6 8 6M318 57h57l-8-6m8 6-8 6" class="guide"/>
+        <g class="branch node-0" transform="translate(38 13)">
+          <use href="#pieza-alarma"/>
+          <text x="48" y="111" text-anchor="middle">−2 casos</text>
+        </g><g class="branch node-1" transform="translate(212 13)">
+          <use href="#pieza-reloj"/>
+          <text x="48" y="111" text-anchor="middle">2 s</text>
+        </g><g class="branch node-2" transform="translate(386 13)">
+          <use href="#pieza-pantalla"/>
+          <text x="48" y="111" text-anchor="middle">Aprobado</text>
+        </g>
+        <circle cx="260" cy="56" r="6" class="traveler ink"/>
+      </svg>
+      <div class="paths">
+        <button type="button" data-option="0" aria-pressed="false">Contar también errores</button>
+        <button type="button" data-option="2" aria-pressed="false">Medir solo tiempo</button>
+      </div>
+      <div class="consequence" aria-live="polite">
+        <p>Elige una acción y predice qué pasará.</p>
+        <p hidden>La segunda medida obliga a conservar los pedidos antes de aceptar la mejora.</p>
+        <p hidden>La velocidad pasa aunque falten pedidos.</p>
+      </div>
+      <button class="reveal" type="button" hidden>Ver resultado →</button>
+    </div>
     <h2>Pedido para el chat</h2>
     <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
     <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
@@ -33,6 +62,30 @@
     <button>Guardar avance</button> <output aria-live="polite"></output></form>
     <details><summary>Nota opcional para X</summary><p>Sin el número de antes, no sé si el cambio sirvió. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-25.html">← Día 25</a>26 de 30<a href="dia-27.html">Día 27 →</a></nav>
   </main>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <!-- Cada pieza ocupa 96 × 84. Las caras reciben el color de la lámina que las usa. -->
+    <g id="pieza-pantalla">
+      <path d="M20 7h72v52l-8 6H11V13Z" fill="var(--side)"/><path d="M11 13h73v52H11Zm27 52v8l-12 6h45l-10-6v-8Z" fill="var(--paper)"/>
+      <path d="M18 21h59v33H18Z" fill="currentColor"/><path d="M29 30l8 7-8 7m16-1h15" stroke="var(--paper)" stroke-width="3"/>
+      <path d="M84 13l8-6M36 74h24M23 60h8m5 0h4"/>
+    </g>
+    <g id="pieza-reloj">
+      <path d="M47 9h9a32 32 0 0 1 0 64h-9Z" fill="var(--side)"/>
+      <circle cx="44" cy="41" r="32" fill="var(--paper)"/><circle cx="44" cy="41" r="26" stroke-dasharray="1 5.8" stroke-width="5"/>
+      <path d="M44 22v20l12 8" stroke-width="4"/><circle cx="44" cy="41" r="4" fill="currentColor"/>
+    </g>
+    <g id="pieza-alarma">
+      <path d="M8 56v10q38 25 80 0V56Z" fill="var(--side)"/><ellipse cx="48" cy="56" rx="40" ry="15" fill="var(--wash)"/>
+      <path d="M20 55V40a28 28 0 1 1 56 0v15q-28 19-56 0Z" fill="var(--paper)"/>
+      <path d="M28 49v-9q0-12 12-18M6 19l9 7M47 0v6m33 13 9-6" stroke-width="3"/>
+      <path d="M43 54V34h12v20" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
+
   <script src="app.js"></script>
+  <script src="challenges.js"></script>
+
 </body>
 </html>

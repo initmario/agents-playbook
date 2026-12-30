@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 520 308" role="img" aria-label="Mapa de la plaza, con un muro en la ruta directa desde la salida.">
+  <g transform="matrix(1 .4 -1 .45 231 16)">
+    <path d="M0 0h262v213H0Z" class="wash"/>
+    <path class="surface" d="M12 10h238v191H12Z"/>
+    <path class="fine" opacity=".36" d="M60 10v191m40-191v191m40-191v191m40-191v191m40-191v191M12 50h238M12 90h238M12 130h238M12 170h238"/>
+    <rect x="183" y="37" width="51" height="80" rx="6" class="side"/>
+    <path class="guide" data-part="road" d="M40 80H210"/>
+    <circle cx="40" cy="80" r="8" class="surface"/><circle cx="210" cy="80" r="10" class="surface"/>
+  </g>
+  <g transform="translate(-23 -9.2)">
+  <path d="M313 76l-88 40v24l88-40z" class="side"/>
+  <path d="M313 76l13 5v24l-13-5z" class="deep"/>
+  <path d="M225 116l13 5 88-40-13-5z" class="wash"/>
+  <path d="M238 121v24l88-40V81Z" class="side"/>
+  <path d="M225 116v24l13 5v-24Z" class="surface"/>
+  <path d="M238 133l88-40M260 111v24m22-34v24m22-34v24"/>
+  </g>
+  <path d="M75 76h49l49 9m-5-5 5 5-7 1M375 127l28-26h45"/>
+  <text x="62" y="66">INICIO</text><text x="396" y="91">PLAZA</text>
+  <g data-part="player">
+    <ellipse rx="14" ry="7" class="wash"/><path d="M-10 0v-16h20V0q-10 8-20 0Z" class="ink"/>
+    <circle cy="-23" r="10" class="surface"/><path d="M-2-25v5m6-4v5" stroke-width="2.6"/>
+  </g>
+  <text x="260" y="285" text-anchor="middle" data-text="position">MURO</text>
+</svg>

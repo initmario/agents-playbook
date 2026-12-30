@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 520 280" role="img" aria-label="Dos portadas permiten comparar el original y una copia antes de editar, después de borrar y tras descartar la copia.">
+  <defs>
+    <g id="page">
+      <path d="M0 12l21-10h163v149l-21 10H0z" fill="var(--side)"/>
+      <path d="M0 12l21-10h163l-21 10z" fill="var(--wash)"/>
+      <rect y="12" width="163" height="149" fill="var(--paper)"/>
+      <path d="M0 36h163M14 23h8m6 0h8m6 0h8M12 101h47m-47 10h43m-43 10h28"/>
+    </g>
+    <g id="picture">
+      <rect x="78" y="89" width="71" height="56" rx="3" fill="var(--wash)"/>
+      <circle cx="128" cy="104" r="7" fill="var(--side)"/>
+      <path d="M78 129l23-22 23 25 14-9 11 11v11H78Z" fill="var(--side)"/>
+    </g>
+  </defs>
+  <g transform="translate(36 64)">
+    <use href="#page"/>
+    <text x="82" y="72" data-part="original-title" text-anchor="middle" class="large">Portada</text>
+    <g data-part="original-photo"><use href="#picture"/></g>
+    <text x="80" y="194" text-anchor="middle">ORIGINAL</text>
+  </g>
+  <g data-part="copy">
+    <g transform="translate(294 64)">
+      <use href="#page"/>
+      <text x="82" y="72" data-part="copy-title" text-anchor="middle" class="large">Portada</text>
+      <g data-part="copy-photo"><use href="#picture"/></g>
+      <text x="80" y="194" text-anchor="middle">COPIA</text>
+    </g>
+  </g>
+  <g data-part="eraser">
+    <path d="M94 34l36-19 34 15-36 19z" class="wash"/>
+    <path d="M94 34v22l34 15V49Z" class="side"/>
+    <path d="M128 49v22l36-19V30Z" class="ink"/>
+  </g>
+</svg>

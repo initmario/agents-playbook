@@ -4,15 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Post guardado</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
     <!-- ilustracion: La evidencia vive en un mensaje. Sin ID se abre el inicio del hilo, con ID se destaca la respuesta exacta. Interacción sugerida, alterna hilo y respuesta. -->
-    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <div class="theme-bar"><nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav><div class="theme-picker"></div></div>
     <h1 id="titulo">Post guardado</h1>
     <p id="estado" role="status">Cargando…</p>
+    <div id="thread" hidden>
+      <svg viewBox="0 0 500 122" class="blueprint" role="img" aria-label="El enlace del hilo parte del primer mensaje. El identificador localiza la cita.">
+        <g transform="translate(14 22)">
+            <path d="M2 9l14-7h86v48l-14 7H2Z" fill="var(--side)"/>
+            <path d="M2 9h86v48H32L19 68V57H2Z" fill="var(--paper)"/>
+            <path d="M88 9l14-7M15 22h57M15 32h42M15 42h50"/>
+        </g>
+        <g transform="translate(378 22)">
+            <path d="M2 9l14-7h86v48l-14 7H2Z" fill="var(--side)"/>
+            <path d="M2 9h86v48H32L19 68V57H2Z" fill="var(--paper)"/>
+            <path d="M88 9l14-7M15 22h57M15 32h42M15 42h50"/>
+        </g>
+        <path d="M132 58h230l-9-6m9 6-9 6" class="guide"/>
+        <text x="65" y="112" text-anchor="middle" class="label">INICIO</text>
+        <text x="429" y="112" text-anchor="middle" class="label">CITA</text>
+        <text x="250" y="39" text-anchor="middle" class="label" id="position"></text>
+        <g id="pointer"><path d="M45 3h28L59 18Z" class="ink"/></g>
+      </svg>
+      <div class="choices"><button type="button" aria-pressed="false">01 · Inicio del hilo</button><button type="button" aria-pressed="true">02 · Cita por ID</button></div>
+      <p aria-live="polite"></p>
+    </div>
     <pre id="contenido" class="post" hidden></pre>
     <details hidden><summary>Archivo completo con contexto y extracciones automáticas</summary><pre class="post"></pre></details>
     <p><a id="archivo" hidden>Descargar Markdown</a></p>
@@ -44,17 +66,31 @@
         const index = parts.length === 1 ? (url === root ? 0 : -1)
           : parts.findIndex(p => p.split("\n")[0].endsWith(" — " + url));
         if (index < 0) throw Error();
-        let part = parts[index];
-        const date = parts.length > 1 ? part.slice(0, 10) : header.match(/\*\*Fecha:\*\* (\S+)/)[1];
-        if (parts.length > 1) part = part.slice(part.indexOf("\n\n") + 2);
-        document.querySelector("#titulo").textContent = "@" + handle + " · " + date;
-        const link = document.createElement("a");
-        link.href = url;
-        link.textContent = "Ver en X";
-        estado.replaceChildren("Mensaje " + (index + 1) + " de " + parts.length + " · ", link);
-        contenido.textContent = part.split("\n### Post citado")[0].trim()
-          .replace(/^\*\*En respuesta a:\*\*[^\n]*\n+(?:>[^\n]*\n)*/, "").trim();
-        contenido.hidden = false;
+        const thread = document.querySelector("#thread");
+        const buttons = thread.querySelectorAll("button");
+        function showMessage(byId) {
+          const selected = byId ? index : 0;
+          thread.classList.toggle("by-id", byId);
+          buttons.forEach((button, n) => button.setAttribute("aria-pressed", Boolean(n) === byId));
+          thread.querySelector("#position").textContent = (selected + 1) + " / " + parts.length;
+          thread.querySelector("p").textContent = !index
+            ? "En este caso la cita está en el primer mensaje. Ambos caminos coinciden."
+            : byId ? "El ID abre la respuesta exacta que cita la guía." : "Sin el ID de la respuesta solo ves el inicio. Vuelve a la cita para comparar.";
+          let part = parts[selected];
+          const date = parts.length > 1 ? part.slice(0, 10) : header.match(/\*\*Fecha:\*\* (\S+)/)[1];
+          if (parts.length > 1) part = part.slice(part.indexOf("\n\n") + 2);
+          document.querySelector("#titulo").textContent = "@" + handle + " · " + date;
+          const link = document.createElement("a");
+          link.href = selected === index ? url : root;
+          link.textContent = "Ver en X";
+          estado.replaceChildren("Mensaje " + (selected + 1) + " de " + parts.length + " · ", link);
+          contenido.textContent = part.split("\n### Post citado")[0].trim()
+            .replace(/^\*\*En respuesta a:\*\*[^\n]*\n+(?:>[^\n]*\n)*/, "").trim();
+          contenido.hidden = false;
+        }
+        buttons.forEach((button, n) => button.onclick = () => showMessage(Boolean(n)));
+        showMessage(true);
+        thread.hidden = false;
         document.querySelector("details pre").textContent = raw;
         document.querySelector("details").hidden = false;
       } catch {

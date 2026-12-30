@@ -15,11 +15,21 @@ class Page(HTMLParser):
         self.quotes = []
         self.groups = [[]]
         self.current = None
+        self.figures = self.markers = self.themes = 0
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
+    def handle_comment(self, comment):
+        if comment.strip().startswith("ilustracion:"):
+            self.markers += 1
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        classes = attrs.get("class", "").split()
+        if tag == "svg" and "blueprint" in classes:
+            self.figures += 1
+        if "theme-picker" in classes:
+            self.themes += 1
         if tag in ("article", "figure"):
             self.groups.append([])
         if "id" in attrs:
@@ -52,6 +62,10 @@ def main():
     local = count = 0
     readers = set()
     for name, page in pages.items():
+        if page.markers > page.figures:
+            raise ValueError(f"{name}: {page.markers} ideas para {page.figures} ilustraciones")
+        if page.themes != 1 or "theme.js" not in page.links:
+            raise ValueError(f"{name}: revisa el selector de tema")
         sources = {}
         for href in page.links:
             url = urlsplit(href)
@@ -81,6 +95,7 @@ def main():
     for n in range(1, 31):
         if pages["plan.html"].lessons.count(f"dia-{n:02}.html") != 1:
             raise ValueError(f"Revisa el índice del día {n}")
+    print(f"{sum(p.figures for p in pages.values())} figuras en {sum(p.markers for p in pages.values())} ubicaciones señaladas y sus repasos")
     print(f"{len(pages)} páginas · {local} rutas internas · {len(readers)} mensajes · {count} citas literales")
 
 

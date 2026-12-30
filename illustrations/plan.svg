@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 520 285" role="img" aria-label="Calendario desplegable de cuatro entregas. La hoja seleccionada revela la prueba que debe pasar.">
+  <defs>
+    <g id="week">
+      <path d="M0 0h222v146H0Z" fill="var(--wash)"/><path d="M0 0h222v134H0Z" fill="var(--paper)"/>
+      <path d="M0 0h222v30H0Z" fill="var(--side)"/>
+      <path d="M24 17c-12-38 25-41 16-17m141 17c-12-38 25-41 16-17" stroke-width="5"/>
+      <path d="M12 49h198M12 69h198M12 89h198M12 109h198" stroke-width="12" stroke-dasharray="21 8" stroke-linecap="butt" opacity=".26"/>
+    </g>
+  </defs>
+  <g transform="matrix(.85 .38 0 1 178 29)">
+    <use href="#week" x="48" y="-16"/><use href="#week" x="32" y="-11"/><use href="#week" x="16" y="-6"/>
+    <use href="#week"/>
+    <g data-part="leaf">
+      <use href="#week"/>
+      <rect x="38" y="42" width="146" height="74" class="surface"/>
+      <text x="111" y="71" class="large" text-anchor="middle" data-text="day">DÍA 7</text>
+      <text x="111" y="99" text-anchor="middle" data-text="project">JUEGO</text>
+    </g>
+  </g>
+  <path d="M66 124H25v98h90l-7-5m7 5-7 5" class="guide"/>
+  <path d="M391 164h82v62l-5-7m5 7 5-7" class="guide"/>
+  <text x="499" y="274" text-anchor="end" data-text="stamp">¿LISTO?</text>
+</svg>

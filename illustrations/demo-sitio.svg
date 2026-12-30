@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 520 288" role="img" aria-label="El formulario pierde o conserva su contenido al fallar el primer envío.">
+  <path class="side" d="M163 56l17-9h163v198l-17 9H163Z"/>
+  <path class="wash" d="M147 47l16-9h163l-16 9Z"/>
+  <path class="side" d="M310 47l16-9v197l-16 9Z"/>
+  <path class="surface" d="M147 47h163v197H147Z"/>
+  <path class="wash" d="M147 47h163v28H147Z"/>
+  <circle cx="161" cy="61" r="4" class="ink"/><circle cx="174" cy="61" r="4"/>
+  <path d="M196 61h87M161 91h133v40H161zM161 144h133v40H161Z"/>
+  <g data-part="fields"><text x="169" y="117">Ana</text><text x="169" y="170">Una mesa</text></g>
+  <rect x="161" y="199" width="133" height="32" rx="4" class="ink"/>
+  <text class="reverse" x="227" y="221" text-anchor="middle" data-text="button">Enviar</text>
+  <path class="guide" d="M58 147h89m180 0h130"/>
+  <g data-part="draft">
+    <rect x="19" y="94" width="92" height="78" class="surface"/>
+    <path d="M28 109h53m-53 12h73m-73 12h41m-41 12h65m-65 12h33"/>
+    <text x="65" y="199" text-anchor="middle">BORRADOR</text>
+  </g>
+  <g data-part="letter">
+    <path d="M330 126h59v41h-59z" class="wash"/>
+    <path d="M330 126l29 23 30-23m-59 41 23-22m36 22-24-22"/>
+  </g>
+  <text x="420" y="95" text-anchor="middle" data-text="network">RED</text>
+  <text x="420" y="199" text-anchor="middle" data-text="sent">0 ENVÍOS</text>
+</svg>

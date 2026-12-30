@@ -95,9 +95,16 @@
     const step = find("[data-step]");
     const seen = new Map();
     let batch = 0, total, capped;
+    function drawStock() {
+      each("#lote .stock use", (box, i) => {
+        const count = i < 10 ? capped : total;
+        box.classList.toggle("counted", i % 10 < count);
+      });
+    }
     function reset() {
       seen.clear();
       total = capped = 0;
+      drawStock();
       history.replaceChildren();
       step.disabled = false;
       find("[data-batch]").textContent = batches[batch].map(([id,n]) => id + " × " + n).join(" → ");
@@ -122,6 +129,7 @@
       const line = document.createElement("li");
       line.textContent = id + " · " + state + " · con tope " + capped + " · por folio " + total;
       history.append(line);
+      drawStock();
       step.disabled = rows.length === history.childElementCount;
     };
     reset();

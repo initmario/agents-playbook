@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 600 382" role="img" aria-label="Una base de pruebas recibe tres cartuchos con el comando, la versión y el resultado esperado.">
+  <defs>
+    <g id="module">
+      <path d="M0 0l17-8 75 36-17 8Z" fill="var(--wash)"/>
+      <path d="M75 36l17-8v95l-17 8Z" fill="var(--side)"/>
+      <path d="M0 0v95l75 36V36Z" fill="var(--paper)"/>
+      <g transform="matrix(1 .48 0 1 7 13)">
+        <rect width="61" height="51" rx="3" fill="var(--wash)"/>
+        <path d="M7 69h47" stroke-width="10" stroke-dasharray="1 3" stroke-linecap="butt"/>
+        <path d="M0 76h61v12H0Z" fill="var(--side)"/>
+        <path d="M4 82h53" stroke-width="10" stroke-dasharray="4 3" stroke-linecap="butt"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M127 252v32l124 60 235-113v-32" class="side"/>
+  <path d="M127 252l124 60v32l-124-60Z" class="wash"/>
+  <path d="M127 252l235-113 124 60-235 113Z" class="surface"/>
+  <path d="M139 252l223-107 112 54-223 107Z" class="fine"/>
+  <g class="ink">
+    <path d="M165 246l20-10 78 38-20 10ZM237 211l20-10 78 38-20 10ZM309 176l20-10 78 38-20 10Z"/>
+    <path d="M146 270l44 21v10l-44-21z"/>
+    <circle cx="221" cy="312" r="4"/><circle cx="235" cy="319" r="4"/>
+  </g>
+  <path d="M266 319l201-97" stroke-width="13" stroke-dasharray="1 4" stroke-linecap="butt"/>
+  <path class="guide" d="M168 194v52m75-14v52m-3-126v53m75-15v53m-3-126v53m75-15v53" data-fade="" data-range="1 0"/>
+  <g data-move="0 53">
+    <use href="#module" x="312" y="28"/>
+    <path d="M344 61l17 8-17 8-17-8zM327 75l17 8 17-8M327 81l17 8 17-8"/>
+  </g>
+  <g data-move="0 53" data-range=".15 1">
+    <use href="#module" x="240" y="63"/>
+    <g transform="matrix(1 .48 0 1 262 99)">
+      <rect width="31" height="22" rx="5" class="ink"/>
+      <path d="M9 8v6m13-6v6" stroke="var(--paper)" stroke-width="3"/>
+    </g>
+  </g>
+  <g data-move="0 53" data-range=".3 1">
+    <use href="#module" x="168" y="98"/>
+    <path d="M191 131l10 13-10 3m15 8 15 7" stroke-width="3.4"/>
+  </g>
+  <g class="label" data-fade="" data-range=".5 0">
+    <text x="49" y="149">COMANDO</text>
+    <text x="93" y="69">VERSIÓN</text>
+    <text x="454" y="84">RESULTADO</text>
+  </g>
+  <path d="M128 144h31l-6 3m6-3-6-3M184 64h43l-6-3m6 3-6 3M444 79h-31l6 3m-6-3 6-3" data-fade="" data-range=".5 0"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 600 382" role="img" aria-label="Un evento pone en marcha una cinta que lleva la tarea al bot y devuelve un resultado comprobado.">
+  <defs>
+    <g id="task-box">
+      <path d="M0 0l35-17L70 0 35 17Z" fill="var(--wash)"/>
+      <path d="M0 0v34l35 17V17Z" fill="var(--paper)"/>
+      <path d="M35 17v34l35-17V0Z" fill="var(--side)"/>
+      <path d="M14-7l35 17v13l8-4V6L22-11z" fill="currentColor"/>
+      <path d="M7 16l20 10m-20-4 14 7"/>
+    </g>
+  </defs>
+  <g transform="translate(65 205)">
+    <path d="M18 5v54l22 10 19-10V6m214 87v60l22 10 19-10V96" class="side"/>
+    <path d="M21 3q-27 15 0 38l276 130q18 8 33-1l88-43q24-18 0-40L130-49Z" class="wash"/>
+    <path d="M322 131l94-46Q160-36 135-47q-8-5-21 1L18 0z" class="side"/>
+    <path d="M27 2l94-46M44 9l94-46M61 17l94-46M78 25l94-46M95 33l94-46M112 41l94-46M129 49l94-46M146 57l94-46M163 65l94-46M180 73l94-46M197 81l94-46M214 89l94-46M231 97l94-46M248 105l94-46M265 113l94-46M282 121l94-46M299 129l94-46"/>
+    <g transform="matrix(1 .47 0 1 5 -13)">
+      <rect width="330" height="40" rx="20" class="surface"/>
+      <rect x="7" y="7" width="316" height="26" rx="13" class="wash"/>
+      <path d="M24 20h285" stroke-dasharray="2 15" stroke-linecap="butt" stroke-width="20"/>
+      <circle cx="21" cy="20" r="10" class="side"/><circle cx="309" cy="20" r="10" class="side"/>
+      <circle cx="21" cy="20" r="3" class="ink"/><circle cx="309" cy="20" r="3" class="ink"/>
+    </g>
+  </g>
+  <g data-move="212 100">
+    <text data-part="parcels" x="150" y="127" class="large">×1</text>
+    <use href="#task-box" x="136" y="143"/>
+    <path d="M146 159l6 10 12-5" stroke-width="3" data-fade="" data-range=".7 1"/>
+  </g>
+  <path class="guide" d="M252 109v75m88-54v90"/>
+  <g data-move="0 32">
+    <g data-move="0 -32" data-range=".57 .92">
+      <path d="M277 75V34"/><circle cx="277" cy="26" r="8" class="ink"/>
+      <path d="M221 70l85-42 98 48-85 41z" class="wash"/>
+      <path d="M319 117v62l85-42V76z" class="side"/>
+      <path d="M221 70v61l98 48v-62Z" class="surface"/>
+      <g transform="matrix(1 .48 0 1 231 85)">
+        <rect width="78" height="39" rx="9" class="ink"/>
+        <path d="M25 14v11m28-11v11" stroke="var(--paper)" stroke-width="6"/>
+      </g>
+      <path d="M350 117l36-18m-36 25 36-18m-36 25 36-18m-36 25 36-18"/>
+      <path d="M204 75v33l17 8V83zM404 91l12-6v29l-12 6z" class="deep"/>
+    </g>
+  </g>
+  <g class="label"><text x="49" y="85">EVENTO</text><text x="453" y="114">BOT</text></g>
+  <path d="M120 80h48v36l-4-6m4 6 4-6M446 109h-23l6-3m-6 3 6 3"/>
+</svg>

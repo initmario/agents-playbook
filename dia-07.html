@@ -4,17 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Día 07 — Repaso: ¿el agente pudo comprobar su trabajo?</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="simulators.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <div class="theme-bar"><nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav><div class="theme-picker"></div></div>
     <!-- ilustracion: Repaso: ¿el agente pudo comprobar su trabajo?. Sin la práctica, dependes del chat. Con ella, otra sesión lo reproduce. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 07 — Repaso: ¿el agente pudo comprobar su trabajo?</h1>
     <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>20-30 min · Práctica (interpretación)</span></div>
     <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Dobla la esquina de la plaza.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Simula un envío fallido.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Simula el doble toque en Cobrar.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Registra dos veces el folio R1.</p>
     <p>Abre otra sesión sin pegar la conversación anterior. Comparte solo objetivo y pasos de arranque.</p>
+    <div class="micro" role="group" aria-label="Se cerró el chat. Otro hilo intenta repetir el salto.">
+      <div class="decision"><span>01 / 03</span> Se cerró el chat. Otro hilo intenta repetir el salto.</div>
+      <svg class="blueprint routes" viewBox="0 0 520 140" aria-hidden="true">
+        <path d="M202 57h-57l8-6m-8 6 8 6M318 57h57l-8-6m8 6-8 6" class="guide"/>
+        <g class="branch node-0" transform="translate(38 13)">
+          <use href="#pieza-video"/>
+          <text x="48" y="111" text-anchor="middle">Cuadro 9</text>
+        </g><g class="branch node-1" transform="translate(212 13)">
+          <use href="#pieza-mando"/>
+          <text x="48" y="111" text-anchor="middle">Salto</text>
+        </g><g class="branch node-2" transform="translate(386 13)">
+          <use href="#pieza-mapa"/>
+          <text x="48" y="111" text-anchor="middle">¿Dónde?</text>
+        </g>
+        <circle cx="260" cy="56" r="6" class="traveler ink"/>
+      </svg>
+      <div class="paths">
+        <button type="button" data-option="0" aria-pressed="false">Pasar ruta y teclas</button>
+        <button type="button" data-option="2" aria-pressed="false">Pasar solo la meta</button>
+      </div>
+      <div class="consequence" aria-live="polite">
+        <p>Elige una acción y predice qué pasará.</p>
+        <p hidden>La misma secuencia permite ver el cruce de pared en el cuadro nueve.</p>
+        <p hidden>El relevo ve la plaza sin saber cómo se llegó.</p>
+      </div>
+      <button class="reveal" type="button" hidden>Ver resultado →</button>
+    </div>
     <h2>Pedido para el chat</h2>
     <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
     <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
@@ -31,8 +60,57 @@
     <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
     <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
     <button>Guardar avance</button> <output aria-live="polite"></output></form>
-    <details><summary>Nota opcional para X</summary><p>Si no hubo prueba, la semana que entra empiezo por ahí. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><details class="card"><summary>Reto sorpresa · Reproduce un fallo</summary><p>Graba un recorrido del juego y deja instrucciones que funcionen desde cero. Cambia la velocidad del juego. ¿Tu prueba todavía detecta un cruce de pared?</p><div class="sources"><span><a href="https://x.com/poteto/status/2104744961904394699" target="_blank" rel="noopener noreferrer">@poteto · 2026-09-28</a> <a href="leer.html?f=posts/poteto/2026-09-28-2104744961904394699.md&amp;id=2104744961904394699">Leer aquí</a></span><span><a href="https://x.com/poteto/status/2130046873268334977" target="_blank" rel="noopener noreferrer">@poteto · 2026-12-07</a> <a href="leer.html?f=posts/poteto/2026-12-07-2130046873268334977.md&amp;id=2130046873268334977">Leer aquí</a></span></div></details><nav class="switcher"><a href="dia-06.html">← Día 6</a>7 de 30<a href="dia-08.html">Día 8 →</a></nav>
+    <details><summary>Nota opcional para X</summary><p>Si no hubo prueba, la semana que entra empiezo por ahí. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><details class="card"><summary>Reto sorpresa · Reproduce un fallo</summary><p>Graba un recorrido del juego y deja instrucciones que funcionen desde cero. Cambia la velocidad del juego. ¿Tu prueba todavía detecta un cruce de pared?</p><div class="micro" role="group" aria-label="Duplica la velocidad del personaje junto al muro.">
+      <div class="decision"><span>01 / 03</span> Duplica la velocidad del personaje junto al muro.</div>
+      <svg class="blueprint routes" viewBox="0 0 520 140" aria-hidden="true">
+        <path d="M202 57h-57l8-6m-8 6 8 6M318 57h57l-8-6m8 6-8 6" class="guide"/>
+        <g class="branch node-0" transform="translate(38 13)">
+          <use href="#pieza-mapa"/>
+          <text x="48" y="111" text-anchor="middle">Atravesó</text>
+        </g><g class="branch node-1" transform="translate(212 13)">
+          <use href="#pieza-mando"/>
+          <text x="48" y="111" text-anchor="middle">×2</text>
+        </g><g class="branch node-2" transform="translate(386 13)">
+          <use href="#pieza-video"/>
+          <text x="48" y="111" text-anchor="middle">Llegó</text>
+        </g>
+        <circle cx="260" cy="56" r="6" class="traveler ink"/>
+      </svg>
+      <div class="paths">
+        <button type="button" data-option="0" aria-pressed="false">Ver cada cuadro</button>
+        <button type="button" data-option="2" aria-pressed="false">Ver la llegada</button>
+      </div>
+      <div class="consequence" aria-live="polite">
+        <p>Elige una acción y predice qué pasará.</p>
+        <p hidden>Un cuadro basta para ver el salto al otro lado. Guarda esa secuencia.</p>
+        <p hidden>La llegada no cambia al aumentar la velocidad.</p>
+      </div>
+      <button class="reveal" type="button" hidden>Ver resultado →</button>
+    </div><div class="sources"><span><a href="https://x.com/poteto/status/2104744961904394699" target="_blank" rel="noopener noreferrer">@poteto · 2026-09-28</a> <a href="leer.html?f=posts/poteto/2026-09-28-2104744961904394699.md&amp;id=2104744961904394699">Leer aquí</a></span><span><a href="https://x.com/poteto/status/2130046873268334977" target="_blank" rel="noopener noreferrer">@poteto · 2026-12-07</a> <a href="leer.html?f=posts/poteto/2026-12-07-2130046873268334977.md&amp;id=2130046873268334977">Leer aquí</a></span></div></details><nav class="switcher"><a href="dia-06.html">← Día 6</a>7 de 30<a href="dia-08.html">Día 8 →</a></nav>
   </main>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <!-- Cada pieza ocupa 96 × 84. Las caras reciben el color de la lámina que las usa. -->
+    <g id="pieza-mapa">
+      <path d="M6 25l26-13 29 12 29-12v51L61 76 32 64 6 77Z" fill="var(--paper)"/>
+      <path d="M32 12l29 12v52L32 64Z" fill="var(--wash)"/><path d="M10 58l21-21 21 21 30-20" stroke-dasharray="4 4" stroke-width="3"/>
+      <circle cx="16" cy="52" r="5" fill="currentColor"/><path d="M73 26l12 12m0-12L73 38" stroke-width="4"/>
+    </g>
+    <g id="pieza-video">
+      <path d="M6 23l13-7h73v47l-13 7H6Z" fill="var(--side)"/><path d="M6 23h73v47H6Z" fill="var(--paper)"/>
+      <path d="M10 29h66M10 64h66" stroke-dasharray="5 5" stroke-width="5" stroke-linecap="butt"/>
+      <path d="M35 36l19 10-19 11Z" fill="currentColor"/><path d="M79 23l13-7"/>
+    </g>
+    <g id="pieza-mando">
+      <path d="M6 62l7-31q2-14 17-16h40q14 2 15 16l6 30q-1 15-12 11L62 58H35L18 72Q5 77 6 62Z" fill="var(--side)"/>
+      <path d="M5 59l7-28q3-12 16-12h36q13 0 15 12l6 27q1 16-10 12L59 54H32L16 69Q4 72 5 59Z" fill="var(--paper)"/>
+      <path d="M26 29v17m-9-9h18" stroke-width="5"/><circle cx="61" cy="42" r="4" fill="currentColor"/><circle cx="70" cy="34" r="4"/>
+    </g>
+  </defs>
+</svg>
+
   <script src="app.js"></script>
+  <script src="challenges.js"></script>
+
 </body>
 </html>
