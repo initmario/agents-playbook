@@ -168,6 +168,44 @@ Leído: julio (5), agosto (148), septiembre (50), octubre (228), noviembre (58),
 
 Julio de poteto tiene solo 5 archivos. La evidencia temprana fuerte empieza el 29–30 de julio (verificación, codebase agent friendly).
 
+## Cuenta 5 — @bcherny (117 archivos; agosto–diciembre; julio: 0)
+
+Leído: agosto (28), septiembre (32), octubre (28), noviembre (3), diciembre (26).
+
+### Candidatos que Boris sostiene
+
+1. **Dar al agente una forma de comprobar su trabajo.** Agosto: "use a dynamic workflow to adversarial test every edge case in an iOS simulator". Septiembre: "attempt to repro every bug in this channel end to end, running the full app". Octubre: "How it should verify that it did the right thing"; "a way to measure its result". Diciembre: "I give Claude a way to check its work" / "This might be the one tip that is still as relevant today as it was a year ago." / "Your results will be way better if Claude can verify its work."
+
+2. **Decir el objetivo, el esfuerzo y cómo verificar; no el procedimiento.** Octubre: "give Claude a goal, and it will figure it out" y los tres puntos (qué, cuánto esfuerzo, cómo verificar). Diciembre: prompt malo paso a paso vs "fix the root causes for all our flakies".
+
+3. **Guardarraíles en el código de producción.** Septiembre: "lots of custom lint rules"; "Production code written by Claude should have a higher bar"; lint, tests, e2e, fuzzers, review. Diciembre: "Look at every past bug and regression, and implement the ci checks that would have prevented them. Prefer simple checks like using types and lint rules".
+
+4. **Revisión automática, con el humano en lo crítico.** Agosto: adversarial code review "incredibly powerful"; también "As models improve, I suspect we won't need code review". Septiembre: "I read diffs when it's touching critical code". Octubre: "I could not imagine being productive without Claude Code Review". Diciembre: review, stewarding y approvals automatizados; "Claude's reviews are more thorough than a person's would have been". La revisión como filtro se sostiene; la predicción de que desaparecerá no.
+
+5. **Verificación formal para las partes difíciles.** Septiembre: Lean y TLA+; modelar, encontrar contraejemplos, reproducir, arreglar. "It's not that the whole codebase is formally verified".
+
+6. **El humano sostiene la barra.** Septiembre: "Your job is to hold the bar on code quality." Diciembre: "keeping you in the loop on key architectural decisions so you can guide it."
+
+7. **Menos prosa de la que parece necesaria.** Septiembre: "Invest in your CLAUDE.md and skills". Diciembre: "Start by deleting your CLAUDE.md's and other scaffolding... Introduce it back bit by bit if you see Claude making the same mistakes repeatedly. Modern models need way less of this." Tensión interna: en diciembre también documenta PRODUCT.md, DESIGN.md y SECURITY.md. Lo estable es documentar principios de producto, no acumular instrucciones de procedimiento.
+
+8. **Contexto y herramientas del trabajo real.** Diciembre: "Often when Claude makes the wrong call or isn't looking at the big picture, it's because it doesn't have enough context." MCPs de GitHub, Datadog, Slack, BigQuery.
+
+9. **Optimizar contra una medida.** Agosto: "iterate on X with a profiler and dataset until it hits Y". Octubre: meta medible + forma de medir. Diciembre: "optimize 90th percentile ci time to be <5 mins".
+
+10. **Mantenimiento continuo del código.** Agosto: rutinas de dead code, fuzz, unificar abstracciones. Diciembre: las mismas rutinas semanales.
+
+### Descartados o débiles en Boris
+
+- Rankings de modelos, límites de uso, anuncios de Claude Code, Projects, Tag, auto mode: producto.
+- Prompt injection: seguridad de modelos, no un principio de construcción de software para Mario en esta guía.
+- "Code is all you need" (septiembre): una línea, sin desarrollo.
+- Pedir cosas más grandes cada mes: consejo de ambición ligado a la mejora de modelos, no un invariante de calidad.
+- Tech Credit (diciembre): observación de cultura, no principio de construcción.
+
+### Huecos
+
+Boris no tiene julio. Noviembre tiene solo 3 archivos. La evidencia tardía fuerte es el hilo del 23 de diciembre.
+
 ## Siguiente
 
-Cuenta 5: @bcherny, agosto → diciembre (julio: 0).
+Cuenta 6: @dexhorthy, julio → diciembre.
