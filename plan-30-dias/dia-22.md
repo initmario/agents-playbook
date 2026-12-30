@@ -1,42 +1,32 @@
-# Día 22 — Conecta Grok Bot con T3 Code
+# Día 22 — Prueba tu entorno en T3 Code
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Ya tienes un flujo de cambio. Hoy conectas las dos herramientas que usas.
+Abre T3 Code con Codex, Claude Code o Grok Build según tu instalación. El atajo de Theo corresponde a Grok Bot, una conexión opcional.
 
-## La práctica
+## Pedido para el chat
 
-Theo indica un atajo en T3 Code para conectar Grok Bot. MCP es la conexión que deja que una herramienta use a la otra.
+Solo lectura. Identifica el proyecto local, la versión y el comando de arranque documentado. Enumera permisos faltantes y detente. No conectes servicios. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Arranca localmente con datos ficticios. Si evalúas Grok Bot, revisa por separado qué proyecto podría ver antes de conectarlo.
+
+## Originales de referencia
 
 ```text
 cmd+k "mcp"
 ```
 
-## Dónde aplicarlo
-
-T3 Code, en tu máquina. Sigue los clics que te muestre. El post dice que toma unos 4 clics.
-
-## Cómo sabes que funcionó
-
-Grok Bot puede ver T3 Code, o tienes el error exacto de la conexión.
-
 ## Fuentes
 
 - Post: https://x.com/theo/status/2137803098911539676
 - Archivo: `posts/theo/2026-12-29-2137803098911539676.md`
+- Post: https://x.com/theo/status/2130472508730290401
+- Archivo: `posts/theo/2026-12-08-2130472508730290401.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Conecté Grok Bot con T3 Code para no saltar de app a ciegas.
+¿Qué pudiste hacer en local antes de conectar herramientas? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Usé el atajo que publicó Theo.
-
-**Qué contar:** Si la conexión falla, el error vale más que seguir a mano sin saber por qué.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/theo/status/2137803098911539676
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Prueba tu entorno en T3 Code. Sin la práctica, se confunde el agente con el bot. Con ella, se comprueba el alcance. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

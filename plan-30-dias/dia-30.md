@@ -1,42 +1,32 @@
-# Día 30 — Arma tu checklist y tu nota para X
+# Día 30 — Prueba tu checklist y decide qué conservar
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Cierra el mes con lo que sí repetiste.
+Revisa solo notas propias sin datos de clientes. Elige un obstáculo repetido y un caso que reservaste.
 
-## La práctica
+## Pedido para el chat
 
-Matt pide revisar sesiones pasadas para ver dónde el repo hace perder tiempo. Úsalo sobre tus últimas sesiones. Luego escribe tu checklist de cinco líneas. La checklist es tuya. (interpretación)
+Solo lectura. A partir de estas notas propone una sola mejora al repo, una lista de cinco pasos para repetir la entrega y una prueba que justifique retirar la mejora. Devuelve solo la propuesta. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Prueba la mejora en tu copia con el caso reservado. Compara con el resultado inicial y decide si conservarla. Escribir para X es opcional.
+
+## Originales de referencia
 
 ```text
 /retro read my last 10 coding agent sessions and find ways to make my repo easier to navigate. Find where agents take too long to find relevant information, or rely on out-of-date docs.
 ```
 
-## Dónde aplicarlo
-
-El repo del juego, si ahí tuviste más sesiones. Si no llegas a 10, usa las que tengas y dilo.
-
-## Cómo sabes que funcionó
-
-Tienes la lista de tropiezos del agente y una checklist de cinco pasos que vas a repetir el mes que entra. La semilla de X de hoy usa un resultado real del mes.
-
 ## Fuentes
 
 - Post: https://x.com/mattpocockuk/status/2105951409887949107
 - Archivo: `posts/mattpocockuk/2026-10-02-2105951409887949107.md`
+- Post: https://x.com/mattpocockuk/status/2117589185825829324
+- Archivo: `posts/mattpocockuk/2026-11-03-2117588845864575397.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Cierro 30 días con lo que el agente sigue sin encontrar solo en mi repo.
+¿Qué regla quitaste o conservaste después de medirla? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Corrí el retro de Matt sobre mis sesiones y escribí mi checklist.
-
-**Qué contar:** El mes que entra repito solo lo que sí pude comprobar.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/mattpocockuk/status/2105951409887949107
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Prueba tu checklist y decide qué conservar. Sin la práctica, la mejora se da por hecha. Con ella, se mide con un caso nuevo. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

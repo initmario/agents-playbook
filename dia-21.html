@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,27 +9,29 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Repaso: ¿qué regla quedó automática?. Sin la práctica, la defensa depende de memoria. Con ella, se ve dónde corre. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 21 — Repaso: ¿qué regla quedó automática?</h1>
-<p>Tiempo: 20-30 min.</p>
-<p>Se apoya en: Repaso ligero de los días 15 a 20.</p>
-<h2>La práctica</h2>
-<p>Elige una corrección de la semana. Si todavía depende de que tú la recuerdes, súbela un nivel: test, lint o skill.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>2. turn it into a lint rule or test so CI catches it</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>El check del día 19 o la skill de verify.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Puedes decir en una frase qué error ya no depende de tu memoria.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener noreferrer">https://x.com/poteto/status/2089067865098113024</a></li><li>Archivo: <a href="leer.html?f=posts/poteto/2026-08-16-2089067865098113024.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Esta semana una corrección dejó de vivir solo en mi cabeza.</p>
-<p><strong>Qué intenté:</strong> Revisé si el check del día 19 sigue fallando cuando el bug vuelve.</p>
-<p><strong>Qué contar:</strong> Si el check no falla, todavía no es una regla.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener noreferrer">https://x.com/poteto/status/2089067865098113024</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>20-30 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Prueba el muro desde el otro lado.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Prueba una pantalla angosta.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Reinicia antes de recibir la respuesta.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Cambia la cantidad del mismo folio.</p>
+    <p>Repite en otra sesión la regresión de la semana. Una frase en el chat todavía requiere que alguien la recuerde.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Busca qué comando ejecuta la prueba que debería detener esta regresión. Señala si corre automáticamente o depende de una persona. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Siembra el error en una copia y muestra dónde se detuvo. Si solo falla al correrlo a mano, anota ese límite.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2089067865098113024">2. turn it into a lint rule or test so CI catches it</pre></details>
+    <div class="sources"><span><a href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener noreferrer">@poteto · 2026-08-16</a> <a href="leer.html?f=posts/poteto/2026-08-16-2089067865098113024.md&amp;id=2089067865098113024">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-21" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>Si el check no falla, todavía no es una regla. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><details class="card"><summary>Reto sorpresa · Protege una regla</summary><p>En el POS ficticio, demuestra que repetir una operación no duplica el cargo. La caja reinicia justo después de cobrar. ¿Qué prueba distingue un cargo de dos?</p><div class="sources"><span><a href="https://x.com/dexhorthy/status/2131513305072341432" target="_blank" rel="noopener noreferrer">@dexhorthy · 2026-12-11</a> <a href="leer.html?f=posts/dexhorthy/2026-12-11-2131513305072341432.md&amp;id=2131513305072341432">Leer aquí</a></span><span><a href="https://x.com/bcherny/status/2136639215517786301" target="_blank" rel="noopener noreferrer">@bcherny · 2026-12-25</a> <a href="leer.html?f=posts/bcherny/2026-12-25-2136639215517786301.md&amp;id=2136639215517786301">Leer aquí</a></span></div></details><nav class="switcher"><a href="dia-20.html">← Día 20</a>21 de 30<a href="dia-22.html">Día 22 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

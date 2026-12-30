@@ -1,42 +1,30 @@
 # Día 21 — Repaso: ¿qué regla quedó automática?
 
-Tiempo: 20-30 min.
+20-30 min · Práctica (interpretación)
 
-Se apoya en: Repaso ligero de los días 15 a 20.
+Repite en otra sesión la regresión de la semana. Una frase en el chat todavía requiere que alguien la recuerde.
 
-## La práctica
+## Pedido para el chat
 
-Elige una corrección de la semana. Si todavía depende de que tú la recuerdes, súbela un nivel: test, lint o skill.
+Solo lectura. Busca qué comando ejecuta la prueba que debería detener esta regresión. Señala si corre automáticamente o depende de una persona. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Siembra el error en una copia y muestra dónde se detuvo. Si solo falla al correrlo a mano, anota ese límite.
+
+## Originales de referencia
 
 ```text
 2. turn it into a lint rule or test so CI catches it
 ```
-
-## Dónde aplicarlo
-
-El check del día 19 o la skill de verify.
-
-## Cómo sabes que funcionó
-
-Puedes decir en una frase qué error ya no depende de tu memoria.
 
 ## Fuentes
 
 - Post: https://x.com/poteto/status/2089067865098113024
 - Archivo: `posts/poteto/2026-08-16-2089067865098113024.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Esta semana una corrección dejó de vivir solo en mi cabeza.
+Si el check no falla, todavía no es una regla. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Revisé si el check del día 19 sigue fallando cuando el bug vuelve.
-
-**Qué contar:** Si el check no falla, todavía no es una regla.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/poteto/status/2089067865098113024
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Repaso: ¿qué regla quedó automática?. Sin la práctica, la defensa depende de memoria. Con ella, se ve dónde corre. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,28 +9,29 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Contesta las seis preguntas antes de automatizar. Sin la práctica, se delega sin límites. Con ella, el proceso se confirma. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 24 — Contesta las seis preguntas antes de automatizar</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Antes de dejar un bot solo, deja claro el flujo.</p>
-<h2>La práctica</h2>
-<p>Matt llama VECTOR a una skill para delegar. El texto guardado nombra seis pasos. Las preguntas completas están en la imagen del post, no en el texto. Ábrela y contéstalas. (interpretación)</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>It&#x27;s called /vector, and it guides you on how to delegate AI for any task.</pre></div>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>Six simple steps, and you&#x27;ll have a workflow that is easy to use, easy to trust, and gets better over time</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>Una tarea que ya haces a mano para @initmario o para un cliente, por ejemplo juntar notas de un cambio y pasarlas a un borrador.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Tienes las seis respuestas escritas. El bot no ejecutó nada hasta que tú dijiste que el proceso estaba bien.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/mattpocockuk/status/2123810087361810663" target="_blank" rel="noopener noreferrer">https://x.com/mattpocockuk/status/2123810087361810663</a></li><li>Archivo: <a href="leer.html?f=posts/mattpocockuk/2026-11-20-2123810087361810663.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Antes de automatizar una tarea, contesté las preguntas de VECTOR.</p>
-<p><strong>Qué intenté:</strong> Elegí un flujo que ya hago y lo escribí antes de pedirle nada al bot.</p>
-<p><strong>Qué contar:</strong> Si no sé cómo se comprueba, todavía no está listo para dejárselo al bot.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/mattpocockuk/status/2123810087361810663" target="_blank" rel="noopener noreferrer">https://x.com/mattpocockuk/status/2123810087361810663</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Guarda y recupera la posición del jugador.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Repite el envío sin crear dos solicitudes.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Compara el ticket con el registro de cargos.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Repite un lote con dos entregas distintas de cuatro cajas.</p>
+    <p>El anuncio de VECTOR inspira esta adaptación. Usa una tarea que ya hagas a mano, como preparar notas de un cambio.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Pregúntame cómo verifico el resultado, cómo trabajo hoy, qué datos hacen falta, qué acciones prohíbo, en qué orden avanzar y qué recordar para evitar duplicados. Espera mi confirmación. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Responde las seis preguntas y recorre en papel una entrada correcta, otra repetida y otra incompleta. No actives el bot.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2123810087361810663">It&#x27;s called /vector, and it guides you on how to delegate AI for any task.</pre><pre data-source="2123810087361810663">Six simple steps, and you&#x27;ll have a workflow that is easy to use, easy to trust, and gets better over time</pre></details>
+    <div class="sources"><span><a href="https://x.com/mattpocockuk/status/2123810087361810663" target="_blank" rel="noopener noreferrer">@mattpocockuk · 2026-11-20</a> <a href="leer.html?f=posts/mattpocockuk/2026-11-20-2123810087361810663.md&amp;id=2123810087361810663">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-24" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>¿Qué paso del proceso te costó más explicar? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-23.html">← Día 23</a>24 de 30<a href="dia-25.html">Día 25 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

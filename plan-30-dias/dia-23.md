@@ -1,42 +1,30 @@
-# Día 23 — Delega una tarea de código desde Grok Bot
+# Día 23 — Delega un solo diagnóstico
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: La conexión del día 22 ya tiene que existir, o hoy solo dejas listo el pedido.
+Abre un solo hilo de prueba. Sirve un hilo manual de T3 Code aunque no tengas Grok Bot.
 
-## La práctica
+## Pedido para el chat
 
-Theo propone decirle a Grok Bot que llame a T3 Code. El post nombra Opus 5.5. Tú usas Codex o Claude. Copia la frase tal cual en tus notas y, en el pedido real, cambia solo el modelo. (interpretación)
+Solo lectura. Diagnostica únicamente el problema descrito. Devuelve el identificador disponible de la tarea, el repo, la versión y una hipótesis. No inicies otras tareas ni cambies la configuración. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Ubica el hilo correcto y verifica que no aparecieron tareas adicionales. Si falta un dato, márcalo como desconocido.
+
+## Originales de referencia
 
 ```text
 Tell Grok Bot "call T3 Code with Opus 5.5 for any task where it is applicable"
 ```
-
-## Dónde aplicarlo
-
-Una tarea chica del sitio de cliente o del juego. Pide que Grok Bot la mande a T3 Code.
-
-## Cómo sabes que funcionó
-
-La tarea apareció en T3 Code, o Grok Bot dijo por qué no pudo. No aceptes un “listo” sin el hilo.
 
 ## Fuentes
 
 - Post: https://x.com/theo/status/2119994608516276256
 - Archivo: `posts/theo/2026-11-09-2119994608516276256.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Le pedí a Grok Bot que mandara una tarea de código a T3 Code.
+¿En qué hilo quedó el diagnóstico y cómo acotaste la tarea? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Usé la idea del post de Theo y cambié el modelo por el que sí tengo.
-
-**Qué contar:** Delegar sirve si puedo abrir el hilo y ver el trabajo.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/theo/status/2119994608516276256
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Delega un solo diagnóstico. Sin la práctica, una orden se vuelve permanente. Con ella, se atiende un caso. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,31 +9,33 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Cuando corrijas, quita la causa. Sin la práctica, regresa el mismo error. Con ella, la regla lo bloquea. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 05 — Cuando corrijas, quita la causa</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Ya corregiste al agente en los días anteriores. Hoy esa corrección no se queda solo en el chat.</p>
-<h2>La práctica</h2>
-<p>Lauren ordena qué hacer cuando tienes que intervenir. Lo más valioso es que el error ya no pueda pasar. Lo menos valioso es que un humano lo vuelva a cazar.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>in order of value:
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Dobla la esquina de la plaza.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Simula un envío fallido.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Simula el doble toque en Cobrar.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Registra dos veces el folio R1.</p>
+    <p>Elige una corrección real o introduce un dato inválido en una copia desechable.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Busca la causa de este fallo. Compara impedirlo con un tipo, una regla automática o una prueba. Propón la alternativa más pequeña. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Demuestra que la entrada incorrecta se rechaza y que una válida todavía pasa. Si falta la defensa, guarda el caso para el día 19.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2089067865098113024">in order of value:
 1. categorically eliminate the problem through better architecture or choice of data structures
 2. turn it into a lint rule or test so CI catches it
 3. turn it into a skill or rule
-4. have humans review the code to catch it (ngmi)</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>Toma la última corrección que le hiciste al agente en el juego o en un sitio de cliente. CI es la revisión automática que corre en cada cambio. Un lint es una regla que marca código malo.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Elegiste uno de los cuatro niveles y dejaste algo escrito: un test, un lint, una skill o una nota de por qué hoy solo pudiste revisarlo a mano.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener noreferrer">https://x.com/poteto/status/2089067865098113024</a></li><li>Archivo: <a href="leer.html?f=posts/poteto/2026-08-16-2089067865098113024.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Cada vez que corrijo al agente, intento que esa corrección no haga falta otra vez.</p>
-<p><strong>Qué intenté:</strong> Apliqué el orden de Lauren a un error real de esta semana.</p>
-<p><strong>Qué contar:</strong> Revisar a mano queda al final. Primero va un cambio que el error ya no pueda repetir.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener noreferrer">https://x.com/poteto/status/2089067865098113024</a></p>
-<p>Esto es una semilla, no el post final.</p>
+4. have humans review the code to catch it (ngmi)</pre></details>
+    <div class="sources"><span><a href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener noreferrer">@poteto · 2026-08-16</a> <a href="leer.html?f=posts/poteto/2026-08-16-2089067865098113024.md&amp;id=2089067865098113024">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-05" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>Revisar a mano queda al final. Primero va un cambio que el error ya no pueda repetir. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-04.html">← Día 4</a>5 de 30<a href="dia-06.html">Día 6 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

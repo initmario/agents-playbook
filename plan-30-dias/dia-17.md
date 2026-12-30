@@ -1,42 +1,32 @@
 # Día 17 — Pide casos límite
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: La prueba del día 16 cubrió el camino feliz. Hoy pides los bordes.
+Prueba en un entorno ficticio. Imagina que el proveedor aceptó el cobro y la caja se reinició antes de recibir respuesta.
 
-## La práctica
+## Pedido para el chat
 
-Un caso límite es lo que pasa en el borde: ventana chica, dato vacío, clic doble. Boris pide revisarlos con la skill de verify.
+Solo lectura. Ordena por impacto el doble toque y el reinicio. Para el peor caso identifica qué estado persistente inspeccionarías y qué resultado sería incorrecto. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Simula el peor caso y cuenta efectos por folio. Un cargo duplicado o un estado desconocido sin resolver bloquean la entrega.
+
+## Originales de referencia
 
 ```text
 Have Claude check for edge cases: “use a workflow + my verify.md to check for edge cases”
 ```
 
-## Dónde aplicarlo
-
-El flujo que ya probaste. Si tu skill se llama verify y no verify.md, dilo en el pedido y guarda la frase del post aparte. (interpretación)
-
-## Cómo sabes que funcionó
-
-El agente nombró al menos dos casos límite y probó uno. Anota si encontró un fallo.
-
 ## Fuentes
 
 - Post: https://x.com/bcherny/status/2135853371508814317
 - Archivo: `posts/bcherny/2026-12-23-2135821781680509089.md`
+- Post: https://x.com/dexhorthy/status/2131513305072341432
+- Archivo: `posts/dexhorthy/2026-12-11-2131513305072341432.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** El camino feliz ya pasaba. Pedí los casos límite.
+Un caso límite encontrado hoy es más barato que un bug del cliente mañana. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Usé la frase de Boris sobre el flujo que ya tenía prueba.
-
-**Qué contar:** Un caso límite encontrado hoy es más barato que un bug del cliente mañana.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/bcherny/status/2135853371508814317
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Pide casos límite. Sin la práctica, un reinicio duplica el cargo. Con ella, el folio permite conciliar. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

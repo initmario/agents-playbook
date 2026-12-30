@@ -1,22 +1,28 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Día 20 — Borra comentarios que solo repiten el código</title>
+  <title>Día 20 — Distingue comentarios útiles de repeticiones</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
-    <h1>Día 20 — Borra comentarios que solo repiten el código</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Menos texto muerto deja más espacio para las decisiones que sí importan.</p>
-<h2>La práctica</h2>
-<p>Matt pide clasificar comentarios. Tautología es un comentario que solo repite lo que el código ya dice. Hoy hazlo en un solo archivo o una carpeta chica.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>Take a look at every code comment in &lt;my codebase | this section of the code&gt;.
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Distingue comentarios útiles de repeticiones. Sin la práctica, se borra el motivo. Con ella, se conserva la decisión. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
+    <h1>Día 20 — Distingue comentarios útiles de repeticiones</h1>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Prueba el muro desde el otro lado.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Prueba una pantalla angosta.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Reinicia antes de recibir la respuesta.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Cambia la cantidad del mismo folio.</p>
+    <p>Un comentario puede repetir lo obvio o explicar una decisión difícil de cambiar.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Clasifica los comentarios de un solo archivo. Señala uno redundante y otro que explique una decisión, si existen. Propón el cambio en texto. No abras incidencias ni cambies reglas. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Decide qué explicación conservar. Si quitas una repetición en tu copia, revisa que solo cambió esa línea.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2123798388227403983">Take a look at every code comment in &lt;my codebase | this section of the code&gt;.
 
 Categorise each comment as:
 
@@ -36,20 +42,16 @@ Once this is done:
 - Create a lint rule banning comments for &lt;my codebase | this section of the code&gt;
 - Take a ratchet approach, assuming not all comments will be deleted this PR
 - Create a /delete-comment skill in this repository so we can repeat this process later
-- Estimate for me how many lines of code we&#x27;ll shed by deleting all comments</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>Una carpeta del juego o del sitio de cliente. Cambia <code>&lt;my codebase | this section of the code&gt;</code> por esa ruta. El resto del prompt se queda igual.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Tienes la lista clasificada. Borraste al menos un comentario que solo repetía el código, o anotaste que no había ninguno.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/mattpocockuk/status/2123798388227403983" target="_blank" rel="noopener noreferrer">https://x.com/mattpocockuk/status/2123798388227403983</a></li><li>Archivo: <a href="leer.html?f=posts/mattpocockuk/2026-11-20-2123798388227403983.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Revisé comentarios de una carpeta y separé los que solo repetían el código.</p>
-<p><strong>Qué intenté:</strong> Pegué el prompt de Matt sobre una sola sección.</p>
-<p><strong>Qué contar:</strong> Una decisión que no es obvia se queda. Un comentario que repite el código, no.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/mattpocockuk/status/2123798388227403983" target="_blank" rel="noopener noreferrer">https://x.com/mattpocockuk/status/2123798388227403983</a></p>
-<p>Esto es una semilla, no el post final.</p>
+- Estimate for me how many lines of code we&#x27;ll shed by deleting all comments</pre></details>
+    <div class="sources"><span><a href="https://x.com/mattpocockuk/status/2123798388227403983" target="_blank" rel="noopener noreferrer">@mattpocockuk · 2026-11-20</a> <a href="leer.html?f=posts/mattpocockuk/2026-11-20-2123798388227403983.md&amp;id=2123798388227403983">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-20" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>Una decisión que no es obvia se queda. Un comentario que repite el código, no. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-19.html">← Día 19</a>20 de 30<a href="dia-21.html">Día 21 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

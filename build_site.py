@@ -7,54 +7,23 @@ import html
 from pathlib import Path
 
 from principles import section_html
+import workshop as w
+from workshop import REFS
+
+from sources import source as src, must_contain, sources_html
 
 ROOT = Path(__file__).resolve().parent
 
 
-def src(handle: str, filename: str, status: str) -> dict:
-    return {
-        "handle": handle,
-        "file": f"posts/{handle}/{filename}",
-        "url": f"https://x.com/{handle}/status/{status}",
-    }
-
-
-def must_contain(source: dict, quote: str) -> None:
-    path = ROOT / source["file"]
-    if not path.exists():
-        raise SystemExit(f"missing source file: {source['file']}")
-    text = path.read_text(encoding="utf-8")
-    if quote not in text:
-        raise SystemExit(
-            f"quote not found in {source['file']}:\n{quote[:180]}"
-        )
-    status = source["url"].rsplit("/", 1)[-1]
-    if status not in text:
-        raise SystemExit(f"status {status} not found in {source['file']}")
-
-
-def prompt_block(quote: str, source: dict | None, label: str = "Prompt") -> str:
-    if source is not None:
-        must_contain(source, quote)
-    escaped = html.escape(quote)
+def prompt_block(quote: str, source: dict, label: str = "Prompt") -> str:
+    must_contain(source, quote)
+    escaped = html.escape(quote).replace(" \n", "&#32;\n")
     return (
-        '<div class="prompt">'
-        f'<div class="prompt-bar"><span>{html.escape(label)}</span>'
-        '<button class="copy" type="button" data-copy>Copiar</button></div>'
-        f"<pre>{escaped}</pre></div>"
+        f'<details class="original"><summary>Ver original · {html.escape(label)}</summary>'
+        f'<div class="prompt"><div class="prompt-bar"><span>@{source["handle"]} · {source["date"]}</span>'
+        '<button class="copy" type="button" data-copy>Copiar cita</button></div>'
+        f'<pre data-source="{source["status"]}">{escaped}</pre></div></details>'
     )
-
-
-def sources_html(items: list[dict]) -> str:
-    links = []
-    for item in items:
-        links.append(
-            f'<a href="{html.escape(item["url"])}" target="_blank" rel="noopener noreferrer">Post en X · @{html.escape(item["handle"])}</a>'
-        )
-        links.append(
-            f'<a href="leer.html?f={html.escape(item["file"])}">Archivo .md</a>'
-        )
-    return '<div class="sources">' + "".join(links) + "</div>"
 
 
 def card(title: str, body: str, items: list[dict], number: str | None = None) -> str:
@@ -73,6 +42,7 @@ S = {
     "verify": src("poteto", "2026-08-31-2094457600259842065.md", "2094457600259842065"),
     "audit": src("poteto", "2026-12-03-2128593148456898836.md", "2128595523787431957"),
     "correct": src("poteto", "2026-08-16-2089067865098113024.md", "2089067865098113024"),
+    "voice": src("poteto", "2026-09-28-2104744961904394699.md", "2104745542828122358"),
     "restate": src("poteto", "2026-09-28-2104744961904394699.md", "2104744961904394699"),
     "verifiable": src("mattpocockuk", "2026-11-05-2118313863917564136.md", "2118313863917564136"),
     "goals": src("poteto", "2026-12-28-2137630422595231887.md", "2137630422595231887"),
@@ -444,15 +414,14 @@ If the skill contents look correct, delete the skill. It’s in the weights.""",
     "dex_effort": "One interesting thing here that I'll dig into - medium effort performed better than XHigh for some newer models. XHigh costs 2.11-4.22x as much as Medium in the three complete pairs, and most notably, opus 5.5 did BETTER on medium effort than on xhigh. (Note: Astra/Sol models *do* seem to perform better on xhigh, for this benchmark)",
 })
 
-# Image-only quotes, checked against the attached images, not the saved post text.
-WEBHOOK = "Can we set up some type of webhook that always pings a given thread in t3 code when ci fails on main?"
+WEBHOOK = "webhooks for agents are super underrated"
 VECTOR = [
-    ("Verification", "How do we verify the work was done?"),
-    ("Existing process", "What's the existing process?"),
-    ("Context", "What context does it need?"),
-    ("Trust", "What can you trust it to do?"),
-    ("Order", "What's the new workflow's order?"),
-    ("Remember", "What should it remember?"),
+    ("Prueba", "¿Qué resultado vas a comprobar?"),
+    ("Proceso", "¿Cómo lo haces hoy?"),
+    ("Datos", "¿Qué información mínima necesita el agente?"),
+    ("Permisos", "¿Qué acciones quedan fuera?"),
+    ("Orden", "¿Cuándo debe detenerse para preguntar?"),
+    ("Memoria", "¿Cómo reconocerá una entrada repetida?"),
 ]
 
 
@@ -465,88 +434,19 @@ def note(text: str) -> str:
 
 
 def build() -> str:
-    # Verify every file-backed quote up front.
-    checks = [
-        (S["verify"], Q["create"]),
-        (S["verify"], Q["maintain"]),
-        (S["audit"], Q["audit"]),
-        (S["correct"], Q["correct"]),
-        (S["restate"], Q["restate"]),
-        (S["restate"], Q["voice"]),
-        (S["verifiable"], Q["verifiable"]),
-        (S["goals"], Q["goals"]),
-        (S["proto"], Q["proto"]),
-        (S["proto"], Q["slack"]),
-        (S["proto"], Q["teach"]),
-        (S["proto"], Q["recall"]),
-        (S["proto"], Q["planbig"]),
-        (S["botgoal"], Q["botgoal"]),
-        (S["botgoal"], Q["botgoal2"]),
-        (S["botgoal"], Q["process"]),
-        (S["botgoal"], Q["interview"]),
-        (S["botgoal"], Q["reviewproc"]),
-        (S["retro"], Q["retro"]),
-        (S["t3remote"], Q["t3"]),
-        (S["plan"], Q["wayfinder"]),
-        (S["empirical"], Q["empirical"]),
-        (S["loop"], Q["loop"]),
-        (S["formal"], Q["formal"]),
-        (S["shift"], Q["shift"]),
-        (S["feedback"], Q["feedback"]),
-        (S["comments"], Q["comments"]),
-        (S["agentsmd"], Q["agentsmd"]),
-        (S["taxonomy"], Q["taxonomy"]),
-        (S["home"], Q["home"]),
-        (S["tokens"], Q["tokens"]),
-        (S["prretro"], Q["prretro"]),
-        (S["shallow"], Q["shallow"]),
-        (S["wait"], Q["wait"]),
-        (S["compact"], Q["compact"]),
-        (S["compact"], Q["defaults"]),
-        (S["ste"], Q["ste"]),
-        (S["prompts"], Q["history"]),
-        (S["prompts"], Q["compute"]),
-        (S["prompts"], Q["tools"]),
-        (S["prompts"], Q["tenx"]),
-        (S["prompts"], Q["evals"]),
-        (S["prompts"], Q["slop"]),
-        (S["prompts"], Q["money"]),
-        (S["prompts"], Q["prs"]),
-        (S["prompts"], Q["tests"]),
-        (S["prompts"], Q["ci"]),
-        (S["delusion"], Q["delusion"]),
-        (S["door"], Q["door"]),
-        (S["mcp"], Q["mcp"]),
-        (S["delegate"], Q["delegate"]),
-        (S["triage"], Q["triage"]),
-        (S["hw"], Q["hw"]),
-        (S["gemini"], Q["gemini"]),
-        (S["loopbot"], Q["loopbot"]),
-        (S["bots"], Q["restatebot"]),
-        (S["design"], Q["design"]),
-    ]
-    for source, quote in checks:
-        must_contain(source, quote)
-
-    # Confirm image-backed posts exist and mention the attachment context.
-    for key in ("webhook", "vector", "rstack", "plan", "setup", "astra", "swarm", "release"):
-        path = ROOT / S[key]["file"]
-        if not path.exists():
-            raise SystemExit(f"missing {S[key]['file']}")
-
     start = []
     start.append(card(
         "Crea una skill de verificación",
-        p("Instala pstack y ejecuta este comando. Luego dale al agente una forma de manejar tu app, una CLI pequeña y datos de prueba.")
+        p("Primero observa en qué se atora el agente. Si usas pstack y te falta una prueba repetible, revisa este comando. Luego dale al agente una forma de manejar tu app, una CLI pequeña y datos de prueba.")
         + prompt_block(Q["create"], S["verify"], "Comando")
         + prompt_block(Q["maintain"], S["verify"], "Mantenimiento diario")
         + note("Lista de revisión de la CLI, tomada del mismo post: comandos combinables, <code>--dry-run</code> en acciones destructivas, subcomandos, errores que digan qué hacer, <code>--help</code> y salida JSON."),
-        [S["verify"]],
+        [S["verify"], REFS["inicio"]],
         "1",
     ))
     start.append(card(
         "Convierte instrucciones en pruebas, tipos y lints",
-        p("Pega este prompt en el repo. Pide un inventario, que lo enforceable pase a CI y una evaluación a ciegas antes de conservar texto.")
+        p("El original pide cambiar el repo y hacer varias corridas. Empieza en modo lectura con una sola regla y un presupuesto. <a href='dia-11.html'>Usa el pedido acotado</a>.")
         + prompt_block(Q["audit"], S["audit"]),
         [S["audit"]],
         "2",
@@ -562,9 +462,9 @@ def build() -> str:
     start.append(card(
         "Alinea al agente antes de que escriba código",
         p("Habla unos 10 minutos y pide que repita el problema. Corrige el resumen antes de dejarlo programar.")
-        + prompt_block(Q["voice"], S["restate"], "Paso previo")
+        + prompt_block(Q["voice"], S["voice"], "Paso previo")
         + prompt_block(Q["restate"], S["restate"]),
-        [S["restate"]],
+        [S["voice"], S["restate"]],
         "4",
     ))
     start.append(card(
@@ -606,19 +506,18 @@ def build() -> str:
     start.append(card(
         "Conecta T3 Code a otra máquina",
         p("En una computadora con Ubuntu a la que entras por SSH, ejecuta:")
-        + prompt_block("npx t3 connect", None, "Comando")
+        + prompt_block("npx t3 connect", S["t3remote"], "Comando")
         + note("El post escribe el comando entre comillas: <code>\"npx t3 connect\"</code>. El comando a ejecutar es <code>npx t3 connect</code>.")
         + note('<span class="interp">(interpretación)</span> Úsalo en una máquina que no necesites en el escritorio, como indica el mismo hilo.'),
         [S["t3remote"]],
         "10",
     ))
-    # The t3 command without quotes is not a verbatim quote of the post line.
-    # Check the quoted form exists; the copyable command is the executable form.
     must_contain(S["t3remote"], Q["t3"])
 
     sections = []
 
     sections.append(("planear", "1. Definir el problema y planear", "Antes de pedir código, deja el problema y el tamaño del cambio por escrito.", [
+        w.lesson("El mesero pide cambiar una cuenta", "¿Es corregir un texto, ajustar una pantalla o cambiar qué significa pagada? Para el texto pide el cambio directo. Para la pantalla compara dos prototipos. Para la cuenta aclara la regla y quién autoriza antes de programar.", "ruta prototipo separar", "se modifica el cobro por error. Con ella, se aclara la intención"),
         card(
             "Repite un reporte antes de investigarlo",
             prompt_block(Q["slack"], S["proto"])
@@ -628,15 +527,15 @@ def build() -> str:
         ),
         card(
             "Elige cuánto planear",
-            p("Según el texto del post y el diagrama adjunto:")
+            p("Elige el nivel de detalle según el cambio.")
             + "<ol class=\"steps\">"
             + "<li>Si el diff es pequeño y puedes revisarlo rápido, pídelo y revisa el resultado.</li>"
             + "<li>Si no, empieza con <code>/grill-with-docs</code>.</li>"
             + "<li>Si la sesión se vuelve más grande o confusa de lo esperado, pasa a <code>/wayfinder</code>.</li>"
             + "</ol>"
             + prompt_block(Q["wayfinder"], S["plan"], "Frase para cambiar de modo")
-            + note("Los tres pasos resumen el post y la imagen adjunta. El orden de decisión está en el diagrama del post."),
-            [S["plan"]],
+            + note("Separa la decisión de planear de la revisión antes de publicar."),
+            [S["plan"], REFS["separar"]],
         ),
         card(
             "Planea un cambio grande escribiendo primero el tutorial",
@@ -676,14 +575,15 @@ def build() -> str:
             [S["dex_focus"]],
         ),
         card(
-            "Instala la skill de investigación y planificación",
+            "Investiga y planea con o sin /rpi",
             prompt_block(Q["dex_rpi"], S["dex_rpi"], "Comando")
-            + note("El post presenta <code>/rpi</code> como la skill de investigación, planificación y el flujo qrspi."),
-            [S["dex_rpi"]],
+            + note("Referencia histórica. Dex anunció en noviembre la transición de HumanLayer a Factory. Verifica la disponibilidad antes de instalar. También puedes investigar, planear y probar a mano."),
+            [S["dex_rpi"], REFS["transicion"]],
         ),
     ]))
 
-    sections.append(("verificar", "2. Verificar el trabajo", "El agente debe poder comprobar su propio cambio y dejarte evidencia.", [
+    sections.append(("verificar", "2. Verificar el trabajo", "Pide una señal observable y un caso que deba fallar.", [
+        w.lesson("Una propiedad del POS", "Una propiedad es algo que siempre debe cumplirse. Aunque pulses dos veces, un folio aceptado genera un solo cargo. Un diagrama ayuda a entenderlo. Verifícalo contando los efectos en un proveedor falso antes de aprobar.", "propiedad sospecha", "se cuentan pantallas. Con ella, se cuentan cargos"),
         card(
             "Pide evidencia empírica",
             prompt_block(Q["empirical"], S["empirical"]),
@@ -696,16 +596,16 @@ def build() -> str:
         ),
         card(
             "Aísla, construye, demuestra y publica",
-            p("El diagrama del flujo rstack, leído en la imagen del post, pide:")
+            p("Ejercicio inspirado en el aislamiento, la verificación y la vista previa de rstack.")
             + "<ol class=\"steps\">"
             + "<li>Si la tarea es de solo lectura, no crees worktree, PR ni revisión.</li>"
             + "<li>Actualiza desde origin y crea worktree y rama desde <code>origin/main</code>.</li>"
             + "<li>Implementa siguiendo la arquitectura del proyecto.</li>"
             + "<li>Si cambió el comportamiento, guarda evidencia del fallo antes y del éxito después.</li>"
-            + "<li>Abre el PR con esa evidencia y repite la revisión hasta 5/5 sin hallazgos pendientes.</li>"
+            + "<li>Prepara la evidencia para revisión. Tras dos intentos sin resolver un hallazgo, detente.</li>"
             + "<li>Haz merge solo si se pidió.</li>"
             + "</ol>"
-            + note("Estos pasos se leyeron en la imagen del post. El texto del post no los enumera."),
+            + note("El orden y el límite son una adaptación para practicar en local."),
             [S["rstack"]],
         ),
         card(
@@ -774,6 +674,7 @@ def build() -> str:
     ]))
 
     sections.append(("reglas", "3. Convertir correcciones en reglas", "Cada corrección repetida debe terminar en código, una prueba o una skill.", [
+        w.lesson("Corrige también el ejemplo viejo", "Lauren combina reglas y correcciones de casos existentes. Introduce un ejemplo que debe fallar y otro permitido que debe seguir pasando.", "copiar cuadro", "se copia el patrón viejo. Con ella, la prueba lo bloquea"),
         card(
             "Usa tus correcciones anteriores",
             prompt_block(Q["feedback"], S["feedback"]),
@@ -797,9 +698,9 @@ def build() -> str:
             [S["dex_factory"], S["dex_hooks"]],
         ),
         card(
-            "Borra una skill si el modelo ya la sabe",
+            "Pon a prueba una skill antes de quitarla",
             prompt_block(Q["dex_ablate"], S["dex_ablate"], "Pasos")
-            + note("Si el contenido de la skill coincide con lo que el modelo ya haría, el post pide borrarla."),
+            + note("Compara la misma tarea con y sin la skill en copias separadas. Conserva el resultado antes de decidir."),
             [S["dex_ablate"]],
         ),
         card(
@@ -812,6 +713,7 @@ def build() -> str:
     ]))
 
     sections.append(("contexto", "4. AGENTS.md, contexto y navegación", "Pon cada instrucción donde el agente o CI la pueda usar.", [
+        w.lesson("Ponle nombre al concepto", "Matt renombró CONTEXT.md a GLOSSARY.md en sus skills. En tu repo acuerda con quien recibe mercancía si recibido y disponible significan lo mismo. Usa la distinción en una prueba.", "glosario dominio", "se mezclan dos estados. Con ella, cada uno tiene una regla"),
         card(
             "Reestructura AGENTS.md",
             prompt_block(Q["agentsmd"], S["agentsmd"]),
@@ -831,8 +733,8 @@ def build() -> str:
         ),
         card(
             "Limita archivos enormes",
-            prompt_block(Q["tokens"], S["tokens"]),
-            [S["tokens"]],
+            prompt_block(Q["tokens"], S["tokens"]) + note("Matt aclaró que 5,000 es una heurística. Primero comprueba si cuesta encontrar lo que buscas."),
+            [S["tokens"], REFS["intuicion"]],
         ),
         card(
             "Convierte comentarios de PR en estándares",
@@ -903,23 +805,28 @@ def build() -> str:
     # Verify the follow-up source too.
     must_contain(src("mattpocockuk", "2026-08-04-2084753070437609606.md", "2084753070437609606"), "Always talk in ASD-STE100 Simplified Technical English.")
 
-    sections.append(("auditar", "5. Auditar un código existente", "Prompts listos para pegar. Revisa el diff y los números antes de fusionar.", [
+    def audit_card(title, key, status, extra=""):
+        item = src("theo", "2026-12-24-2136193752117252340.md", status)
+        return card(title, prompt_block(Q[key], item) + extra, [item])
+
+    sections.append(("auditar", "5. Auditar un código existente", "Los originales pueden ordenar cambios amplios. Limita el diagnóstico a un caso antes de decidir si autorizas un parche.", [
+        w.lesson("Laboratorio · 15 minutos, una ruta", "Theo compartió diez ejemplos al acercarse un reinicio de cuota. Empieza con un diagnóstico de lectura. Registra tiempo y errores antes de tocar algo. Detente al agotar el presupuesto o si empeoran los errores. Aprobar un diagnóstico, editar y publicar son decisiones separadas.", "presupuesto evaluar", "el agente agota la cuota. Con ella, se detiene en el límite"),
         card(
             "Lista corta para un modelo capaz",
             p("El post enumera: auditorías de código sobrante, búsqueda de rendimiento con herramientas para verificar, preguntar qué necesita el agente para verificar su trabajo, revisar PRs e issues abiertos, y retomar trabajo atascado permitiendo empezar de cero.")
             + note("Abre el archivo si quieres el texto completo de esos seis puntos."),
             [S["astra"]],
         ),
-        card("Conserva el historial de tus agentes", prompt_block(Q["history"], S["prompts"]), [S["prompts"]]),
-        card("Busca cuellos de CPU, RAM y cómputo", prompt_block(Q["compute"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193755938222190")]),
-        card("Acelera las llamadas a herramientas", prompt_block(Q["tools"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193757372686745")]),
-        card("Caza una mejora grande de rendimiento", prompt_block(Q["tenx"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193758953976207")]),
-        card("Convierte fallos repetidos en evals", prompt_block(Q["evals"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193760891724100")]),
-        card("Audita código sobrante", prompt_block(Q["slop"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193762397438207")]),
-        card("Baja costo y tiempo de espera", prompt_block(Q["money"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193763924226372")]),
-        card("Cierra PRs e issues inútiles", prompt_block(Q["prs"], S["prompts"]) + note("El prompt pide tu aprobación antes de cerrar nada."), [src("theo", "2026-12-24-2136193752117252340.md", "2136193765660610755")]),
-        card("Purga pruebas lentas o inútiles", prompt_block(Q["tests"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193767246094538")]),
-        card("Acelera CI", prompt_block(Q["ci"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193768747589704")]),
+        card("Decide qué historial conservar", prompt_block(Q["history"], S["prompts"]) + note("El original pide seis meses en todas las máquinas. Revisa qué datos puedes conservar y evita guardar conversaciones privadas del cliente."), [S["prompts"]]),
+        audit_card("Busca cuellos de CPU, RAM y cómputo", "compute", "2136193755938222190"),
+        audit_card("Acelera las llamadas a herramientas", "tools", "2136193757372686745"),
+        audit_card("Caza una mejora grande de rendimiento", "tenx", "2136193758953976207"),
+        audit_card("Convierte fallos repetidos en evals", "evals", "2136193760891724100"),
+        audit_card("Audita código sobrante", "slop", "2136193762397438207"),
+        audit_card("Baja costo y tiempo de espera", "money", "2136193763924226372"),
+        audit_card("Cierra PRs e issues inútiles", "prs", "2136193765660610755", note("El prompt pide tu aprobación antes de cerrar nada.")),
+        audit_card("Purga pruebas lentas o inútiles", "tests", "2136193767246094538"),
+        audit_card("Acelera CI", "ci", "2136193768747589704"),
         card("Pide metas más ambiciosas", prompt_block(Q["delusion"], S["delusion"]), [S["delusion"]]),
         card("Separa un cambio difícil de revertir", prompt_block(Q["door"], S["door"]), [S["door"]]),
         card(
@@ -936,20 +843,6 @@ def build() -> str:
         ),
     ]))
 
-    # Extra status ids live in the same thread file.
-    for status in (
-        "2136193755938222190",
-        "2136193757372686745",
-        "2136193758953976207",
-        "2136193760891724100",
-        "2136193762397438207",
-        "2136193763924226372",
-        "2136193765660610755",
-        "2136193767246094538",
-        "2136193768747589704",
-    ):
-        must_contain(S["prompts"], status)
-
     sections.append(("t3", "6. T3 Code y máquinas remotas", "Comandos y comprobaciones para trabajar con T3 Code, Grok Bot y varias máquinas.", [
         card(
             "Conecta Grok Bot con T3 Code",
@@ -960,15 +853,14 @@ def build() -> str:
         ),
         card(
             "Pide a Grok Bot que delegue en T3 Code",
-            p("El ejemplo del post usa un plan y un modelo concretos. Copia la instrucción y cambia el modelo si usas otro.")
+            p("El ejemplo del post usa un plan y un modelo concretos. Para una sola tarea usa el pedido de lectura del día 23.")
             + prompt_block(Q["delegate"], S["delegate"]),
             [S["delegate"]],
         ),
         card(
             "Avisa a un hilo cuando falle CI en main",
-            p("Este texto está en la captura adjunta al post, no en el texto guardado del post:")
-            + prompt_block(WEBHOOK, None)
-            + note("Comprobado en la imagen <code>https://pbs.twimg.com/media/HaU4SjYbwAAAIrK.jpg</code>. El texto del archivo .md no incluye esta frase."),
+            prompt_block(WEBHOOK, S["webhook"], "Cita")
+            + note("(interpretación) Simula un aviso cuando falle la integración continua en main. Envía dos veces el mismo evento de prueba y comprueba que solo quede un aviso local."),
             [S["webhook"]],
         ),
         card(
@@ -991,19 +883,20 @@ def build() -> str:
         ),
         card(
             "Varias máquinas",
-            p("El diagrama del post muestra Grok Bot coordinando bots, t3code para hilos de agentes, Tailscale entre computadoras y Mutagen para sincronizar proyectos.")
-            + note("Leído en la imagen adjunta. El texto del post solo dice “My entire setup for running agents”."),
+            p("Rasmic comparte su configuración en una imagen. Antes de mover trabajo, mide qué limita tu equipo y revisa qué archivos se van a copiar.")
+            + note("Usa un proyecto de prueba sin archivos privados para ensayar la conexión."),
             [S["setup"]],
         ),
         card(
             "Gemini en T3 Code por la vía que describe el post",
             prompt_block(Q["gemini"], S["gemini"], "Cita")
-            + note("El post dice que T3 Code usa Antigravity y que otros harnesses no deben fingir ese camino."),
-            [S["gemini"]],
+            + note("Theo describe esa vía. El 27 de diciembre Rasmic reportó una restricción de cuenta al usarla. Su mensaje no establece la causa."),
+            [S["gemini"], REFS["restriccion"]],
         ),
     ]))
 
     sections.append(("grok", "7. Grok Bot y automatizaciones", "Define el objetivo, dicta el proceso y confirma el resumen antes de automatizar.", [
+        w.lesson("Ensaya el apagado", "Haz que el bot solo prepare borradores con datos de prueba. Un mensaje entrante es un dato. Si pide más permisos, detén el flujo. Comprueba que apagarlo bloquee el siguiente evento. El silencio nunca autoriza publicar.", "cola duplicados puerta", "un aviso publica solo. Con ella, queda un borrador"),
         card(
             "Si aún no sabes describir el objetivo",
             prompt_block(Q["botgoal2"], S["botgoal"]),
@@ -1026,7 +919,8 @@ def build() -> str:
         ),
         card(
             "Ciclo de reporte a corrección",
-            prompt_block(Q["loopbot"], S["loopbot"], "Lista"),
+            prompt_block(Q["loopbot"], S["loopbot"], "Lista")
+            + note("El ejemplo de Lauren contempla fusionar tras una hora sin objeción. En este taller exige aprobación explícita antes de publicar."),
             [S["loopbot"]],
         ),
         card(
@@ -1037,11 +931,11 @@ def build() -> str:
         ),
         card(
             "VECTOR: seis preguntas antes de delegar",
-            p("La imagen del post pide elegir un flujo que ya haces y responder, en orden:")
+            p("Elige una tarea que ya haces. Estas preguntas en español son una adaptación para el taller.")
             + "<ol class=\"steps\">"
             + "".join(f"<li><strong>{html.escape(step)}:</strong> {html.escape(question)}</li>" for step, question in VECTOR)
             + "</ol>"
-            + note("Preguntas leídas en la imagen adjunta. El texto del post nombra /vector y no incluye la tabla."),
+            + note("Matt anunció seis pasos. Puedes hacer el ejercicio sin instalar nada."),
             [S["vector"]],
         ),
         card(
@@ -1070,7 +964,8 @@ def build() -> str:
         ),
     ]))
 
-    sections.append(("diseno", "8. Diseño", "De una referencia visual a una implementación.", [
+    sections.append(("diseno", "8. Diseño", "Prueba si alguien puede terminar la tarea y recuperarse de un error.", [
+        w.lesson("Dos diseños y un cliente con prisa", "Dibuja dos variantes de un formulario. Sin decir cuál prefieres, observa a alguien completar y corregir un envío con teclado en pantalla angosta. Conserva la variante que permita recuperarse sin perder los datos. Anota qué pasó durante la carga.", "diseño prototipo escuchar", "gana la vista bonita. Con ella, pruebas la recuperación"),
         card(
             "Referencias, sistema de diseño y construcción",
             prompt_block(Q["design"], S["design"], "Pasos"),
@@ -1078,45 +973,18 @@ def build() -> str:
         ),
     ]))
 
-    sections.append(("stack", "9. Para tu stack", '<span class="interp">(interpretación)</span> Orden práctico si usas T3 Code, Grok Bot y pstack. Cada paso apunta a una fuente de arriba.', [
-        card(
-            "Hoy",
-            "<ol class=\"steps\">"
-            "<li>En el repo de tu proyecto, ejecuta <code>/create-verification-skill</code> y pide capturas o video de un flujo real.</li>"
-            "<li>Antes del siguiente cambio, pide que el agente repita el problema y luego “How do we make this change fully verifiable?”.</li>"
-            "<li>En T3 Code, conecta Grok Bot con <code>cmd+k \"mcp\"</code> si quieres delegar tareas de programación.</li>"
-            "<li>Elige una tarea repetitiva, aplica las seis preguntas de VECTOR y no dejes que el bot ejecute hasta que confirme el proceso.</li>"
-            "<li>Si una máquina se queda corta, prueba <code>npx t3 connect</code> en otra computadora con Ubuntu.</li>"
-            "<li>Si usas Claude Code, crea una skill <code>verify</code> en <code>.claude/skills/</code> y pide que pruebe el cambio de punta a punta.</li>"
-            "<li>Guarda las decisiones del cambio en un documento del repo antes de compactar o abrir una sesión nueva.</li>"
-            "<li>Instala <code>/show-me</code> y pídele al agente que te explique el estado del cambio antes de revisarlo.</li>"
-            "</ol>"
-            + note("Los tres últimos pasos resumen fuentes de las secciones 2 y 4. El orden de esta lista es una propuesta para tu stack."),
-            [S["verify"], S["restate"], S["verifiable"], S["mcp"], S["vector"], S["t3remote"], S["boris_verify"], S["dex_resume"], S["dex_show"]],
-        ),
-    ]))
-
-    extra = extra_sections()
-    sections.extend(extra)
-
-    nav = [
-        '<a href="#empieza">Empieza aquí</a>',
-        '<a href="#principios">Underlying Principles</a>',
-        '<a href="plan.html">Plan de 30 días</a>',
+    sections.append(("stack", "9. Para tu stack", "Una sola prueba para retomar el trabajo en otra sesión.", w.stack()))
+    sections.extend(extra_sections())
+    sections.insert(0, ("recetas", "Diez prácticas para consultar", "Empieza por aclarar y comprobar. Abre los originales solo como referencia. Pueden instalar herramientas, delegar o publicar cambios.", start))
+    sections[:0] = [
+        ("arcade", "Mesa de revisión", "Apuesta antes de abrir la explicación. Cambia tu elección para volver a intentar.", w.arcade()),
+        ("conexiones", "Conexiones entre autores", "Usa una idea para comprobar otra en tu proyecto.", w.bridges()),
     ]
-    body_sections = []
-    for sid, title, lead, cards in sections:
-        nav.append(f'<a href="#{sid}">{html.escape(title.split(". ", 1)[-1])}</a>')
-        body_sections.append(
-            f'<section id="{sid}"><h2>{html.escape(title)}</h2>'
-            f'<p class="section-lead">{lead}</p>'
-            + "".join(cards)
-            + "</section>"
-        )
+    nav, library = w.library(sections)
     principles_section = section_html(must_contain)
 
     return f"""<!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1129,32 +997,21 @@ def build() -> str:
   <a class="skip" href="#empieza">Saltar al contenido</a>
   <header class="hero">
     <div class="wrap">
-      <p class="kicker">Guía práctica</p>
+      <!-- ilustracion: Aprender a verificar. Sin una prueba el agente solo declara éxito, con ella el fallo se reproduce. Interacción sugerida, cambia la versión y corre el caso. -->
+      <p class="kicker">Taller de Mario · 30 días</p>
       <h1>Cómo construir con agentes de IA</h1>
-      <p class="lede">Pasos, prompts y comandos que puedes usar hoy. Cada punto enlaza al post original y al archivo guardado. Las frases en inglés se copian tal cual. Lo que no es cita va marcado como <span class="interp">(interpretación)</span>.</p>
-      <p class="plan-link"><a href="plan.html">Abrir el plan de 30 días</a></p>
-      <div class="meta">
-        <span>Para Mario Moreno</span>
-        <span>Ventana: 29 jul 2026 – 29 dic 2026</span>
-        <span>3.016 posts guardados</span>
-      </div>
+      <p class="lede">Elige un proyecto, intenta romper la solución y guarda la prueba para mañana.</p>
     </div>
   </header>
-  <nav class="toc" aria-label="Secciones">
-    <div class="wrap">{''.join(nav)}</div>
-  </nav>
+  {nav}
   <main class="wrap">
-    <section id="empieza">
-      <h2>Empieza aquí</h2>
-      <p class="section-lead">Diez acciones de mayor impacto. <span class="interp">(interpretación)</span> El orden es una propuesta de esta página; cada acción sale de un post enlazado.</p>
-      {''.join(start)}
-    </section>
+    {w.workshop()}
     {principles_section}
-    {''.join(body_sections)}
+    {library}
   </main>
   <footer>
     <div class="wrap">
-      <p>Fuentes: Matt Pocock (@mattpocockuk), Theo (@theo), Rasmic (@Rasmic), Lauren Tan (@poteto), Boris Cherny (@bcherny) y Dex Horthy (@dexhorthy). Los prompts se comprobaron contra los archivos en <code>posts/</code>. El prompt del webhook y las tablas de VECTOR, rstack y el diagrama de máquinas se comprobaron en las imágenes adjuntas, porque no están en el texto guardado.</p>
+      <p>3,016 archivos · 29 de julio al 29 de diciembre de 2026. Las fechas corresponden a los mensajes guardados. Los originales conservan su idioma. Las prácticas y los ejemplos son interpretaciones para el taller.</p>
     </div>
   </footer>
   <script src="app.js"></script>
@@ -1165,9 +1022,7 @@ def build() -> str:
 
 def point(text: str, items: list[dict], quote: str | None = None) -> str:
     if quote is not None:
-        for item in items:
-            must_contain(item, quote)
-        text += prompt_block(quote, None, "Cita")
+        text += prompt_block(quote, items[0], "Cita")
     return f'<article class="card"><div>{text}</div>{sources_html(items)}</article>'
 
 
@@ -1200,8 +1055,8 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
         ]),
         ("Agosto", [
             point(
-                "Boris dijo que su equipo usaba Auto mode y ya no quería aprobar cada permiso a mano. Auto mode es un segundo modelo que decide si un comando puede correr.",
-                [S_("bcherny", "2026-08-07-2085807103382519872.md", "2085807103382519872")],
+                "Boris dijo que su equipo usaba Auto mode y ya no quería aprobar cada permiso a mano. En diciembre explicó que otro Claude decide si permite la llamada a una herramienta.",
+                [S_("bcherny", "2026-08-07-2085807103382519872.md", "2085807103382519872"), REFS["auto"]],
                 "The team and I use Auto mode exclusively, and have been for many months.",
             ),
             point(
@@ -1224,7 +1079,7 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
         ]),
         ("Septiembre", [
             point(
-                "Dex presentó <code>/show-me</code> para revisar PRs hechos por agentes.",
+                "Dex mostró cómo usar <code>/show-me</code> para revisar PRs hechos por agentes.",
                 [S_("dexhorthy", "2026-09-01-2094923474426900687.md", "2094923474426900687")],
                 "With the /show-me skill in @humanlayer_dev, we’re making agent-authored PRs as easy to review as possible",
             ),
@@ -1289,7 +1144,7 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
             ),
             point(
                 "Los posts guardados de Matt llegan hasta el 25 de noviembre. En diciembre no hay archivos suyos en esta recolección.",
-                [S_("mattpocockuk", "2026-11-25-2120000000000000000.md", "2120000000000000000")],
+                [S_("mattpocockuk", "2026-11-25-2125567797656977783.md", "2125567797656977783")],
             ),
         ]),
         ("Diciembre", [
@@ -1314,8 +1169,8 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
                 "I talk through my to-do list with Duet on walks",
             ),
             point(
-                "Boris publicó cómo usa Claude Code ahora: Projects, nube, skill verify y rutinas.",
-                [S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821781680509089")],
+                "Boris describió el paso a la nube y mantuvo sesiones locales para tareas de su propia máquina.",
+                [S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821785723757018")],
                 "About six months ago I switched all my work to running in the cloud and haven't looked back.",
             ),
             point(
@@ -1326,21 +1181,20 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
         ]),
     ]
 
-    # Matt's last saved file is found below; the placeholder above is replaced after the scan.
-    matt_files = sorted((ROOT / "posts/mattpocockuk").glob("*.md"))
-    last_matt = matt_files[-1].name
-    if not last_matt.startswith("2026-11-25"):
-        raise SystemExit(f"unexpected last Matt file: {last_matt}")
-    last_status = last_matt.rsplit("-", 1)[-1].removesuffix(".md")
-    timeline[4][1][-1] = point(
-        "Los posts guardados de Matt llegan hasta el 25 de noviembre. En diciembre no hay archivos suyos en esta recolección.",
-        [src("mattpocockuk", last_matt, last_status)],
-    )
-
+    revisions = {
+        "Septiembre": ("¿Instalar primero?", "Compara el mapa de julio con el consejo posterior de Lauren de observar fallos antes de elegir skills.", "mapa inicio", "se instalan todas. Con ella, eliges por necesidad"),
+        "Diciembre-docs": ("Un archivo más corto", "En septiembre Boris recomendaba invertir en CLAUDE.md. Compara con la poda que propone en diciembre. Prueba quitar una instrucción solo en una copia.", "invertir boris", "se borra a ciegas. Con ella, se compara el resultado"),
+        "Noviembre": ("La revisión con evidencia", "Contrasta la revisión automática de Boris en octubre con la precisión de Lauren en noviembre sobre ejecutar y comprobar.", "review matiz", "se acepta una opinión. Con ella, se reproduce el caso"),
+        "Diciembre": ("Del hábito a la medición", "El 21 Theo solía usar esfuerzo alto. El 24 reportó mejor resultado en medio para su evaluación. Repite con tus casos antes de cambiar la configuración.", "alto medio", "el hábito manda. Con ella, decide la prueba"),
+    }
     timeline_cards = []
     for month, cards in timeline:
         timeline_cards.append(f'<h3 class="month">{html.escape(month)}</h3>')
         timeline_cards.extend(cards)
+        if month == "Diciembre":
+            timeline_cards.append(w.lesson(*revisions["Diciembre-docs"]))
+        if month in revisions:
+            timeline_cards.append(w.lesson(*revisions[month]))
 
     agree = [
         card(
@@ -1392,7 +1246,7 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
             + prompt_block("Nowadays, just give Claude a high level prompt the way you would a coworker.", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821793848156191"), "Cita")
             + p("Dex: planea unos 30 minutos y no te pases.")
             + prompt_block("3) plan before you build - 30 minutes up front saves hours during review", S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"), "Cita")
-            + note('<span class="interp">(interpretación)</span> Prueba: toma un cambio chico del juego y pídelo directo. Toma uno grande y planea 30 minutos. Compara cuánto tuviste que corregir después.'),
+            + note('<span class="interp">(interpretación)</span> Ensaya el mismo cambio en dos sesiones limpias, una con entrevista y otra directa. Usa la misma prueba y compara el retrabajo.'),
             [
                 S_("mattpocockuk", "2026-10-08-2108216899439894574.md", "2108216899439894574"),
                 S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821793848156191"),
@@ -1422,7 +1276,7 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
             + prompt_block("Claude then orchestrates subagents to do the work, and bubbles up to me when it needs help.", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821783450460597"), "Cita")
             + p("En otra respuesta del mismo hilo, Boris dice que ya no usa agentes separados para construir y verificar.")
             + prompt_block("I don’t use separate agents anymore. Let Claude figure it out.", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135829829660647748"), "Cita")
-            + note('<span class="interp">(interpretación)</span> Prueba: haz el mismo cambio del juego en una sola sesión y, otro día, con dos sesiones. Compara tiempo y correcciones.'),
+            + note('<span class="interp">(interpretación)</span> Son decisiones compatibles. Puedes concentrarte en una entrega y dividir las pruebas entre agentes.'),
             [
                 S_("dexhorthy", "2026-10-01-2105698983142449180.md", "2105698983142449180"),
                 S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821783450460597"),
@@ -1455,11 +1309,11 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
         ),
         card(
             "Qué leer de un PR",
-            p("Dex escribió que ya no lee las descripciones de los PR. El texto guardado dice “I just read this” y no incluye qué es “this”.")
+            p("Dex escribió que ya no lee las descripciones de los PR. Su frase no identifica por sí sola qué lee en su lugar.")
             + prompt_block("I don’t read the pr descriptions anymore I just read this", S_("dexhorthy", "2026-07-30-2082869797688320364.md", "2082869797688320364"), "Cita")
             + p("Rasmic pide preview, prueba y revisión antes de dar el cambio por listo.")
             + prompt_block("2) agent tests feature out (should be recording)", S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276"), "Cita")
-            + note('<span class="interp">(interpretación)</span> Prueba: en un PR tuyo, lee la descripción y luego abre la preview. Anota cuál de las dos te mostró un problema.'),
+            + note('<span class="interp">(interpretación)</span> Son complementarias. Lee la descripción y abre la vista previa del mismo cambio. Anota cuál de las dos te mostró un problema.'),
             [
                 S_("dexhorthy", "2026-07-30-2082869797688320364.md", "2082869797688320364"),
                 S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276"),
@@ -1467,7 +1321,7 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
         ),
         card(
             "Esfuerzo medio o esfuerzo alto",
-            p("Dex reportó que Opus 5.5 pasó más casos estrictos en esfuerzo medio que en xhigh, en ese benchmark.")
+            p("Dex hizo una corrida por combinación. Reportó que Opus 5.5 pasó más casos estrictos en esfuerzo medio que en xhigh, en ese benchmark.")
             + prompt_block("opus 5.5 did BETTER on medium effort than on xhigh", S_("dexhorthy", "2026-10-27-2115115507183685850.md", "2115115507183685850"), "Cita")
             + p("Boris, ante un modelo que se saltaba pasos, pidió esfuerzo medio o alto.")
             + prompt_block("make sure you’re using medium/high effort", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135848839303327922"), "Cita")
@@ -1483,7 +1337,7 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
             + prompt_block("vibe coding is great for prototypes, learning, side projects, feature-flagged previews, etc", S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "Cita")
             + p("Lauren pide una skill para que el agente pueda verificar su propio trabajo.")
             + prompt_block("/create-verification-skill creates a skill that teaches your agent how to run, control, and debug your app.", S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"), "Cita")
-            + note('<span class="interp">(interpretación)</span> Prueba: en el juego, un experimento de una tarde puede ir sin skill. Un cambio que vas a enseñar o entregar, no.'),
+            + note('<span class="interp">(interpretación)</span> Son compatibles. Prueba a mano el prototipo y automatiza el recorrido si lo vas a repetir.'),
             [
                 S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"),
                 S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"),
@@ -1491,29 +1345,9 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
         ),
     ]
 
-    # The August STE point cites two files; verify both quotes.
+    # These two August summaries do not render a literal.
     must_contain(S_("dexhorthy", "2026-08-03-2084306520955912548.md", "2084306520955912548"), "asking a model to use ASD-STE100 is probably your best lever for now")
     must_contain(S_("mattpocockuk", "2026-08-07-2085681281795232026.md", "2085681281795232026"), "BTW this didn't work")
-    must_contain(S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"), "/create-verification-skill")
-    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821789733499201"), 'The best way to do this is to create a skill called "verify" with instructions.')
-    must_contain(S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276"), "1) preview links")
-    must_contain(S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "6) help agents test their work (browsers, sims, local stacks, ios emulators, etc)")
-    must_contain(S_("poteto", "2026-08-16-2089067865098113024.md", "2089067865098113024"), "2. turn it into a lint rule or test so CI catches it")
-    must_contain(S_("bcherny", "2026-12-25-2136639215517786301.md", "2136639215517786301"), "Look at every past bug and regression, and implement the ci checks that would have prevented them.")
-    must_contain(S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "7) fight slop with deterministic tools.")
-    must_contain(S_("dexhorthy", "2026-10-05-2107211004132368843.md", "2107211004132368843"), "nothing that matters should ever live ONLY in your context window")
-    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821797371326959"), "- docs/DESIGN.md")
-    must_contain(S_("mattpocockuk", "2026-10-06-2107433940638457866.md", "2107433940638457866"), "AGENTS.md is the most common source of token inefficiency.")
-    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821793848156191"), "Nowadays, just give Claude a high level prompt the way you would a coworker.")
-    must_contain(S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"), "3) plan before you build - 30 minutes up front saves hours during review")
-    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135852965693190250"), "Start by deleting your CLAUDE.md’s and other scaffolding, and turning off graph MCPs.")
-    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821783450460597"), "Claude then orchestrates subagents to do the work, and bubbles up to me when it needs help.")
-    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135829829660647748"), "I don’t use separate agents anymore. Let Claude figure it out.")
-    must_contain(S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"), "you should maintain system understanding")
-    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135848839303327922"), "make sure you’re using medium/high effort")
-    must_contain(S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "vibe coding is great for prototypes, learning, side projects, feature-flagged previews, etc")
-    must_contain(S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"), "/create-verification-skill creates a skill that teaches your agent how to run, control, and debug your app.")
-
     return [
         (
             "linea",
@@ -1524,8 +1358,8 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
         (
             "choques",
             "Coincidencias y choques",
-            '<span class="interp">(interpretación)</span> Las coincidencias son prácticas que aparecen en varios de los seis. Los choques muestran los dos lados. La prueba de una línea es para tu proyecto, no un resultado ya medido.',
-            agree + clash,
+            'Vota en los dos primeros casos. Después compara dónde discrepan los autores y qué prácticas puedes combinar.',
+            w.debates() + agree + clash,
         ),
         (
             "plan",
@@ -1533,7 +1367,7 @@ def extra_sections() -> list[tuple[str, str, str, list[str]]]:
             "Un día, una práctica, 30-45 minutos. Los días 7, 14, 21 y 28 son repaso.",
             [
                 '<article class="card"><p><a href="plan.html">Abrir el plan de 30 días</a></p>'
-                "<p>Cada día trae el texto para copiar, el proyecto donde aplicarlo, la comprobación y una semilla para X.</p></article>"
+                "<p>Cada día trae un pedido acotado, la fuente, una comprobación y un espacio para guardar el resultado.</p></article>"
             ],
         ),
     ]

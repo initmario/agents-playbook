@@ -1,14 +1,18 @@
 # Día 24 — Contesta las seis preguntas antes de automatizar
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Antes de dejar un bot solo, deja claro el flujo.
+El anuncio de VECTOR inspira esta adaptación. Usa una tarea que ya hagas a mano, como preparar notas de un cambio.
 
-## La práctica
+## Pedido para el chat
 
-Matt llama VECTOR a una skill para delegar. El texto guardado nombra seis pasos. Las preguntas completas están en la imagen del post, no en el texto. Ábrela y contéstalas. (interpretación)
+Solo lectura. Pregúntame cómo verifico el resultado, cómo trabajo hoy, qué datos hacen falta, qué acciones prohíbo, en qué orden avanzar y qué recordar para evitar duplicados. Espera mi confirmación. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Responde las seis preguntas y recorre en papel una entrada correcta, otra repetida y otra incompleta. No actives el bot.
+
+## Originales de referencia
 
 ```text
 It's called /vector, and it guides you on how to delegate AI for any task.
@@ -18,29 +22,13 @@ It's called /vector, and it guides you on how to delegate AI for any task.
 Six simple steps, and you'll have a workflow that is easy to use, easy to trust, and gets better over time
 ```
 
-## Dónde aplicarlo
-
-Una tarea que ya haces a mano para @initmario o para un cliente, por ejemplo juntar notas de un cambio y pasarlas a un borrador.
-
-## Cómo sabes que funcionó
-
-Tienes las seis respuestas escritas. El bot no ejecutó nada hasta que tú dijiste que el proceso estaba bien.
-
 ## Fuentes
 
 - Post: https://x.com/mattpocockuk/status/2123810087361810663
 - Archivo: `posts/mattpocockuk/2026-11-20-2123810087361810663.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Antes de automatizar una tarea, contesté las preguntas de VECTOR.
+¿Qué paso del proceso te costó más explicar? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Elegí un flujo que ya hago y lo escribí antes de pedirle nada al bot.
-
-**Qué contar:** Si no sé cómo se comprueba, todavía no está listo para dejárselo al bot.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/mattpocockuk/status/2123810087361810663
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Contesta las seis preguntas antes de automatizar. Sin la práctica, se delega sin límites. Con ella, el proceso se confirma. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

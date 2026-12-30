@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,33 +9,35 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Ordena tu AGENTS.md. Sin la práctica, la propuesta modifica el repo. Con ella, solo recibes el inventario. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 11 — Ordena tu AGENTS.md</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Ya tienes un documento de decisiones. Hoy revisas el archivo de instrucciones del repo.</p>
-<h2>La práctica</h2>
-<p>AGENTS.md es el archivo que muchos agentes leen al empezar. Matt propone reordenarlo. Hoy solo pide la propuesta. No apliques los tres cambios sin leerlos.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>/writing-for-agents my AGENTS.md is a hot mess, propose a series of restructurings that:
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Anota qué puede tapar la cámara.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Conserva el nombre al reintentar.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Define qué significa pendiente.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Aclara cuándo una caja queda disponible.</p>
+    <p>Usa el archivo de instrucciones AGENTS.md o un fragmento de ejemplo. La fuente completa tiene un alcance mayor.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Clasifica hasta cinco instrucciones como prueba posible, referencia, decisión o duplicado. Para una indica qué archivo la respalda. No edites, abras PR ni delegues. Detente con la tabla. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Marca una línea que sobra o falta. Comprueba que no hay cambios de archivos ni publicaciones.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2107433940638457866">/writing-for-agents my AGENTS.md is a hot mess, propose a series of restructurings that:
 
 - Remove no-ops
 - Use progressive disclosure
 - Move instructions to CODING_STANDARDS.md
 
-Apply your work over three subagents, each more radical than the last. Create a single PR.</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>El repo que más uses esta semana. Si no tienes AGENTS.md, créalo con cinco líneas reales y luego pega el prompt.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Tienes una propuesta. Marcaste qué línea sobra. No fusionaste nada que no entendiste.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/mattpocockuk/status/2107433940638457866" target="_blank" rel="noopener noreferrer">https://x.com/mattpocockuk/status/2107433940638457866</a></li><li>Archivo: <a href="leer.html?f=posts/mattpocockuk/2026-10-06-2107433940638457866.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Le pedí al agente que proponga cómo ordenar mi AGENTS.md, sin aplicarlo a ciegas.</p>
-<p><strong>Qué intenté:</strong> Pegué el prompt de Matt en el repo de esta semana.</p>
-<p><strong>Qué contar:</strong> Una instrucción que no cambia nada también gasta contexto.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/mattpocockuk/status/2107433940638457866" target="_blank" rel="noopener noreferrer">https://x.com/mattpocockuk/status/2107433940638457866</a></p>
-<p>Esto es una semilla, no el post final.</p>
+Apply your work over three subagents, each more radical than the last. Create a single PR.</pre></details>
+    <div class="sources"><span><a href="https://x.com/mattpocockuk/status/2107433940638457866" target="_blank" rel="noopener noreferrer">@mattpocockuk · 2026-10-06</a> <a href="leer.html?f=posts/mattpocockuk/2026-10-06-2107433940638457866.md&amp;id=2107433940638457866">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-11" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>¿Qué instrucción del repo cambió tu manera de revisar? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-10.html">← Día 10</a>11 de 30<a href="dia-12.html">Día 12 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

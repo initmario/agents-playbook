@@ -421,3 +421,76 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Taller y navegación */
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--warn); outline-offset: 3px; }
+.wrap { max-width: 900px; }
+main { overflow-wrap: anywhere; }
+summary { cursor: pointer; color: var(--accent-ink); font-weight: 650; padding: 9px 0; }
+details[open] > summary { margin-bottom: 6px; }
+nav.toc { background: var(--bg); }
+nav.toc .wrap { position: relative; align-items: center; overflow: visible; }
+.toc details { margin-left: auto; }
+.toc details > summary { margin: 0; font-size: .9rem; }
+.directory {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 6px;
+}
+section, article { scroll-margin-top: 80px; }
+.topic { margin-bottom: 0; border-top: 1px solid var(--line); }
+.topic > details > summary { padding: 15px 0; }
+.topic h2 { display: inline; font-size: 1.25rem; }
+.switcher, .choices { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.choices { justify-content: flex-start; }
+button, input, select {
+  max-width: 100%;
+  min-height: 42px;
+  color: var(--ink);
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid var(--muted);
+  background: var(--paper);
+  border-radius: 8px;
+}
+button { cursor: pointer; color: var(--accent-ink); font-weight: 600; }
+button:hover { background: var(--chip); }
+button[aria-pressed="true"], .journal button { color: white; background: var(--accent); }
+button:disabled { opacity: .6; cursor: default; }
+button.copy { white-space: nowrap; }
+.mission h3 { font-size: 1.45rem; }
+.challenge { font-size: 1.12rem; }
+.journal, .plan article, .plan h1, .plan nav { margin-top: 20px; }
+.journal label, [data-backup] label { display: block; margin: 10px 0; }
+.journal input { display: block; width: 100%; }
+.journal output, [data-day], .quiz [role="status"] { color: var(--accent); font-weight: 600; }
+.sources span { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.days { list-style: none; padding: 0; }
+.days li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.plan .card h2 { margin-top: 0; }
+.post, .original > pre { white-space: pre-wrap; padding: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); font: .9rem/1.5 var(--mono); }
+@media (max-width: 540px) {
+  header.hero { padding: 20px 0 12px; }
+  main { padding-top: 16px; }
+  nav.toc .wrap { gap: 4px; padding: 6px 0; }
+  nav.toc a, .toc details > summary { padding: 8px 5px; font-size: .8rem; }
+  .topic h2 { font-size: 1.1rem; }
+  .choices button { width: 100%; }
+}
+#empieza > .note { margin-bottom: 14px; }
+.switcher + [role="status"]:empty { display: none; }
+@media (max-width: 540px) {
+  #empieza .switcher { gap: 5px; }
+  #empieza .switcher select { max-width: 44vw; }
+}
+.quiz.retry [aria-pressed="true"] { background: var(--warn); }
+.quiz.retry [role="status"] { color: var(--warn); }

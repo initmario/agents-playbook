@@ -1,35 +1,37 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Día 22 — Conecta Grok Bot con T3 Code</title>
+  <title>Día 22 — Prueba tu entorno en T3 Code</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
-    <h1>Día 22 — Conecta Grok Bot con T3 Code</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Ya tienes un flujo de cambio. Hoy conectas las dos herramientas que usas.</p>
-<h2>La práctica</h2>
-<p>Theo indica un atajo en T3 Code para conectar Grok Bot. MCP es la conexión que deja que una herramienta use a la otra.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>cmd+k &quot;mcp&quot;</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>T3 Code, en tu máquina. Sigue los clics que te muestre. El post dice que toma unos 4 clics.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Grok Bot puede ver T3 Code, o tienes el error exacto de la conexión.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/theo/status/2137803098911539676" target="_blank" rel="noopener noreferrer">https://x.com/theo/status/2137803098911539676</a></li><li>Archivo: <a href="leer.html?f=posts/theo/2026-12-29-2137803098911539676.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Conecté Grok Bot con T3 Code para no saltar de app a ciegas.</p>
-<p><strong>Qué intenté:</strong> Usé el atajo que publicó Theo.</p>
-<p><strong>Qué contar:</strong> Si la conexión falla, el error vale más que seguir a mano sin saber por qué.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/theo/status/2137803098911539676" target="_blank" rel="noopener noreferrer">https://x.com/theo/status/2137803098911539676</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Prueba tu entorno en T3 Code. Sin la práctica, se confunde el agente con el bot. Con ella, se comprueba el alcance. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
+    <h1>Día 22 — Prueba tu entorno en T3 Code</h1>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Guarda y recupera la posición del jugador.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Repite el envío sin crear dos solicitudes.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Compara el ticket con el registro de cargos.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Repite un lote con dos entregas distintas de cuatro cajas.</p>
+    <p>Abre T3 Code con Codex, Claude Code o Grok Build según tu instalación. El atajo de Theo corresponde a Grok Bot, una conexión opcional.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Identifica el proyecto local, la versión y el comando de arranque documentado. Enumera permisos faltantes y detente. No conectes servicios. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Arranca localmente con datos ficticios. Si evalúas Grok Bot, revisa por separado qué proyecto podría ver antes de conectarlo.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2137803098911539676">cmd+k &quot;mcp&quot;</pre></details>
+    <div class="sources"><span><a href="https://x.com/theo/status/2137803098911539676" target="_blank" rel="noopener noreferrer">@theo · 2026-12-29</a> <a href="leer.html?f=posts/theo/2026-12-29-2137803098911539676.md&amp;id=2137803098911539676">Leer aquí</a></span><span><a href="https://x.com/theo/status/2130472508730290401" target="_blank" rel="noopener noreferrer">@theo · 2026-12-08</a> <a href="leer.html?f=posts/theo/2026-12-08-2130472508730290401.md&amp;id=2130472508730290401">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-22" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>¿Qué pudiste hacer en local antes de conectar herramientas? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-21.html">← Día 21</a>22 de 30<a href="dia-23.html">Día 23 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

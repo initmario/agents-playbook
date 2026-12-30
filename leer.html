@@ -1,56 +1,65 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Post guardado</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    main { padding-top: 28px; }
-    pre.post {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      font-family: var(--mono);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-  </style>
 </head>
 <body>
-  <main class="wrap">
-    <p><a href="index.html">Volver a la guía</a></p>
+  <main class="wrap plan">
+    <!-- ilustracion: La evidencia vive en un mensaje. Sin ID se abre el inicio del hilo, con ID se destaca la respuesta exacta. Interacción sugerida, alterna hilo y respuesta. -->
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
     <h1 id="titulo">Post guardado</h1>
-    <p class="note" id="estado">Cargando…</p>
-    <pre class="post" id="contenido" hidden></pre>
+    <p id="estado" role="status">Cargando…</p>
+    <pre id="contenido" class="post" hidden></pre>
+    <details hidden><summary>Archivo completo con contexto y extracciones automáticas</summary><pre class="post"></pre></details>
+    <p><a id="archivo" hidden>Descargar Markdown</a></p>
+    <noscript>Abre el enlace al post en la guía para consultar la fuente sin JavaScript.</noscript>
   </main>
   <script>
-    (function () {
-      var params = new URLSearchParams(location.search);
-      var file = params.get("f") || "";
-      var ok = /^posts\/(mattpocockuk|theo|Rasmic|poteto|bcherny|dexhorthy)\/\d{4}-\d{2}-\d{2}-\d+\.md$/.test(file);
-      var estado = document.getElementById("estado");
-      var contenido = document.getElementById("contenido");
-      var titulo = document.getElementById("titulo");
-      if (!ok) {
-        estado.textContent = "Ruta de archivo no válida.";
+    (async function () {
+      const params = new URLSearchParams(location.search);
+      const file = params.get("f") || "";
+      const id = params.get("id");
+      const estado = document.querySelector("#estado");
+      const contenido = document.querySelector("#contenido");
+      const archivo = document.querySelector("#archivo");
+      if (!/^posts\/(mattpocockuk|theo|Rasmic|poteto|bcherny|dexhorthy)\/\d{4}-\d{2}-\d{2}-\d+\.md$/.test(file)) {
+        estado.textContent = "Elige una fuente con el enlace Leer aquí de la guía o de una lección.";
         return;
       }
-      titulo.textContent = file;
-      fetch(file).then(function (res) {
-        if (!res.ok) throw new Error("No se pudo abrir el archivo.");
-        return res.text();
-      }).then(function (text) {
-        estado.hidden = true;
+      archivo.href = file;
+      archivo.download = file.split("/").pop();
+      archivo.hidden = false;
+      try {
+        const response = await fetch(file);
+        if (!response.ok) throw Error();
+        const raw = await response.text();
+        const [header, ...parts] = raw.split("\n## Prompts,")[0].split(/^## Texto completo[^\n]*\n\n/m);
+        const handle = file.split("/")[1];
+        const root = header.match(/\*\*Post:\*\* (\S+)/)[1];
+        const url = id ? "https://x.com/" + handle + "/status/" + id : root;
+        const index = parts.length === 1 ? (url === root ? 0 : -1)
+          : parts.findIndex(p => p.split("\n")[0].endsWith(" — " + url));
+        if (index < 0) throw Error();
+        let part = parts[index];
+        const date = parts.length > 1 ? part.slice(0, 10) : header.match(/\*\*Fecha:\*\* (\S+)/)[1];
+        if (parts.length > 1) part = part.slice(part.indexOf("\n\n") + 2);
+        document.querySelector("#titulo").textContent = "@" + handle + " · " + date;
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = "Ver en X";
+        estado.replaceChildren("Mensaje " + (index + 1) + " de " + parts.length + " · ", link);
+        contenido.textContent = part.split("\n### Post citado")[0].trim()
+          .replace(/^\*\*En respuesta a:\*\*[^\n]*\n+(?:>[^\n]*\n)*/, "").trim();
         contenido.hidden = false;
-        contenido.textContent = text;
-      }).catch(function (err) {
-        estado.textContent = err.message || "No se pudo abrir el archivo.";
-      });
+        document.querySelector("details pre").textContent = raw;
+        document.querySelector("details").hidden = false;
+      } catch {
+        estado.textContent = "No se pudo abrir el mensaje. Consulta el archivo completo.";
+      }
     })();
   </script>
 </body>

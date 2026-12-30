@@ -1,14 +1,18 @@
-# Día 20 — Borra comentarios que solo repiten el código
+# Día 20 — Distingue comentarios útiles de repeticiones
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Menos texto muerto deja más espacio para las decisiones que sí importan.
+Un comentario puede repetir lo obvio o explicar una decisión difícil de cambiar.
 
-## La práctica
+## Pedido para el chat
 
-Matt pide clasificar comentarios. Tautología es un comentario que solo repite lo que el código ya dice. Hoy hazlo en un solo archivo o una carpeta chica.
+Solo lectura. Clasifica los comentarios de un solo archivo. Señala uno redundante y otro que explique una decisión, si existen. Propón el cambio en texto. No abras incidencias ni cambies reglas. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Decide qué explicación conservar. Si quitas una repetición en tu copia, revisa que solo cambió esa línea.
+
+## Originales de referencia
 
 ```text
 Take a look at every code comment in <my codebase | this section of the code>.
@@ -34,29 +38,13 @@ Once this is done:
 - Estimate for me how many lines of code we'll shed by deleting all comments
 ```
 
-## Dónde aplicarlo
-
-Una carpeta del juego o del sitio de cliente. Cambia `<my codebase | this section of the code>` por esa ruta. El resto del prompt se queda igual.
-
-## Cómo sabes que funcionó
-
-Tienes la lista clasificada. Borraste al menos un comentario que solo repetía el código, o anotaste que no había ninguno.
-
 ## Fuentes
 
 - Post: https://x.com/mattpocockuk/status/2123798388227403983
 - Archivo: `posts/mattpocockuk/2026-11-20-2123798388227403983.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Revisé comentarios de una carpeta y separé los que solo repetían el código.
+Una decisión que no es obvia se queda. Un comentario que repite el código, no. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Pegué el prompt de Matt sobre una sola sección.
-
-**Qué contar:** Una decisión que no es obvia se queda. Un comentario que repite el código, no.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/mattpocockuk/status/2123798388227403983
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Distingue comentarios útiles de repeticiones. Sin la práctica, se borra el motivo. Con ella, se conserva la decisión. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

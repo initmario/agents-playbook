@@ -1,14 +1,18 @@
 # Día 10 — Guarda las decisiones fuera del chat
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Las decisiones de los días anteriores no deben vivir solo en la sesión.
+El contexto es lo que otra sesión necesita para retomar el trabajo.
 
-## La práctica
+## Pedido para el chat
 
-Dex pide pasar el contexto a un documento. Contexto es lo que el agente necesita para seguir. Si cierras la sesión, el documento queda.
+Solo lectura. Resume una decisión de este cambio, la alternativa rechazada y la prueba que podría hacerme cambiar de opinión. Devuelve una nota corta. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Guarda la nota en tu copia y prueba en otro hilo si basta para repetir el caso.
+
+## Originales de referencia
 
 ```text
 1. make sure all context/decisions are into a doc in the artifacts (design, research, etc)
@@ -18,29 +22,13 @@ Dex pide pasar el contexto a un documento. Contexto es lo que el agente necesita
 But the core approach is "offload all context to artifacts so resume / handoff is really easy" - nothing that matters should ever live ONLY in your context window
 ```
 
-## Dónde aplicarlo
-
-Juego de Tapachula. Crea `docs/decisiones.md` con tres decisiones ya tomadas, por ejemplo cómo se mueve la cámara.
-
-## Cómo sabes que funcionó
-
-Cerraste la sesión, abriste una nueva y el agente pudo seguir leyendo ese archivo. Si inventó otra decisión, el archivo estaba incompleto.
-
 ## Fuentes
 
 - Post: https://x.com/dexhorthy/status/2107211004132368843
 - Archivo: `posts/dexhorthy/2026-10-05-2107211004132368843.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Lo que importa de una sesión ya no se queda solo en el chat.
+Retomar el trabajo sale más fácil si el archivo existe. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Pasé tres decisiones del juego a un documento y abrí una sesión nueva.
-
-**Qué contar:** Retomar el trabajo sale más fácil si el archivo existe.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/dexhorthy/status/2107211004132368843
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Guarda las decisiones fuera del chat. Sin la práctica, solo el chat conoce el motivo. Con ella, el relevo conserva la decisión. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

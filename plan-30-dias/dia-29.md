@@ -1,14 +1,18 @@
-# Día 29 — Haz un cambio del juego de punta a punta
+# Día 29 — Entrega un cambio de punta a punta
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Junta resumen, verificación, documento y evidencia.
+Usa el juego, el sitio, el POS o TACSA. Elige una mejora pequeña y reserva un caso del día 19.
 
-## La práctica
+## Pedido para el chat
 
-Un solo cambio del juego. Primero el resumen. Luego la prueba. Al final, la decisión queda en el documento.
+Solo en local. En una copia local limpia resume el objetivo y comprueba la situación inicial. Si el alcance está claro, aplica solo la mejora descrita. Ejecuta el caso nuevo y la prueba anterior. Muestra el diff y explica cómo volver atrás. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Revisa el cambio mínimo y ensaya el regreso en otra copia. Si se pierde el caso anterior, no des por terminada la entrega.
+
+## Originales de referencia
 
 ```text
 restate in your own words what you think my goals are and what the problem i'm trying to solve is
@@ -22,14 +26,6 @@ How do we make this change fully verifiable?
 1. make sure all context/decisions are into a doc in the artifacts (design, research, etc)
 ```
 
-## Dónde aplicarlo
-
-Juego 3D de Tapachula, en T3 Code.
-
-## Cómo sabes que funcionó
-
-Hay resumen aceptado, prueba repetible y una línea nueva en el documento de decisiones.
-
 ## Fuentes
 
 - Post: https://x.com/poteto/status/2104744961904394699
@@ -39,16 +35,8 @@ Hay resumen aceptado, prueba repetible y una línea nueva en el documento de dec
 - Post: https://x.com/dexhorthy/status/2107211004132368843
 - Archivo: `posts/dexhorthy/2026-10-05-2107211004132368843.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Hoy un cambio del juego pasó por resumen, prueba y nota escrita.
+¿Qué pasó con la prueba anterior al agregar la mejora? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** No abrí tres tareas. Cerré una sola de punta a punta.
-
-**Qué contar:** Si falta una de las tres piezas, el cambio todavía no está cerrado.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/poteto/status/2104744961904394699
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Entrega un cambio de punta a punta. Sin la práctica, un arreglo rompe lo anterior. Con ella, ambos casos pasan. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
