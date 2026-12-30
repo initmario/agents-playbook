@@ -41,7 +41,7 @@ PRINCIPLES = [
         "name": "Cerrar el ciclo",
         "statement": "El agente tiene que poder comprobar su propio trabajo; si no puede, tú sigues siendo el cuello de botella.",
         "why": "Un modelo más capaz escribe más rápido y también se equivoca más rápido. La comprobación sigue haciendo falta porque el resultado se juzga por lo que el programa hace, no por lo bien que el modelo habla.",
-        "apply": "Esta semana, en el juego 3D de Tapachula, corre <code>/create-verification-skill</code> en pstack y no aceptes un cambio hasta ver un video o una captura del flujo de entrar a la plaza.",
+        "apply": "En el juego 3D de Tapachula, corre <code>/create-verification-skill</code> en pstack y no aceptes un cambio hasta ver un video o una captura del flujo de entrar a la plaza.",
         "links": [
             ("Verificar el trabajo", "#verificar"),
             ("Día 2", "dia-02.html"),
@@ -89,7 +89,7 @@ PRINCIPLES = [
         "name": "El código es el entorno",
         "statement": "El código, los tipos y los lints deciden qué errores puede cometer el agente; una instrucción en prosa no lo decide.",
         "why": "Los modelos copian lo que ya existe y toman el camino corto. Eso no cambia cuando el modelo mejora: si el mal patrón sigue siendo fácil de escribir, el siguiente agente lo vuelve a escribir.",
-        "apply": "Esta semana, en un sitio de cliente, toma una corrección que ya le hiciste dos veces al agente y conviértela en un lint, un tipo o un cambio de API, en lugar de repetir la instrucción en el chat.",
+        "apply": "En un sitio de cliente, toma una corrección que ya le hiciste dos veces al agente y conviértela en un lint, un tipo o un cambio de API, en lugar de repetir la instrucción en el chat.",
         "links": [
             ("Convertir correcciones en reglas", "#reglas"),
             ("Día 5", "dia-05.html"),
@@ -134,7 +134,7 @@ PRINCIPLES = [
         "name": "La prosa se queda vieja",
         "statement": "Una spec, un comentario o una skill que solo repite el código se desincroniza; lo que se puede comprobar con un test o un lint no debe vivir solo en texto.",
         "why": "El código cambia y el texto no se actualiza solo. Un modelo más listo lee el texto viejo con más confianza, y por eso el texto suelto sigue siendo un riesgo.",
-        "apply": "Esta semana, abre el AGENTS.md del juego o de un cliente y borra cada frase que el código, un tipo o un test ya dicen. Deja solo lo que un check no puede decidir.",
+        "apply": "Abre el AGENTS.md del juego o de un cliente y borra cada frase que el código, un tipo o un test ya dicen. Deja solo lo que un check no puede decidir.",
         "links": [
             ("AGENTS.md, contexto y navegación", "#contexto"),
             ("Día 11", "dia-11.html"),
@@ -223,7 +223,7 @@ PRINCIPLES = [
         "name": "El humano se queda con el juicio",
         "statement": "Un modelo más capaz escribe más código; decidir qué construir, qué está bien y qué no se puede delegar del todo.",
         "why": "La parte táctica se abarata. La decisión de qué vale la pena, y la barra de calidad, siguen siendo de quien responde por el producto. Un modelo mejor no elige tus prioridades.",
-        "apply": "Esta semana, escribe en una nota corta el objetivo del juego y la barra de un sitio de cliente. Deja la implementación al agente y revisa tú cualquier decisión difícil de deshacer.",
+        "apply": "Escribe en una nota corta el objetivo del juego y la barra de un sitio de cliente. Deja la implementación al agente y revisa tú cualquier decisión difícil de deshacer.",
         "links": [
             ("Empieza aquí", "#empieza"),
             ("Día 18", "dia-18.html"),
@@ -313,7 +313,7 @@ PRINCIPLES = [
         "name": "El fallo repetido se vuelve un check",
         "statement": "Si corriges el mismo error dos veces, el arreglo duradero es un lint, un test o un cambio de código, no otra conversación.",
         "why": "Cada generación de modelos vuelve a cometer los errores que el entorno todavía permite. Convertir el fallo en un check hace que el siguiente modelo, y el siguiente mes, no dependan de que alguien se acuerde.",
-        "apply": "Elige un bug del juego o de un cliente que ya hayas corregido más de una vez. Esta semana pide un test o un lint que falle si ese bug vuelve.",
+        "apply": "Elige un bug del juego o de un cliente que ya hayas corregido más de una vez. Pide un test o un lint que falle si ese bug vuelve.",
         "links": [
             ("Convertir correcciones en reglas", "#reglas"),
             ("Día 5", "dia-05.html"),
