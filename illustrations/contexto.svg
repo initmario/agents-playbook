@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 600 382" role="img" aria-label="Las tarjetas de contexto se archivan detrás de un índice AGENTS.md para consultar solo lo necesario.">
+  <defs>
+    <g id="file-card">
+      <path d="M0 0h19v-11q0-3 3-3h42q3 0 3 3V0h111v134H0z" class="surface"/>
+      <path d="M0 9h178m-178 9h178M28-7h29"/>
+      <path d="M17 33h86m-86 10h124M17 53h108M17 63h127M17 73h96M17 83h72" class="fine"/>
+    </g>
+  </defs>
+  <path d="M159 191l135-67 167 81v93l-135 68-167-80Z" class="side"/>
+  <path d="M159 191l135-67 167 81-135 67Z" class="wash"/>
+  <path d="M172 191l122-60 154 74-122 60Z" class="deep"/>
+  <g data-move="0 107">
+    <use href="#file-card" transform="matrix(.9 .44 0 1 281 24)"/>
+  </g>
+  <g data-move="0 84">
+    <use href="#file-card" transform="matrix(.9 .44 0 1 252 62)"/>
+  </g>
+  <g data-move="0 61">
+    <use href="#file-card" transform="matrix(.9 .44 0 1 223 100)"/>
+  </g>
+  <g data-move="0 36">
+    <g transform="matrix(.9 .44 0 1 193 132)">
+      <path d="M0 0h91v-16h80V0h7v132H0Z" class="wash"/>
+      <path d="M91 0v-16h80V0Z" class="ink"/>
+      <text x="99" y="-4" font-family="monospace" font-size="12" fill="var(--paper)" stroke="none">AGENTS.md</text>
+      <path d="M14 20h14l7-6m-7 6 7 6M14 37h14l7-6m-7 6 7 6M14 54h14l7-6m-7 6 7 6M45 20h78M45 37h110M45 54h58"/>
+    </g>
+  </g>
+  <path d="M326 272l135-67v93l-135 68Z" class="side"/>
+  <path d="M326 281l135-67M326 357l135-68M335 296l117-59v38l-117 59z" class="fine"/>
+  <g transform="matrix(1 .48 0 1 159 191)">
+    <rect width="167" height="94" class="surface"/>
+    <path d="M0 9h167M0 85h167"/>
+    <rect x="38" y="23" width="91" height="39" rx="3" class="side"/>
+    <rect x="44" y="28" width="79" height="24" rx="1" class="surface"/>
+    <path d="M52 36h50m-50 7h64M40 62h88v5H40Z"/>
+    <circle cx="18" cy="47" r="2.5" class="ink"/><circle cx="149" cy="47" r="2.5" class="ink"/>
+  </g>
+  <g data-fade="" data-range=".65 0">
+    <path class="guide" d="M185 129v67M450 97v102"/>
+    <text class="label" x="49" y="88">CONTEXTO</text><path d="M142 83h91l-6-3m6 3-6 3"/>
+    <text class="label" x="480" y="172">ÍNDICE</text><path d="M471 167h-39l-46 14-7 2 5-5"/>
+  </g>
+</svg>
