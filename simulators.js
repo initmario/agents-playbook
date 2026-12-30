@@ -44,7 +44,7 @@
     return sequence;
   }
 
-  const models = { empieza: search, verificar: verify };
+  const models = { empieza: search, verificar: verify, ...window.workshopDemos };
   for (const sim of document.querySelectorAll("[data-demo]")) {
     const find = selector => sim.querySelector(selector);
     const modes = [...sim.querySelectorAll(".sim-options button")];
@@ -56,7 +56,13 @@
     let mode = 0, step = 0, last;
 
     function render() {
-      const sequence = models[sim.dataset.demo]({ sim, step, mode, write, show, part });
+      if (sim.dataset.demo === "juego" && step !== 1) input.value = step ? 10 : 0;
+      const value = input.type === "checkbox" ? input.checked : input.valueAsNumber;
+      if (input.type === "range") {
+        const output = find("output");
+        output.value = value + output.dataset.unit;
+      }
+      const sequence = models[sim.dataset.demo]({ sim, step, mode, write, show, part, value });
       last = sequence.length - 1;
       step = Math.min(step, last);
       sim.dataset.step = step;
@@ -71,26 +77,34 @@
 
     function choose(i) {
       mode = i;
-      step = Math.min(step, 2);
+      if (sim.dataset.demo === "verificar") step = Math.min(step, 2);
       render();
     }
     modes.forEach((button, i) => button.addEventListener("click", () => choose(i)));
-    input.addEventListener("input", () => { step = 0; render(); });
+    input.addEventListener("input", () => {
+      if (sim.dataset.demo === "juego") step = 1;
+      if (input.type === "search" || sim.dataset.demo === "verificar") step = 0;
+      render();
+    });
     for (const sample of sim.querySelectorAll("[data-sample]")) {
       sample.addEventListener("click", () => { input.value = sample.dataset.sample; step = 0; render(); });
     }
     find(".restart").addEventListener("click", () => {
-      input.value = input.defaultValue;
+      if (input.type !== "checkbox") input.value = input.defaultValue;
       input.checked = input.defaultChecked;
       step = mode = 0;
       render();
     });
-    find(".previous").addEventListener("click", () => { step--; render(); });
-    advance.addEventListener("click", () => {
-      if (step === last) return choose(1 - mode);
-      step++;
+    function move(delta) {
+      step += delta;
+      if (sim.dataset.demo === "juego" && step === 1) input.value = 5;
       if (step === 2 && input.type === "search") input.value = "cafe";
       render();
+    }
+    find(".previous").addEventListener("click", () => move(-1));
+    advance.addEventListener("click", () => {
+      if (step === last) return choose(1 - mode);
+      move(1);
     });
     render();
   }

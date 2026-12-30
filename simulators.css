@@ -82,3 +82,7 @@
 @media (prefers-reduced-motion: reduce) {
   .scene [data-part] { transition: none; }
 }
+.range { display: flex; width: 100%; gap: 12px; font-size: 14px; align-items: center; }
+.range input { min-width: 64px; width: 30%; flex: 1; height: 36px; accent-color: var(--accent); }
+.range output { color: var(--accent); font: 14px var(--mono); }
+.sim .scene .faint { opacity: .25; }

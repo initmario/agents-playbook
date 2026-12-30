@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 520 280" role="img" aria-label="Una terminal consulta el registro de cobros de un proveedor de prueba.">
+  <path class="guide" d="M170 115h181m0 14H170"/>
+  <path d="M296 110l8 5-8 5m-66 4-8 5 8 5"/>
+  <g transform="translate(32 46)">
+    <path d="M0 18l47-24h141l-47 24Z" class="wash"/>
+    <path d="M141 18l47-24v97l-47 24Z" class="side"/>
+    <rect y="18" width="141" height="97" class="surface"/>
+    <rect x="8" y="26" width="125" height="76" rx="3" class="ink"/>
+    <text x="70" y="55" text-anchor="middle" class="reverse">FOLIO A</text>
+    <text x="70" y="83" text-anchor="middle" class="reverse" data-text="terminal">$180</text>
+    <path d="M0 115h141l-20 36H-20Z" class="wash"/>
+    <path d="M-20 151v7h141l20-36v-7l-20 36Z" class="side"/>
+    <path d="M9 124h119M4 133h119M-1 142h119" stroke-linecap="butt" stroke-dasharray="10 4" stroke-width="5"/>
+  </g>
+  <text x="101" y="238" text-anchor="middle">CAJA</text>
+  <g data-part="signal">
+    <circle cx="266" cy="122" r="26" class="surface"/>
+    <path d="M255 111l22 22m-22 0 22-22" stroke-width="4"/>
+  </g>
+  <g transform="translate(339 39)">
+    <path d="M0 0h147v155l-10-9-11 9-10-9-11 9-10-9-11 9-10-9-11 9-10-9-11 9-10-9-11 9-10-9-11 9Z" class="surface"/>
+    <path d="M12 15h123M12 90h123M12 97h123"/>
+    <text x="16" y="43" data-text="one">—</text>
+    <text x="16" y="77" data-text="two">—</text>
+    <text x="74" y="126" class="large" data-text="paid" text-anchor="middle">$0</text>
+  </g>
+  <text x="412" y="238" text-anchor="middle">PROVEEDOR</text>
+</svg>

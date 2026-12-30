@@ -22,8 +22,28 @@ def section_intro(title: str, lead: str, illustration: str = "") -> str:
     )
 
 
+def switch(label: str, checked: bool = True) -> str:
+    return f'<label class="fault"><input type="checkbox"{" checked" if checked else ""}> {escape(label)}</label>'
+
+
+def slider(label: str, start: int, stop: int, value: int, unit: str = "") -> str:
+    return (f'<label class="range">{label} '
+            f'<input type="range" min="{start}" max="{stop}" value="{value}">'
+            f'<output data-unit="{unit}">{value}{unit}</output></label>')
+
+
 def simulator(name: str) -> str:
     specs = {
+        "copia": ("¿Qué versión puedes recuperar?", "Vas a borrar el título de la portada.",
+                  ("Editar original", "Editar copia"), switch("Borrar también la foto", False)),
+        "juego": ("¿Rodeó el muro?", "Los dos recorridos terminan en la plaza.",
+                  ("Sin colisión", "Con colisión"), slider("Tiempo", 0, 10, 5, " s")),
+        "sitio": ("¿Hay que escribir todo otra vez?", "Envía una solicitud y provoca un corte de red.",
+                  ("Borrar al enviar", "Conservar borrador"), switch("Cortar la red en el primer intento")),
+        "pos": ("¿Cobrar de nuevo?", "La caja envía el folio A por $180.",
+                ("Repetir el cobro", "Consultar A"), switch("Perder la respuesta de A")),
+        "tacsa": ("¿Entraron dos veces las mismas cajas?", "El pedido admite hasta diez cajas.",
+                  ("Sumar con tope", "Revisar folio"), switch("Usar otro folio en la segunda fila", False)),
         "empieza": (
             "¿Qué debe hacer el buscador?",
             "Quieres encontrar «Café» aunque escribas «cafe».",
@@ -35,7 +55,7 @@ def simulator(name: str) -> str:
             "¿Quién descubre el fallo?",
             "Una nota guardada debe seguir ahí al recargar.",
             ("Sin verificación", "Con verificación"),
-            '<label class="fault"><input type="checkbox" checked> Introducir un fallo al guardar</label>',
+            switch("Introducir un fallo al guardar"),
         ),
     }
     title, goal, modes, control = specs[name]

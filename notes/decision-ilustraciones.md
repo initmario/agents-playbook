@@ -6,6 +6,15 @@ Mario eligió **B, SVG a mano**. Le gustó más el estilo, pero los primeros dib
 
 - **Empieza aquí.** Pedir al agente que repita una condición que se pueda probar evita construir el buscador equivocado. Una terminal recibe «añade un buscador» o «encuentra Café con cafe» y el lector ensaya las mismas búsquedas en ambos casos.
 - **Verificar el trabajo.** Un «ya está» no prueba que la nota sobreviva a una recarga. Una sonda pulsa Guardar y recarga la app, así el fallo vuelve al agente para que lo corrija antes de entregar, mientras que sin la prueba lo recibe el lector.
+
+### El taller
+
+- **Copia de trabajo.** Antes de editar, separa una copia del original. Dos documentos y una goma muestran qué contenido se conserva al descartar el intento.
+- **Tapachula 3D.** Una foto final no demuestra que la colisión funciona. Un marcador recorre dos caminos hacia la misma plaza y un deslizador revela el primer cruce del muro.
+- **Sitio de cliente.** Conservar el borrador permite reintentar sin volver a escribir. El formulario muestra cuántos campos se pierden cuando cortas la conexión.
+- **POS.** Perder la respuesta no deshace el cobro. La caja y el proveedor conservan estados distintos y el folio permite consultarlos antes de volver a cobrar.
+- **TACSA.** Un saldo final correcto puede ocultar una recepción duplicada. Dos filas de cajas se llenan por suma o por folio según los recibos que introduce el lector.
+
 ## Coste de los prototipos
 
 Medí los bytes UTF-8 de cada elemento SVG completo del ensayo y comprimí cada uno por separado con gzip. El HTML, el CSS y el controlador compartido quedan fuera de esta comparación.
