@@ -49,3 +49,83 @@ La prueba está en el commit `224219f` de la rama de diseño. Requiere la skill 
 - **Línea de tiempo.** La cinta de meses contrasta recomendaciones fechadas y muestra cuándo falta evidencia.
 - **Choques.** Dos vagones se cruzan. Decidir según las consecuencias del cambio evita tratar un envío real como si fuera una vista previa.
 - **Plan.** Un calendario de cuatro entregas distingue leer de demostrar. Cada corte trae una variación para intentar romper la prueba.
+
+## Retos de las tarjetas
+
+Estas escenas comparten piezas como los folios, el reloj y la caja, y cambian el recorrido según la decisión. Las preguntas con opciones de la guía conservan sus botones y su razonamiento. Los ejemplos añadidos son simulaciones locales con cifras ficticias.
+
+### Principios
+
+1. **Ciclo.** Una pantalla que promete éxito y un disco que se vacía al recargar separan decir de demostrar.
+2. **Entorno.** Una puerta frente a la caja impide que entre una cantidad negativa.
+3. **Prosa.** Una carpeta cambia de lugar y una flecha señala cuándo deja de servir el mapa.
+4. **Alinear.** La instrucción llega al sobre de salida o se detiene en borradores según el límite que el agente repite.
+5. **Juicio.** Una llave de revisión deja en espera el dinero que se iba a transferir.
+6. **Palabra.** Un mapa del recorrido delata el obstáculo atravesado que la foto de llegada oculta.
+7. **Prueba.** Un billete duplicado se frena al repetir un caso conocido.
+8. **Plan.** Un reloj asigna más revisión al envío irreversible que al ajuste de una copia.
+
+### Mesa, conexiones y choques
+
+- El cruce entre una paleta y un buzón separa lo que se descarta de lo que sale al público.
+- Una calculadora con la cuenta vacía delata el total escrito a mano.
+- Un fotograma fechado revela si se vio el mismo cambio que se va a aprobar.
+- Dos filas de cajas obedecen a las recepciones del ejercicio para comparar tope y folio.
+- Un micrófono pierde el «no» al dictar y la lectura de vuelta lo recupera.
+- Una avería provocada separa el test que siempre pasa de la alarma que funciona.
+- La ruta del mapa se entrega en otra sesión para que encuentre el alta.
+- El contador de cuadros descubre la reserva de memoria que se repite en cada uno.
+- Una cinta de eventos con memoria conserva solo un trabajo por aviso.
+- Dos sondas miden entrada y salida para encontrar la primera desviación.
+- Una regla se ensaya con un expediente nuevo para decidir si merece conservarse.
+- Un proveedor falso cuenta cuántos cargos pasaron desapercibidos en la revisión.
+- Una línea en el editor y una carta en el buzón muestran que importa el efecto del cambio.
+- Dos recibos revelan si la propina se calcula en un lugar o en dos.
+- Una devolución parcial exige conservar el folio además del saldo.
+- Un reloj de una hora se agota con cada interrupción.
+- Una visita al formulario permite añadir el caso real que faltaba en la prueba.
+
+### Herramientas y meses
+
+- Dos carpetas de proyecto distinguen el hilo correcto antes de editar.
+- Una etiqueta de versión en el disco permite recuperar el punto de partida.
+- Una ficha con comando y resultado da al relevo una prueba repetible.
+- Un cajón de archivos incluye la pieza nueva que la comparación omitía.
+- Una caja de herramientas se llena según el fallo observado.
+- Una lupa sigue un cobro más allá de la opinión del revisor.
+- Una tijera recorta el manual y un segundo recorrido comprueba si se perdió una instrucción.
+- Un cronómetro compara dos esfuerzos sobre el mismo caso.
+
+### Entregas y días
+
+- **Días 7, 14, 21 y 30.** El mapa acelera el movimiento, la pantalla recibe un nombre largo, la caja se reinicia y el almacén recibe otro folio. Cada entrega enfrenta el caso original a esa variación.
+- **01.** Un micrófono y un sobre muestran lo que pasa si el agente no repite una prohibición.
+- **02.** El reloj registra el primer intento para comprobar si el siguiente mejoró.
+- **03.** El enchufe que falta en la consola revela qué dependencia impide probar.
+- **04.** Una pantalla encendida no garantiza que el mando mueva al personaje.
+- **05.** Un molde defectuoso sigue reproduciendo el error hasta corregir la plantilla.
+- **06.** Una línea de código abre el buzón y obliga a revisar la consecuencia antes de actuar.
+- **07.** Un segundo mando repite el fallo solo si conserva la ruta.
+- **08.** Un reloj limita el esfuerzo antes de que se consuma la tarde.
+- **09.** La cinta del bot puede lanzar una sola tarea de diagnóstico o repetir una sospecha.
+- **10.** Una ficha de diseño guarda el motivo cuando se cierra la conversación.
+- **11.** El inventario apunta al manual sin editarlo cuando se respeta la lectura.
+- **12.** Una regla sobre la pantalla señala cuál de dos tamaños cumple el mínimo.
+- **13.** Una prensa comprime el historial y puede perder la prohibición de publicar.
+- **14.** Otro hilo abre la carpeta al día siguiente y busca la decisión que falta.
+- **15.** Un mapa deja ver el salto de pared que oculta la meta.
+- **16.** El sello de fecha del video se coteja con la versión en revisión.
+- **17.** La caja consulta el folio después del reinicio para evitar un cobro doble.
+- **18.** Una flecha del mapa se comprueba siguiendo la ruta en la aplicación.
+- **19.** Una alarma cambia al reintroducir el error y al repararlo.
+- **20.** Dos notas junto al cobro distinguen repetir el código de explicar el motivo.
+- **21.** La barrera de publicación aplica la regla incluso con la conversación cerrada.
+- **22.** La antena del bot y la consola local aclaran quién recibe el encargo.
+- **23.** Una cola con un solo permiso impide que una investigación quede encendida.
+- **24.** Una puerta con seis condiciones deja un proceso sin límites en espera.
+- **25.** Dos sobres con el mismo identificador entran en la cola y se cuentan las salidas.
+- **26.** El reloj y el contador de errores permiten verificar dos metas a la vez.
+- **27.** Un formulario cortado por la red permite medir el coste de un reintento.
+- **28.** Un mapa con una pista menos deja ver dónde se atasca el relevo.
+- **29.** Dos cajas con folios distintos protegen el caso anterior al corregir el nuevo.
+- **30.** Una lista se enfrenta a un ejemplo reservado para decidir si ahorra pasos.
