@@ -28,8 +28,8 @@
     <g transform="matrix(1 -.48 .86 .48 80 277)">
       <use href="#month"/><use href="#month" x="128"/>
     </g>
-    <g data-move="219 -105">
-      <use href="#spool" x="132" y="260"/>
+    <g data-part="cursor">
+      <use href="#spool"/>
     </g>
   </g>
   <g class="label">

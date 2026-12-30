@@ -30,10 +30,10 @@
   </g>
   <path d="M220 154q68 29 100 7l20-13M265 132q28 17 50 5l23-11" stroke-width="6"/>
   <path d="M220 154q68 29 100 7l20-13M265 132q28 17 50 5l23-11" stroke-width="3" stroke="var(--paper)"/>
-  <g data-move="140 -67">
+  <g data-part="mail">
     <use href="#wagon" x="80" y="209"/>
   </g>
-  <g data-move="118 57" data-range="0 .7">
+  <g data-part="review">
     <use href="#wagon" x="91" y="41"/>
   </g>
   <path d="M318 230l46 21 41-21-46-22z" class="wash"/>
@@ -44,8 +44,8 @@
     <circle cx="350" cy="171" r="12" class="ink"/>
   </g>
   <g class="label">
-    <text x="106" y="340">CHOQUE</text>
-    <text x="333" y="44">ACUERDO</text>
+    <text x="106" y="340">ENVÍO</text>
+    <text x="333" y="44">SALIDA</text>
   </g>
   <path d="M181 334h57l30-78m0 0-6 6m6-6v8M421 39h50l7 14m0 0-6-4m6 4v-7"/>
 </svg>

@@ -101,3 +101,6 @@
 @media (prefers-reduced-motion: reduce) {
   .scene [data-move], .scene [data-fade] { transition: none; }
 }
+[data-demo="principios"] .experiment { flex-wrap: wrap; font-size: 14px; }
+[data-demo="principios"] .range { width: auto; flex: 1; }
+.sim select { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--paper); }

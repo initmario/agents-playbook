@@ -34,6 +34,10 @@ def slider(label: str, start: int, stop: int, value: int, unit: str = "") -> str
 
 def simulator(name: str) -> str:
     specs = {
+        "principios": ("¿Hay ejemplos de todos?", "Consulta las ocho matrices de citas de esta guía.",
+                       ("Dar por hecho", "Buscar citas"), '<label>Autor <select>' +
+                       "".join(f'<option>{a}</option>' for a in ("Matt","Theo","Rasmic","Lauren","Boris","Dex")) +
+                       '</select></label>' + slider("Mes", 7, 12, 12)),
         "planear": ("¿Cambiar uno o todos?", "El cliente solo quiere corregir el campo de teléfono.",
                     ("Asumir", "Preguntar"), slider("Campos que piensas tocar", 1, 6, 4)),
         "reglas": ("¿Volverá el fallo?", "Los descuentos no pueden dejar un total negativo.",
@@ -59,7 +63,7 @@ def simulator(name: str) -> str:
         "arcade": ("¿La prueba puede fallar?", "La función debe sumar 80 y 40.",
                    ("Fijar total", "Llamar a sumar"), switch("Romper la función")),
         "conexiones": ("¿Qué recibe el siguiente hilo?", "Deja una prueba que otra sesión pueda repetir.",
-                       ("Solo el resumen", "Prueba y resultado"), switch("Cambiar de sesión")),
+                       ("Enviar primero", "Probar primero"), switch("Guardar el resultado")),
 
         "copia": ("¿Qué versión puedes recuperar?", "Vas a borrar el título de la portada.",
                   ("Editar original", "Editar copia"), switch("Borrar también la foto", False)),

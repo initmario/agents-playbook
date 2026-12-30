@@ -94,6 +94,7 @@
       render();
     }
     modes.forEach((button, i) => button.addEventListener("click", () => choose(i)));
+    find("select")?.addEventListener("change", render);
     input.addEventListener("input", () => {
       if (sim.dataset.demo === "juego") step = 1;
       if (input.type === "search" || sim.dataset.demo === "verificar") step = 0;
@@ -105,6 +106,7 @@
     find(".restart").addEventListener("click", () => {
       if (input.type !== "checkbox") input.value = input.defaultValue;
       input.checked = input.defaultChecked;
+      if (find("select")) find("select").selectedIndex = 0;
       step = mode = 0;
       render();
     });
