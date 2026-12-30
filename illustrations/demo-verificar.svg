@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 294" role="img" class="blueprint" aria-label="La sonda guarda y recarga la nota. El fallo llega al agente o al lector según quién hace la prueba.">
+  <g data-part="agent">
+    <path d="M15 130l21-13 60 12-21 13z" class="wash"/>
+    <path d="M75 142l21-13v55l-21 13z" class="side"/>
+    <path d="M15 130l60 12v55l-60-12z" class="surface"/>
+    <g transform="matrix(1 .2 0 1 21 138)">
+      <rect width="48" height="36" rx="4" class="ink"/>
+      <path d="M14 9v9m18-9v9m-14 6h10" stroke="var(--paper)" stroke-width="3"/>
+      <path d="M0 42h15m6 0h9"/>
+    </g>
+    <path d="M81 151v24m5-27v24m5-27v24"/>
+  </g>
+  <text x="54" y="225" text-anchor="middle">AGENTE</text>
+  <g transform="translate(452 158)">
+    <ellipse cy="29" rx="38" ry="13" class="side"/>
+    <path d="M-31 28q0-35 31-35t31 35q-29 17-62 0Z" class="surface"/>
+    <circle cy="-23" r="21" class="wash"/>
+    <path d="M-9-24v6M8-24v6" stroke-width="3.4"/>
+    <path d="M-6-12h10M-21-27q10 1 17-9 10 11 25 9" stroke-width="2"/>
+  </g>
+  <text x="452" y="225" text-anchor="middle">TÚ</text>
+  <path class="guide" d="M103 157h48m218 0h41"/>
+  <path d="M153 106l17-10h194l-17 10z" class="wash"/>
+  <path d="M347 106l17-10v131l-17 10z" class="side"/>
+  <rect x="153" y="106" width="194" height="131" class="surface"/>
+  <path d="M153 129h194v-23H153Z" class="wash"/>
+  <circle cx="165" cy="117" r="3" class="ink"/><circle cx="176" cy="117" r="3"/><circle cx="187" cy="117" r="3"/>
+  <path d="M331 114a6 6 0 1 0 0 7m-1-11 1 5h-6"/>
+  <text x="250" y="166" class="large" text-anchor="middle" data-text="note">Mi nota</text>
+  <rect x="174" y="187" width="152" height="35" rx="4" class="ink"/>
+  <text x="250" y="211" class="reverse" text-anchor="middle" data-text="save">Guardar</text>
+  <g data-part="probe">
+    <g transform="translate(306 20)">
+      <path d="M-17 10v51q17 18 34 0V10" class="surface"/>
+      <path d="M-17 47q17 15 34 0v8q-17 17-34 0Z" class="ink"/>
+      <ellipse cy="10" rx="17" ry="9" class="side"/>
+      <ellipse cy="10" rx="9" ry="4" class="ink"/>
+      <path d="M-10 24v18m5-16v18m5-17v18m5-19v18m5-20v18"/>
+      <path d="M-11 66v12l8 14v25l3 7 3-7V92l8-14V66q-11 6-22 0Z" class="wash"/>
+    </g>
+  </g>
+  <text x="263" y="54" text-anchor="end" data-text="says">«Ya está»</text>
+  <g data-part="bug">
+    <circle r="20" class="surface"/>
+    <rect x="-8" y="-8" width="16" height="19" rx="8" class="ink"/>
+    <path d="M-3-6l-5-6M3-6l5-6M-6-2l-8-5m7 9h-7m7 4-6 4M6-2l8-5m-7 9h7m-7 4 6 4" stroke-width="2"/>
+  </g>
+  <text data-text="delivery" text-anchor="middle" x="260" y="274">SIN PROBAR</text>
+</svg>

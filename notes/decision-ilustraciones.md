@@ -1,11 +1,11 @@
 # Decisión de ilustraciones
 
-Elegí **B, SVG dibujado a mano**, para la guía. Comparé dos conceptos en la misma página, con el mismo tamaño, color y controles, a 1440 y 390 px, en claro y oscuro. Es una decisión de diseño basada en inspección visual y tamaño de archivos. No se midieron preferencias de lectores.
+Mario eligió **B, SVG a mano**. Le gustó más el estilo, pero los primeros dibujos no le enseñaron qué cambia al trabajar de otra manera. Ensamblar un ordenador o bajar una sonda no bastaba. La pregunta para cada escena es qué podrá explicar alguien tras diez segundos de juego.
 
-- En «Empieza aquí», la cinta de Anatomy transmite el avance, pero exige interpretar los símbolos. En el despiece, las etiquetas vinculan planear, actuar y verificar con tres piezas que se pueden ensamblar. Las tres etapas se leen incluso en reposo.
-- En «Verificar el trabajo», el banco de Anatomy explica muy bien el contacto de la sonda. En la versión manual se distinguen la skill, la app y el comprobante a escala de teléfono. Al pulsar, la ventana desciende y la captura recibe el visto bueno.
-- El despiece permite jugar a montar y desmontar el objeto. Mantiene las pistas visuales cuando el lector prefiere reducir el movimiento.
+## Ideas antes del dibujo
 
+- **Empieza aquí.** Pedir al agente que repita una condición que se pueda probar evita construir el buscador equivocado. Una terminal recibe «añade un buscador» o «encuentra Café con cafe» y el lector ensaya las mismas búsquedas en ambos casos.
+- **Verificar el trabajo.** Un «ya está» no prueba que la nota sobreviva a una recarga. Una sonda pulsa Guardar y recarga la app, así el fallo vuelve al agente para que lo corrija antes de entregar, mientras que sin la prueba lo recibe el lector.
 ## Coste de los prototipos
 
 Medí los bytes UTF-8 de cada elemento SVG completo del ensayo y comprimí cada uno por separado con gzip. El HTML, el CSS y el controlador compartido quedan fuera de esta comparación.

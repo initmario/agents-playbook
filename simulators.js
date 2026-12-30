@@ -1,0 +1,97 @@
+(() => {
+  function search({ sim, step, mode, write, show }) {
+    const typed = sim.querySelector("input").value.trim();
+    const fold = word => {
+      const normalized = word.toLocaleLowerCase("es").normalize("NFC");
+      return mode ? normalized.normalize("NFD").replace(/\u0301/g, "") : normalized;
+    };
+    const match = ["Café", "Té", "Agua"].find(item => typed && fold(item).includes(fold(typed)));
+    write("prompt", step === 1 ? (mode ? "«Ignoraré las tildes»" : "«Buscaré el texto exacto»") : mode ? "«Encuentra Café con cafe»" : "«Añade un buscador»");
+    write("query", typed);
+    write("match", match || (typed ? "Sin resultados" : "Escribe algo"));
+    show("found", Boolean(match));
+    const goal = match === "Café" && typed === "cafe";
+    return [
+      ["El pedido", mode ? "Das un ejemplo que se puede probar. El agente sabe qué resultado esperas." : "El agente crea una búsqueda literal. Nunca le dijiste qué hacer con las tildes.", "Pedir que lo repita"],
+      ["El agente responde", mode ? "«Haré que cafe encuentre Café. Probaré ambas formas antes de entregar»." : "«Buscaré el texto tal como lo escribas». ¿Es eso lo que necesitabas?", "Probar con cafe"],
+      [goal ? "Lo lograste" : "Falta una condición", goal ? "La prueba pasa. Tanto cafe como café encuentran Café. Prueba también con te." : "cafe no encuentra Café. Cambia a «Pedido preciso» y repite la misma búsqueda.", goal ? "Probar sin la condición" : "Aclarar el pedido"],
+    ];
+  }
+
+  function verify({ sim, mode, step, write, show, part }) {
+    const fault = sim.querySelector("input").checked;
+    const failed = fault && step >= 2;
+    const corrected = mode && failed && step >= 3;
+    const lost = failed && !corrected;
+    const checked = step >= 2 && !lost;
+    show("probe", mode && step < 2);
+    sim.classList.toggle("verifying", mode && step === 1);
+    write("says", corrected ? "«Ya lo corregí»" : lost ? "¡Fallo!" : checked ? "Prueba superada" : step ? "Guardado" : "«Ya está»");
+    write("note", lost ? "Nota vacía" : "Mi nota");
+    write("save", step === 1 ? "Guardado" : checked ? "✓ Guardada" : "Guardar");
+    write("delivery", step < 2 ? (mode ? "PRUEBA DEL AGENTE" : "ENTREGA SIN PRUEBA")
+      : lost ? (mode ? "EL AGENTE DETECTA EL FALLO" : "EL FALLO TE LLEGA A TI") : "LA NOTA SOBREVIVE A LA RECARGA");
+    show("bug", fault && !corrected);
+    part("bug").style.transform = lost ? `translate(${mode ? 60 : 452}px, 94px)` : "translate(346px, 166px)";
+    const sequence = [
+      ["El agente termina", mode ? "La skill le permite usar la app antes de entregártela. Tiene que guardar y recargar." : "El agente dice «ya está» y te entrega la app. Tú eres la primera persona que la usa.", mode ? "Probar con la skill" : "Guardar tú"],
+      ["Guardar", (mode ? "La sonda pulsa" : "Pulsas") + " Guardar. La nota sigue en pantalla. Falta comprobar si quedó guardada.", "Recargar la app"],
+      [lost ? (mode ? "Fallo detectado" : "Perdiste la nota") : "Nota recuperada", lost
+        ? (mode ? "La skill ve la nota vacía y avisa al agente. Aún puede arreglarlo antes de entregar." : "La app solo guardó la nota en memoria. Cambia a «Con verificación» para que lo descubra el agente.")
+        : (mode ? "La nota sigue ahí. El agente puede entregarte la app con evidencia." : "La nota sigue ahí, pero tuviste que comprobarlo tú."), mode && fault ? "Corregir y repetir" : "Comparar rutas"],
+    ];
+    if (mode && fault) sequence.push(["Lo lograste", "El agente guarda en disco y repite la prueba. Al recargar, recupera «Mi nota». Ahora sí te entrega la app.", "Ver sin prueba"]);
+    return sequence;
+  }
+
+  const models = { empieza: search, verificar: verify };
+  for (const sim of document.querySelectorAll("[data-demo]")) {
+    const find = selector => sim.querySelector(selector);
+    const modes = [...sim.querySelectorAll(".sim-options button")];
+    const input = find("input");
+    const advance = find(".advance");
+    const part = key => find(`[data-part="${key}"]`);
+    const show = (key, visible) => part(key).classList.toggle("invisible", !visible);
+    const write = (key, text) => { find(`[data-text="${key}"]`).textContent = text; };
+    let mode = 0, step = 0, last;
+
+    function render() {
+      const sequence = models[sim.dataset.demo]({ sim, step, mode, write, show, part });
+      last = sequence.length - 1;
+      step = Math.min(step, last);
+      sim.dataset.step = step;
+      modes.forEach((button, i) => button.setAttribute("aria-pressed", i === mode));
+      const [title, body, next] = sequence[step];
+      find(".phase span").textContent = `0${step + 1} / 0${last + 1}`;
+      find(".phase strong").textContent = title;
+      find(".explanation p").textContent = body;
+      find(".previous").disabled = !step;
+      advance.textContent = next + " →";
+    }
+
+    function choose(i) {
+      mode = i;
+      step = Math.min(step, 2);
+      render();
+    }
+    modes.forEach((button, i) => button.addEventListener("click", () => choose(i)));
+    input.addEventListener("input", () => { step = 0; render(); });
+    for (const sample of sim.querySelectorAll("[data-sample]")) {
+      sample.addEventListener("click", () => { input.value = sample.dataset.sample; step = 0; render(); });
+    }
+    find(".restart").addEventListener("click", () => {
+      input.value = input.defaultValue;
+      input.checked = input.defaultChecked;
+      step = mode = 0;
+      render();
+    });
+    find(".previous").addEventListener("click", () => { step--; render(); });
+    advance.addEventListener("click", () => {
+      if (step === last) return choose(1 - mode);
+      step++;
+      if (step === 2 && input.type === "search") input.value = "cafe";
+      render();
+    });
+    render();
+  }
+})();
