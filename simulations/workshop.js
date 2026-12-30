@@ -20,13 +20,13 @@ window.workshopDemos = {
     // The same coordinates determine the route, marker and wall crossing.
     const at = t => {
       if (!mode) return [40 + t * 17, 80];
-      if (t < 3) return [40 + 16 * t, 80 + 22 * t];
-      if (t < 7) return [88 + 19 * (t - 3), 146];
-      return [164 + 46 * (t - 7) / 3, 146 - 22 * (t - 7)];
+      if (t < 3) return [40 + 16 * t, 80 + 30 * t];
+      if (t < 7) return [88 + 19 * (t - 3), 170];
+      return [164 + 46 * (t - 7) / 3, 170 - 30 * (t - 7)];
     };
     const t = [0, value, 10][step];
     const [x, y] = at(t);
-    const crossed = !mode && x >= 119;
+    const crossed = !mode && x >= 120;
     part("road").setAttribute("d", "M" + [0,3,7,10].map(time => at(time).join(" ")).join("L"));
     part("player").style.transform = `translate(${231+x-y}px, ${16+.4*x+.45*y}px)`;
     write("position", `${t} s · ${crossed ? "CRUZÓ EL MURO" : "RUTA LIBRE"}`);

@@ -22,6 +22,7 @@
     </g>
   </g>
   <g data-move="212 100">
+    <text data-part="parcels" x="150" y="127" class="large">×1</text>
     <use href="#task-box" x="136" y="143"/>
     <path d="M146 159l6 10 12-5" stroke-width="3" data-fade="" data-range=".7 1"/>
   </g>

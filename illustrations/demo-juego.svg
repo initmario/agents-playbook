@@ -7,12 +7,14 @@
     <path class="guide" data-part="road" d="M40 80H210"/>
     <circle cx="40" cy="80" r="8" class="surface"/><circle cx="210" cy="80" r="10" class="surface"/>
   </g>
+  <g transform="translate(-23 -9.2)">
   <path d="M313 76l-88 40v24l88-40z" class="side"/>
   <path d="M313 76l13 5v24l-13-5z" class="deep"/>
   <path d="M225 116l13 5 88-40-13-5z" class="wash"/>
   <path d="M238 121v24l88-40V81Z" class="side"/>
   <path d="M225 116v24l13 5v-24Z" class="surface"/>
   <path d="M238 133l88-40M260 111v24m22-34v24m22-34v24"/>
+  </g>
   <path d="M75 76h49l49 9m-5-5 5 5-7 1M375 127l28-26h45"/>
   <text x="62" y="66">INICIO</text><text x="396" y="91">PLAZA</text>
   <g data-part="player">

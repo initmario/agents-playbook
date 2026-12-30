@@ -37,4 +37,5 @@
     <text class="label" x="39" y="147">VECTOR</text><path d="M115 142h69l-6-3m6 3-6 3"/>
     <text class="label" x="446" y="348">PÍXEL</text><path d="M431 343h-49l6 3m-6-3 6-3"/>
   </g>
+<text data-part="form" class="large" x="93" y="306"></text>
 </svg>

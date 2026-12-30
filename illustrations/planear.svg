@@ -44,4 +44,5 @@
     <text x="42" y="65" class="label">ESCALA</text><path d="M116 60h84l-6-3m6 3-6 3"/>
     <text x="427" y="188" class="label">ALCANCE</text><path d="M415 183h-40l-46-23m6-1-6 1 3 6"/>
   </g>
+  <g transform="translate(40 286)" data-part="fields"><rect x="0" width="19" height="24" rx="2"/><rect x="26" width="19" height="24" rx="2"/><rect x="52" width="19" height="24" rx="2"/><rect x="78" width="19" height="24" rx="2"/><rect x="104" width="19" height="24" rx="2"/><rect x="130" width="19" height="24" rx="2"/></g>
 </svg>

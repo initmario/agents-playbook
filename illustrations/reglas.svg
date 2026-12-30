@@ -7,11 +7,11 @@
     <circle cx="13" cy="14" r="3" class="ink"/><circle cx="24" cy="14" r="3"/><circle cx="35" cy="14" r="3"/>
     <path d="M52 14h87M27 56h39M34 65h42M34 74h31M27 83h16M27 99h38M34 108h42M27 117h20"/>
     <rect x="92" y="48" width="87" height="78" rx="4" class="wash"/>
-    <g data-fade="" data-range=".94 .7">
+    <g data-part="failed">
       <path d="m119 70 34 34m0-34-34 34" stroke-width="8"/>
       <circle cx="136" cy="87" r="30" stroke-width="3"/>
     </g>
-    <g data-fade="" data-range=".72 .98">
+    <g data-part="passed">
       <circle cx="136" cy="87" r="33" class="ink"/>
       <path d="M116 86l14 14 25-26" stroke="var(--paper)" stroke-width="7"/>
     </g>
@@ -38,6 +38,6 @@
   </g>
   <g data-fade="" data-range=".6 0">
     <text x="44" y="126" class="label">REGLA DE CI</text><path d="M170 121h56l-6-3m6 3-6 3"/>
-    <text x="435" y="239" class="label">FALLO</text><path d="M425 234h-35l-26 17m4-6-4 6h7"/>
+    <text x="435" y="239" class="label">TOTAL</text><path d="M425 234h-35l-26 17m4-6-4 6h7"/>
   </g>
 </svg>

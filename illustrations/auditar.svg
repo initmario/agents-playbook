@@ -39,4 +39,5 @@
     <text class="label" x="89" y="100">DIFF</text><path d="M140 95h66l-6-3m6 3-6 3"/>
     <text class="label" x="363" y="288">CÓDIGO</text><path d="M351 283h-30l8-4m-8 4 8 4"/>
   </g>
+<g transform="translate(135 325)"><g data-part="photo0"><rect x="0" width="48" height="34" rx="3" class="surface"/><path d="M4 28l14-17 11 12 6-4 9 9Z" class="side"/></g><g data-part="photo1"><rect x="64" width="48" height="34" rx="3" class="surface"/><path d="M68 28l14-17 11 12 6-4 9 9Z" class="side"/></g><g data-part="photo2"><rect x="128" width="48" height="34" rx="3" class="surface"/><path d="M132 28l14-17 11 12 6-4 9 9Z" class="side"/></g><g data-part="photo3"><rect x="192" width="48" height="34" rx="3" class="surface"/><path d="M196 28l14-17 11 12 6-4 9 9Z" class="side"/></g></g>
 </svg>

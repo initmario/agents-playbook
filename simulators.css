@@ -61,9 +61,9 @@
 .walk .advance:enabled:hover { background: var(--accent-ink); }
 .scene [data-part] { transition: transform .5s cubic-bezier(.22,.7,.24,1), opacity .25s; }
 .scene [data-part="agent"] { transform: translateY(-4px); }
-.sim[data-step="1"] [data-part="agent"] { transform: translateY(5px); }
+.sim[data-phase="1"] [data-part="agent"] { transform: translateY(5px); }
 .scene [data-part="result"] { transform: translateY(8px); }
-.sim[data-step="2"] [data-part="result"] { transform: none; }
+.sim[data-phase="2"] [data-part="result"] { transform: none; }
 .verifying [data-part="probe"] { transform: translateY(52px); }
 .scene .invisible { opacity: 0; }
 @media (max-width: 890px) {
@@ -86,3 +86,18 @@
 .range input { min-width: 64px; width: 30%; flex: 1; height: 36px; accent-color: var(--accent); }
 .range output { color: var(--accent); font: 14px var(--mono); }
 .sim .scene .faint { opacity: .25; }
+.scene [data-move], .scene [data-fade] {
+  transition: transform .58s cubic-bezier(.24,.69,.24,1), opacity .28s;
+}
+.scene .reading:not(:empty) {
+  display: block;
+  color: var(--accent);
+  text-align: center;
+  font: 600 13px/1.45 var(--mono);
+  padding: 3px 10px 9px;
+}
+.scene text.label, .scene .label text { font: 500 16px var(--mono); }
+.sim .scene .label { font-size: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .scene [data-move], .scene [data-fade] { transition: none; }
+}

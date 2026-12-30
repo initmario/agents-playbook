@@ -29,3 +29,23 @@ Medí los bytes UTF-8 de cada elemento SVG completo del ensayo y comprimí cada 
 Los dos SVG manuales suman 187 elementos y 3 828 bytes comprimidos. Es una ventaja al repetir el patrón en una guía larga. El tamaño del archivo por sí solo no mide la velocidad de carga.
 
 La prueba está en el commit `224219f` de la rama de diseño. Requiere la skill Anatomy fijada en el archivo de bloqueo de ese commit para regenerarse con `node compare/build.mjs --audit`. La guía publicada funciona con archivos estáticos.
+
+## Guía y biblioteca
+
+- **Portada.** El terminal promete que acabó. Ejecutar una suma en dos versiones permite ver la diferencia entre una respuesta fija y un resultado calculado.
+- **Diez prácticas.** El ejemplo del buscador de la primera prueba de «Empieza aquí» representa la reformulación del pedido. El nuevo «Empieza aquí» se ocupa de trabajar en una copia.
+- **Principios.** Una brújula de evidencia apunta a citas concretas. Elegir autor y mes evita confundir unos ejemplos con el consenso de todos.
+- **Planear.** Una regla delimita qué parte del formulario cambiar. Preguntar por el alcance evita rehacer campos que ya funcionaban.
+- **Verificar.** La sonda permite seguir el guardado y la recarga cuadro por cuadro.
+- **Reglas.** El sello de una prueba impide que un error de cálculo vuelva a pasar cuando reintroduces el caso que lo causa.
+- **Contexto.** En el archivador, una pista obsoleta desvía al agente. Quitarla o consultar un índice comprobado acorta el recorrido.
+- **Auditar.** La lupa descubre qué imágenes pierdes al reducir el presupuesto de carga. La segunda métrica protege el contenido.
+- **T3 Code.** Un paquete viaja a otra máquina. Confirmar la versión revela si se ejecutó el código que se quería probar.
+- **Automatizar.** Un interruptor detiene la cinta del bot. Distinguir eventos por su identificador evita ejecutar la misma tarea dos veces.
+- **Diseño.** Un prototipo enseña cómo se conserva el formulario tras un fallo. El segundo intento muestra cuántos campos hay que repetir.
+- **Entorno.** Los cartuchos de versión, comando y resultado permiten repetir una prueba sin depender del chat original.
+- **Conexiones.** Una cadena de tres eslabones vincula la prueba con su resultado y con la siguiente sesión. El orden decide si el relevo puede usarlo.
+- **Mesa de revisión.** Una caja de pruebas compara un valor escrito a mano con la salida de la función real ante una avería.
+- **Línea de tiempo.** La cinta de meses contrasta recomendaciones fechadas y muestra cuándo falta evidencia.
+- **Choques.** Dos vagones se cruzan. Decidir según las consecuencias del cambio evita tratar un envío real como si fuera una vista previa.
+- **Plan.** Un calendario de cuatro entregas distingue leer de demostrar. Cada corte trae una variación para intentar romper la prueba.

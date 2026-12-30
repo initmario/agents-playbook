@@ -34,6 +34,33 @@ def slider(label: str, start: int, stop: int, value: int, unit: str = "") -> str
 
 def simulator(name: str) -> str:
     specs = {
+        "planear": ("¿Cambiar uno o todos?", "El cliente solo quiere corregir el campo de teléfono.",
+                    ("Asumir", "Preguntar"), slider("Campos que piensas tocar", 1, 6, 4)),
+        "reglas": ("¿Volverá el fallo?", "Los descuentos no pueden dejar un total negativo.",
+                   ("Aviso en el chat", "Prueba en CI"), switch("Reintroducir el error")),
+        "contexto": ("¿Dónde se guardan las altas?", "El código se movió de altas.js a pedidos.js.",
+                     ("Leer todo", "Consultar índice"), slider("Pistas antiguas", 0, 8, 5)),
+        "auditar": ("¿Más rápido a qué precio?", "La galería debe mostrar las cuatro fotos del producto.",
+                    ("Solo el peso", "Peso y fotos"), slider("Límite", 1, 8, 4, " MB")),
+        "t3": ("¿Qué versión probaste?", "Tu cambio está en b72. La otra máquina tiene a41.",
+               ("Ejecutar ya", "Verificar versión"), switch("Usar la máquina remota")),
+        "grok": ("¿Cuántas tareas lanzaste?", "Llegan varios avisos del mismo cambio.",
+                 ("Cada aviso", "Filtrar por ID"), slider("Avisos idénticos", 1, 6, 3)),
+        "diseno": ("¿Cómo se ve el segundo intento?", "Un cliente escribió en el formulario y perdió la conexión.",
+                   ("Vaciar al enviar", "Esperar respuesta"), slider("Campos escritos", 1, 6, 4)),
+        "stack": ("¿Puede repetirlo otro hilo?", "La prueba requiere versión, comando y resultado esperado.",
+                  ("Dejarlo en chat", "Preparar relevo"), switch("Cerrar la conversación")),
+        "choques": ("¿Autorizarías un envío?", "Una sola línea manda 300 correos. Decide si puede ejecutarse.",
+                    ("Ejecutar ya", "Revisar efecto"), switch("Destinatarios reales")),
+        "linea": ("¿Cuándo se dijo?", "Compara el mes elegido con las publicaciones de diciembre.",
+                  ("Aplicar lo último", "Consultar el mes"), slider("Mes de 2026", 7, 12, 8)),
+        "plan": ("¿Qué puedes demostrar?", "Treinta días, cuatro entregas y un cambio sorpresa por entrega.",
+                 ("Solo leer", "Probar el cambio"), slider("Entrega", 1, 4, 1)),
+        "arcade": ("¿La prueba puede fallar?", "La función debe sumar 80 y 40.",
+                   ("Fijar total", "Llamar a sumar"), switch("Romper la función")),
+        "conexiones": ("¿Qué recibe el siguiente hilo?", "Deja una prueba que otra sesión pueda repetir.",
+                       ("Solo el resumen", "Prueba y resultado"), switch("Cambiar de sesión")),
+
         "copia": ("¿Qué versión puedes recuperar?", "Vas a borrar el título de la portada.",
                   ("Editar original", "Editar copia"), switch("Borrar también la foto", False)),
         "juego": ("¿Rodeó el muro?", "Los dos recorridos terminan en la plaza.",
@@ -59,14 +86,17 @@ def simulator(name: str) -> str:
         ),
     }
     title, goal, modes, control = specs[name]
-    svg = (ART / f"demo-{name}.svg").read_text(encoding="utf-8")
+    path = ART / f"demo-{name}.svg"
+    if not path.exists():
+        path = ART / f"{name}.svg"
+    svg = path.read_text(encoding="utf-8")
     return f"""<div class="sim" data-demo="{name}" role="group" aria-label="{escape(title)}">
       <div class="question"><strong>{title}</strong><p>{goal}</p></div>
       <div class="sim-options">
         <button type="button" aria-pressed="true">{modes[0]}</button>
         <button type="button" aria-pressed="false">{modes[1]}</button>
       </div>
-      <div class="scene">{svg}</div>
+      <div class="scene">{svg}<strong class="reading"></strong></div>
       <div class="experiment">{control}</div>
       <div class="explanation" aria-live="polite" aria-atomic="true">
         <div class="phase"><span></span><strong></strong></div>

@@ -7,7 +7,7 @@
     };
     const match = ["Café", "Té", "Agua"].find(item => typed && fold(item).includes(fold(typed)));
     write("prompt", step === 1 ? (mode ? "«Ignoraré las tildes»" : "«Buscaré el texto exacto»") : mode ? "«Encuentra Café con cafe»" : "«Añade un buscador»");
-    write("query", typed);
+    write("query", [...typed].slice(0, 9).join("") + ([...typed].length > 9 ? "…" : ""));
     write("match", match || (typed ? "Sin resultados" : "Escribe algo"));
     show("found", Boolean(match));
     const goal = match === "Café" && typed === "cafe";
@@ -44,7 +44,7 @@
     return sequence;
   }
 
-  const models = { empieza: search, verificar: verify, ...window.workshopDemos };
+  const models = { empieza: search, verificar: verify, ...window.workshopDemos, ...window.practiceDemos, ...window.guideDemos };
   for (const sim of document.querySelectorAll("[data-demo]")) {
     const find = selector => sim.querySelector(selector);
     const modes = [...sim.querySelectorAll(".sim-options button")];
@@ -53,6 +53,19 @@
     const part = key => find(`[data-part="${key}"]`);
     const show = (key, visible) => part(key).classList.toggle("invisible", !visible);
     const write = (key, text) => { find(`[data-text="${key}"]`).textContent = text; };
+    const parts = [...sim.querySelectorAll("[data-move], [data-fade]")].map(node => {
+      const [from, to] = (node.dataset.range || "0 1").split(" ").map(Number);
+      const [x, y] = (node.dataset.move || "0 0").split(" ").map(Number);
+      return progress => {
+        const t = Math.min(1, Math.max(0, (progress - from) / (to - from)));
+        if (x || y) node.style.transform = `translate(${x * t}px,${y * t}px)`;
+        if (node.hasAttribute("data-fade")) node.style.opacity = t;
+      };
+    });
+    const display = (label, progress) => {
+      find(".reading").textContent = label;
+      parts.forEach(update => update(progress));
+    };
     let mode = 0, step = 0, last;
 
     function render() {
@@ -62,10 +75,10 @@
         const output = find("output");
         output.value = value + output.dataset.unit;
       }
-      const sequence = models[sim.dataset.demo]({ sim, step, mode, write, show, part, value });
+      const sequence = models[sim.dataset.demo]({ sim, step, mode, write, show, part, value, display });
       last = sequence.length - 1;
       step = Math.min(step, last);
-      sim.dataset.step = step;
+      sim.dataset.phase = step;
       modes.forEach((button, i) => button.setAttribute("aria-pressed", i === mode));
       const [title, body, next] = sequence[step];
       find(".phase span").textContent = `0${step + 1} / 0${last + 1}`;
