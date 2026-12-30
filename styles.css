@@ -518,3 +518,19 @@ section, article { scroll-margin-top: calc(var(--mast) + 17px); }
 .sandbox { margin: 6px 0 28px; }
 .sandbox .sim { max-width: 460px; }
 .entries, .workbench > *, .chapter > * { min-width: 0; }
+
+#thread { border-block: 1px solid var(--line); padding-block: 16px; margin-top: 28px; text-align: center; }
+#thread svg {
+  display: block;
+  max-width: 490px;
+  margin: auto;
+  color: var(--accent);
+  background: radial-gradient(var(--dots) .8px, transparent 1px) center / 11px 11px;
+}
+#thread .label { font-size: 18px; }
+#thread .choices { justify-content: center; }
+#thread p { color: var(--muted); margin: 8px 0; }
+#thread.by-id #pointer { transform: translateX(364px); }
+@media (prefers-reduced-motion: no-preference) {
+  #pointer { transition: transform .55s ease; }
+}
