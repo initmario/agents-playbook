@@ -990,6 +990,7 @@ def build() -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cómo construir con agentes de IA</title>
   <meta name="description" content="Guía práctica en español para construir software con agentes de IA: prompts, comandos y listas de revisión con enlace a la fuente.">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
