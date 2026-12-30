@@ -54,7 +54,7 @@ export function machine(base, limits, camera, travel) {
     });
   }
 
-  function render(label) {
+  function render(label, range = "0 1") {
     A.settle(R, P);
     A.auditOrExit(R, P);
     // These mechanisms slide inside a guide. Solve a single order valid throughout
@@ -65,7 +65,7 @@ export function machine(base, limits, camera, travel) {
     const parts = R.items.map((item, i) => ({ ...item, key: fixed.keys[i] })).sort((a,b) => a.key - b.key);
     return k.figureSvg({ width, height, label, body: [
       `<path class="iso-halo" d="${k.haloOf(k.insetPlan(base, 3), 0, 1, P)}"/>`,
-      ...parts.map(item => item.piece === "carriage" ? `<g data-move="${offset}">${item.svg}</g>` : item.svg),
+      ...parts.map(item => item.piece === "carriage" ? `<g data-move="${offset}" data-range="${range}">${item.svg}</g>` : item.svg),
     ] });
   }
   return { P, top, front, right, box, round, bolts, chassis, render };
