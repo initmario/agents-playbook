@@ -4,17 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Día 30 — Prueba tu checklist y decide qué conservar</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="simulators.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <div class="theme-bar"><nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav><div class="theme-picker"></div></div>
     <!-- ilustracion: Prueba tu checklist y decide qué conservar. Sin la práctica, la mejora se da por hecha. Con ella, se mide con un caso nuevo. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 30 — Prueba tu checklist y decide qué conservar</h1>
     <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
     <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Guarda y recupera la posición del jugador.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Repite el envío sin crear dos solicitudes.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Compara el ticket con el registro de cargos.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Repite un lote con dos entregas distintas de cuatro cajas.</p>
     <p>Revisa solo notas propias sin datos de clientes. Elige un obstáculo repetido y un caso que reservaste.</p>
+    <div class="micro" role="group" aria-label="Tu lista nueva ahorra dos pasos en el caso que la inspiró.">
+      <div class="decision"><span>01 / 03</span> Tu lista nueva ahorra dos pasos en el caso que la inspiró.</div>
+      <svg class="blueprint routes" viewBox="0 0 520 140" aria-hidden="true">
+        <path d="M202 57h-57l8-6m-8 6 8 6M318 57h57l-8-6m8 6-8 6" class="guide"/>
+        <g class="branch node-0" transform="translate(38 13)">
+          <use href="#pieza-regla"/>
+          <text x="48" y="111" text-anchor="middle">−2 pasos</text>
+        </g><g class="branch node-1" transform="translate(212 13)">
+          <use href="#pieza-folio"/>
+          <text x="48" y="111" text-anchor="middle">Lista</text>
+        </g><g class="branch node-2" transform="translate(386 13)">
+          <use href="#pieza-reloj"/>
+          <text x="48" y="111" text-anchor="middle">+3 pasos</text>
+        </g>
+        <circle cx="260" cy="56" r="6" class="traveler ink"/>
+      </svg>
+      <div class="paths">
+        <button type="button" data-option="0" aria-pressed="false">Reusar el ejemplo</button>
+        <button type="button" data-option="2" aria-pressed="false">Probar uno reservado</button>
+      </div>
+      <div class="consequence" aria-live="polite">
+        <p>Elige una acción y predice qué pasará.</p>
+        <p hidden>El ahorro solo está demostrado en un caso conocido.</p>
+        <p hidden>En el caso nuevo añade tres pasos sin detectar errores. Retira esa regla.</p>
+      </div>
+      <button class="reveal" type="button" hidden>Ver resultado →</button>
+    </div>
     <h2>Pedido para el chat</h2>
     <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
     <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
@@ -31,8 +60,61 @@
     <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
     <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
     <button>Guardar avance</button> <output aria-live="polite"></output></form>
-    <details><summary>Nota opcional para X</summary><p>¿Qué regla quitaste o conservaste después de medirla? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><details class="card"><summary>Reto sorpresa · Delega con límites</summary><p>Ensaya con recepciones de TACSA. Deja un registro de duplicados y una forma de apagar el flujo. Otro folio trae la misma cantidad. ¿Lo conservas? Muestra el historial y ensaya volver atrás.</p><div class="sources"><span><a href="https://x.com/poteto/status/2107513933838065821" target="_blank" rel="noopener noreferrer">@poteto · 2026-10-06</a> <a href="leer.html?f=posts/poteto/2026-10-06-2107510472601985336.md&amp;id=2107513933838065821">Leer aquí</a></span><span><a href="https://x.com/mattpocockuk/status/2117980688058343700" target="_blank" rel="noopener noreferrer">@mattpocockuk · 2026-11-04</a> <a href="leer.html?f=posts/mattpocockuk/2026-11-04-2117980688058343700.md&amp;id=2117980688058343700">Leer aquí</a></span></div></details><nav class="switcher"><a href="dia-29.html">← Día 29</a>30 de 30<a href="plan.html">Ver mis entregas →</a></nav>
+    <details><summary>Nota opcional para X</summary><p>¿Qué regla quitaste o conservaste después de medirla? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><details class="card"><summary>Reto sorpresa · Delega con límites</summary><p>Ensaya con recepciones de TACSA. Deja un registro de duplicados y una forma de apagar el flujo. Otro folio trae la misma cantidad. ¿Lo conservas? Muestra el historial y ensaya volver atrás.</p><div class="micro" role="group" aria-label="Llegan cuatro cajas de A y cuatro de B.">
+      <div class="decision"><span>01 / 03</span> Llegan cuatro cajas de A y cuatro de B.</div>
+      <svg class="blueprint routes" viewBox="0 0 520 140" aria-hidden="true">
+        <path d="M202 57h-57l8-6m-8 6 8 6M318 57h57l-8-6m8 6-8 6" class="guide"/>
+        <g class="branch node-0" transform="translate(38 13)">
+          <use href="#pieza-folio"/>
+          <text x="48" y="111" text-anchor="middle">8 cajas</text>
+        </g><g class="branch node-1" transform="translate(212 13)">
+          <use href="#pieza-caja"/>
+          <text x="48" y="111" text-anchor="middle">A + B</text>
+        </g><g class="branch node-2" transform="translate(386 13)">
+          <use href="#pieza-regla"/>
+          <text x="48" y="111" text-anchor="middle">4 cajas</text>
+        </g>
+        <circle cx="260" cy="56" r="6" class="traveler ink"/>
+      </svg>
+      <div class="paths">
+        <button type="button" data-option="0" aria-pressed="false">Comparar folios</button>
+        <button type="button" data-option="2" aria-pressed="false">Comparar cantidades</button>
+      </div>
+      <div class="consequence" aria-live="polite">
+        <p>Elige una acción y predice qué pasará.</p>
+        <p hidden>El historial muestra dos entregas legítimas. Conservas ambas.</p>
+        <p hidden>Se descartó B por tener el mismo tamaño.</p>
+      </div>
+      <button class="reveal" type="button" hidden>Ver resultado →</button>
+    </div><div class="sources"><span><a href="https://x.com/poteto/status/2107513933838065821" target="_blank" rel="noopener noreferrer">@poteto · 2026-10-06</a> <a href="leer.html?f=posts/poteto/2026-10-06-2107510472601985336.md&amp;id=2107513933838065821">Leer aquí</a></span><span><a href="https://x.com/mattpocockuk/status/2117980688058343700" target="_blank" rel="noopener noreferrer">@mattpocockuk · 2026-11-04</a> <a href="leer.html?f=posts/mattpocockuk/2026-11-04-2117980688058343700.md&amp;id=2117980688058343700">Leer aquí</a></span></div></details><nav class="switcher"><a href="dia-29.html">← Día 29</a>30 de 30<a href="plan.html">Ver mis entregas →</a></nav>
   </main>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <!-- Cada pieza ocupa 96 × 84. Las caras reciben el color de la lámina que las usa. -->
+    <g id="pieza-caja">
+      <path d="M7 22l41-19 41 19-41 20Z" fill="var(--wash)"/><path d="M7 22v39l41 20V42Z" fill="var(--paper)"/>
+      <path d="M48 42l41-20v39L48 81Z" fill="var(--side)"/><path d="M22 15l41 20v13l10-5V30L32 10Z" fill="currentColor"/>
+      <path d="M14 43l23 11v14L14 57Zm5 7 11 5m-11-1 6 3"/>
+    </g>
+    <g id="pieza-folio">
+      <path d="M17 10L28 4h54v65L71 76H17Z" fill="var(--side)"/><path d="M17 10h54v66H17Z" fill="var(--paper)"/>
+      <path d="M25 22h38M25 30h26M25 39h20m10 0h8M25 47h15m15 0h8M25 54h38M71 10l11-6"/>
+      <path d="M26 64h37" stroke-width="8" stroke-dasharray="2 3"/>
+    </g>
+    <g id="pieza-reloj">
+      <path d="M47 9h9a32 32 0 0 1 0 64h-9Z" fill="var(--side)"/>
+      <circle cx="44" cy="41" r="32" fill="var(--paper)"/><circle cx="44" cy="41" r="26" stroke-dasharray="1 5.8" stroke-width="5"/>
+      <path d="M44 22v20l12 8" stroke-width="4"/><circle cx="44" cy="41" r="4" fill="currentColor"/>
+    </g>
+    <g id="pieza-regla">
+      <path d="M4 49l64-33 23 12v9L27 70 4 58Z" fill="var(--side)"/><path d="M4 49l64-33 23 12-64 33Z" fill="var(--paper)"/>
+      <path d="M27 61v9m-11-26 11 6m-4-10 6 3m2-7 6 3m1-7 11 6m-3-10 6 3m2-7 6 3m2-7 11 6"/>
+    </g>
+  </defs>
+</svg>
+
   <script src="app.js"></script>
+  <script src="challenges.js"></script>
+  
 </body>
 </html>

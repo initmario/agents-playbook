@@ -4,6 +4,8 @@ import html
 import re
 
 from sources import ROOT, source, sources_html, must_contain, messages
+from challenges import DAYS, STAGES as EXERCISES, challenge, pieces
+from illustrations import simulator
 from workshop import PROJECTS, picker, journal, request, refs, illustration
 
 PLAN = ROOT / "plan-30-dias"
@@ -26,15 +28,20 @@ def page(title, body):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="simulators.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <div class="theme-bar"><nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav><div class="theme-picker"></div></div>
     {body}
   </main>
+  {pieces(body)}
   <script src="app.js"></script>
+  <script src="challenges.js"></script>
+  {'<script src="simulations/guide.js"></script><script src="simulators.js"></script>' if 'data-demo=' in body else ''}
 </body>
 </html>
 """
@@ -84,6 +91,7 @@ def read_day(path):
     <div class="switcher">{picker()}<span>{html.escape(time)}</span></div>
     {examples(int(path.stem[-2:]))}
     <p>{html.escape(practice)}</p>
+    {challenge(DAYS[int(path.stem[-2:]) - 1])}
     <h2>Pedido para el chat</h2>
     <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
     {request(prompt)}
@@ -107,7 +115,7 @@ def main():
         nxt = f'<a href="dia-{n+1:02}.html">Día {n+1} →</a>' if n < 30 else '<a href="plan.html">Ver mis entregas →</a>'
         for first, last, name, goal, surprise, keys in STAGES:
             if last == n:
-                body += f'<details class="card"><summary>Reto sorpresa · {name}</summary><p>{goal} {surprise}</p>{refs(keys)}</details>'
+                body += f'<details class="card"><summary>Reto sorpresa · {name}</summary><p>{goal} {surprise}</p>{challenge(EXERCISES[last])}{refs(keys)}</details>'
         body += f'<nav class="switcher">{prev}{n} de 30{nxt}</nav>'
         (ROOT / f"{key}.html").write_text(page(title, body), encoding="utf-8")
 
@@ -116,6 +124,7 @@ def main():
     <p>Cuatro entregas (interpretación). Usa los ejemplos o adapta los 30 días a un solo proyecto. Los días 7, 14, 21 y 28 son repasos de 20 a 30 minutos. Reserva de 30 a 45 para los demás.</p>
     <div class="switcher">{picker()} <a data-resume href="dia-01.html">Comenzar el día 1</a></div>
     <p data-count hidden></p>
+    {simulator("plan")}
     <details data-backup hidden><summary>Respaldar mi bitácora</summary>
     <p>Los datos se quedan en este navegador. El respaldo incluye todos tus proyectos. Importarlo reemplaza el avance actual.</p>
     <button data-export>Descargar JSON</button>
@@ -127,7 +136,7 @@ def main():
         body += f'''<article class="card">
         {illustration(name, "solo se marcan días. Con ella, demuestras la entrega", "revela un caso sorpresa y vuelve a correr la prueba")}
         <h2>{name}</h2><p>{goal}</p><ul class="days">{rows}</ul>
-        <details><summary>Reto sorpresa</summary><p>{surprise}</p></details>{refs(keys)}</article>'''
+        <details><summary>Reto sorpresa</summary><p>{surprise}</p>{challenge(EXERCISES[last])}</details>{refs(keys)}</article>'''
     (ROOT / "plan.html").write_text(page("Plan de 30 días", body), encoding="utf-8")
     print("Plan y 30 días verificados")
 
