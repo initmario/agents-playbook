@@ -124,6 +124,50 @@ Leído: agosto (17), septiembre (39), octubre (27), noviembre (19), diciembre (6
 
 Rasmic no tiene julio. Muchos posts son anuncios de producto. La evidencia de principios está en pocos posts densos (fábrica, rstack, verificador).
 
+## Cuenta 4 — @poteto (566 archivos; julio–diciembre)
+
+Leído: julio (5), agosto (148), septiembre (50), octubre (228), noviembre (58), diciembre (77). Texto propio de cada post, mes a mes. Los artículos de X embebidos en el dump cuentan como texto de Lauren cuando el post los publica.
+
+### Candidatos que Lauren sostiene a lo largo de sus meses
+
+1. **Verificación: el agente cierra el ciclo.** Julio: `/create-verification-skill` y feature map para que el agente use la app como un usuario. Agosto: "Verification is all you need"; "if an agent can't verify its own work, nothing else matters". Septiembre: tests alone are not sufficient; hay que correr el código. Octubre: "give your agent a way to verify its own work"; videos y screenshots como artefacto. Noviembre: "be empirical" / "prove empirically"; verificación empírica + formal en capas. Diciembre: "stop telling me \"it works.\" ... boot the game, verify it empirically".
+
+2. **El código es memoria; el mal patrón se vuelve imposible.** Julio: refactorizar para que el código sea agent friendly. Agosto: "your codebase is a form of memory"; lint + terminar la migración. Octubre: "your codebase is memory"; "agents love extending what already exists"; inverse pyramid (código > análisis estático > prosa > revisión humana). Noviembre: "quick fixes considered harmful"; cada issue del juego → lint. Diciembre: "It is definitely possible ... to engineer a codebase in which agents write good code by default"; "make the easy thing the right thing".
+
+3. **Shift left: cada corrección sube a arquitectura, lint o test.** Agosto: orden de valor (arquitectura, lint/test, skill, revisión humana). Octubre: `/correct`; "whenever you find yourself correcting your agent" implícito en el flujo. Diciembre: "whenever you find yourself correcting your agent, tell it to \"shift left\""; "extreme Shift Lefts".
+
+4. **La prosa no se aplica sola.** Agosto: ban comments; comments as workaround. Octubre: "moving prose (comments, rules, agent.md, skills) into deterministic lint rules, better API design/types"; "a lint rule is far more effective". Diciembre: "most if not all of the unstructured text you have in your codebase is a liability"; eval de ablación; "delete as much unstructured text in your repo as possible".
+
+5. **Alinear la intención antes de ejecutar.** Septiembre: restate in your own words; "just yap for 10 minutes over voice and then ask it to restate the problem and your goals". Octubre: `/in-your-own-words`; "being able to express your intent clearly is almost a superpower". Noviembre: restar goal y process en simple English antes de ejecutar. Diciembre: "you can only ask for what you can imagine"; aprender vocabulario de dominio.
+
+6. **El humano diseña el entorno y se queda con la decisión.** Agosto: "you still want humans thoughtfully and intentionally steering"; "if you want to be able to steer them well, you need to know the code". Septiembre: "just having a big model doesn't fix everything ... you need to still care about your work". Octubre: "it's our job to design the environment so agents write good code"; "if your agent is writing bad code, that's on you". Diciembre: `/design-principles`, `/project-goals`; el humano sigue en el loop al principio.
+
+7. **Planear con evidencia, no con un plan abstracto.** Agosto: planear con sketches y prototipos. Septiembre: "I don't believe in planning" en el sentido de plan mode; prototipar; no aceptar el primer diseño; "Don't overcook your plans when they're still abstract". Diciembre: "i like not having a spec and keeping it fluid and iterative"; llegar pronto a algo tangible que se pueda criticar.
+
+8. **Determinismo donde se pueda.** Agosto: CLI en vez de markdown para verificación ("Build the Lever"). Octubre: "the more deterministic the better". Noviembre: "you don't need a software factory ... The more deterministic the better". Diciembre: "most of it should be deterministic and not only captured in rules or skills".
+
+9. **Capas de comprobación, no una sola.** Octubre–noviembre: constraints, empirical verification, formal verification; "none of these catch everything on their own, but layered together, they catch a lot more". Diciembre: lista de técnicas (tipos, lints, tests, formal, runtime, evals) y juicio del agente solo para lo que ninguna herramienta decide.
+
+10. **Convertir fallos repetidos en checks.** Agosto: "every weed you pull becomes a rule". Octubre: `/correct` busca el patrón y lo arregla con arquitectura, tipos y checks. Noviembre: "every time i found an issue in the code i asked bot to make a lint rule against it".
+
+11. **El entorno y el harness importan.** Agosto: stack depurable; "giving agents the ability to verify their own work". Diciembre: "your choice of programming language is a form of a harness for your agent too"; "the language you choose is a form of agent harness".
+
+12. **No fiarse de la palabra del modelo.** Septiembre: modelos "still often state things confidently without backing it up with data or actually reading the code". Diciembre: "stop telling me \"it works.\""
+
+### Descartados o débiles en poteto
+
+- Nombres de skills de pstack, cloud agents vs worktrees, Projects de Cursor, Grok Bot como producto: herramienta, no principio.
+- Volumen de PRs: métrica de Lauren, no principio transversal.
+- "Software factory": ella misma lo rechaza como término; el contenido útil es ingeniería determinista.
+- Revisión adversarial: en noviembre dice que es "mostly a waste of tokens" frente a verificación empírica. Choca con Theo y con Boris. No se queda como "siempre revisa con otro modelo"; se queda, si acaso, como "una segunda opinión no sustituye correr el código".
+- "Maintainability no importa": Lauren lo argumenta en octubre. Matt y Dex insisten en entender el sistema. No es estable entre autores.
+- "No leas el código": Lauren dice que envía 30x sin leer cada línea, y también que lee el código como quien muestrea la línea. No es "no leas".
+- pstack como plugin que desaparece: predicción de Lauren, no principio.
+
+### Huecos
+
+Julio de poteto tiene solo 5 archivos. La evidencia temprana fuerte empieza el 29–30 de julio (verificación, codebase agent friendly).
+
 ## Siguiente
 
-Cuenta 4: @poteto, julio → diciembre.
+Cuenta 5: @bcherny, agosto → diciembre (julio: 0).
