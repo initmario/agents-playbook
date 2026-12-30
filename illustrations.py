@@ -11,3 +11,12 @@ def drawing(name: str, action: str) -> str:
         f'<button type="button" class="stage drawing" aria-label="{escape(action)}">'
         f'{svg}</button>'
     )
+
+
+def section_intro(title: str, lead: str, illustration: str = "") -> str:
+    return (
+        '<div class="intro">'
+        f'<h2>{escape(title)}</h2>'
+        f'<p class="section-lead">{lead}</p>'
+        f'{illustration}</div>'
+    )

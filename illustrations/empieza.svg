@@ -30,7 +30,7 @@
     </g>
   </g>
   <g data-move="0 78">
-    <g transform="rotate(42 310 75)">
+    <g transform="rotate(42 310 75) translate(0 8) scale(1 .9)">
       <path d="M299-29v73l11 31 11-31v-73Z" class="surface"/>
       <path class="side" d="M299-29h22v73l-6-4-10 2-6-2Z"/>
       <path class="ink" d="M305-28h10v68l-10 2zm1 91h8l-4 12Z"/>

@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
+from illustrations import drawing, section_intro
 from principles import section_html
 import workshop as w
 from workshop import REFS
@@ -994,7 +995,7 @@ def build() -> str:
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="guide">
   <a class="skip" href="#empieza">Saltar al contenido</a>
   <header class="hero">
     <div class="wrap">
@@ -1016,6 +1017,8 @@ def build() -> str:
     </div>
   </footer>
   <script src="app.js"></script>
+  <script src="motion.js"></script>
+  <script src="contents.js"></script>
 </body>
 </html>
 """
