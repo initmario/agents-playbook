@@ -153,29 +153,3 @@ figcaption b {
 .iso-line[data-tone="mid"] { stroke: var(--anatomy-mid); }
 .iso-line[data-tone="lo"] { stroke: var(--anatomy-lo); stroke-width: .8; }
 .iso-line[data-tone="faint"] { stroke: var(--anatomy-faint); stroke-width: .7; }
-
-/* The manual drawings use only paths in their own viewBox. */
-.blueprint {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.35;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  --wash: light-dark(#ebf0ff, #202e50);
-  --side: light-dark(#b1c5ff, #314984);
-  --deep: light-dark(#7298ff, #4566ad);
-}
-.blueprint .surface { fill: var(--paper); }
-.blueprint .wash { fill: var(--wash); }
-.blueprint .side { fill: var(--side); }
-.blueprint .deep { fill: var(--deep); }
-.blueprint .ink { fill: currentColor; stroke: none; }
-.blueprint .fine { stroke-width: .85; }
-.blueprint .guide { stroke-dasharray: 5 5; stroke-width: 1.1; }
-.blueprint .label {
-  font: 500 14px var(--mono);
-  letter-spacing: .055em;
-  stroke: none;
-  fill: currentColor;
-}
-@media (max-width: 500px) { .blueprint .label { font-size: 16px; } }

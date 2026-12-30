@@ -13,13 +13,14 @@ document.querySelectorAll(".stage").forEach(stage => {
     };
   });
   const readout = stage.querySelector("[data-readout]");
-  const states = stage.dataset.states.split("|");
+  const states = stage.dataset.states?.split("|");
   const action = stage.getAttribute("aria-label");
   let value = 0, target = 0, frame = 0, last = 0, visible = false;
   let preview = false, played = false, timer = 0, pinned = false;
 
   function paint() {
     parts.forEach(update => update(value));
+    if (!readout) return;
     const label = states[value === 0 ? 0 : value === 1 ? 2 : 1];
     if (label !== readout.textContent) readout.textContent = label;
   }
@@ -82,7 +83,7 @@ document.querySelectorAll(".stage").forEach(stage => {
     if (pinned) return reset();
     clearTimeout(timer);
     played = pinned = true;
-    stage.setAttribute("aria-label", states[2] + ". Reiniciar");
+    stage.setAttribute("aria-label", states ? states[2] + ". Reiniciar" : "Reiniciar ilustración");
     go(1);
   });
   stage.addEventListener("keydown", e => {

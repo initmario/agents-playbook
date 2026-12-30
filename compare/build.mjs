@@ -44,7 +44,7 @@ const page = `<!DOCTYPE html>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="compare/figures.css">
-  <script defer src="compare/motion.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
 <header class="mast">
@@ -62,10 +62,10 @@ const page = `<!DOCTYPE html>
 <main class="frame">
   ${pair("empieza", "01", "Empieza aquí", "Planear, actuar y verificar el resultado.",
     ["Imprimir el ciclo", ["Plan", "En proceso", "Verificado"], start()],
-    ["Ensamblar el agente", ["Despiece", "En proceso", "Ensamblado"], read("empieza.svg")])}
+    ["Ensamblar el agente", ["Despiece", "En proceso", "Ensamblado"], read("../illustrations/ciclo.svg")])}
   ${pair("verificar", "02", "Verificar el trabajo", "Probar la app y guardar evidencia con una skill.",
     ["Ejecutar la prueba", ["Preparado", "Probando", "Verificado"], verify()],
-    ["Ejecutar la prueba", ["Preparado", "Probando", "Verificado"], read("verificar.svg")])}
+    ["Ejecutar la prueba", ["Preparado", "Probando", "Verificado"], read("../illustrations/verificar.svg")])}
 </main>
 </body>
 </html>
