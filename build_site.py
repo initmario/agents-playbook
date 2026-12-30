@@ -6,6 +6,8 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
+from principles import section_html
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -1097,7 +1099,11 @@ def build() -> str:
     extra = extra_sections()
     sections.extend(extra)
 
-    nav = ['<a href="#empieza">Empieza aquí</a>', '<a href="plan.html">Plan de 30 días</a>']
+    nav = [
+        '<a href="#empieza">Empieza aquí</a>',
+        '<a href="#principios">Underlying Principles</a>',
+        '<a href="plan.html">Plan de 30 días</a>',
+    ]
     body_sections = []
     for sid, title, lead, cards in sections:
         nav.append(f'<a href="#{sid}">{html.escape(title.split(". ", 1)[-1])}</a>')
@@ -1107,6 +1113,7 @@ def build() -> str:
             + "".join(cards)
             + "</section>"
         )
+    principles_section = section_html(must_contain)
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -1142,6 +1149,7 @@ def build() -> str:
       <p class="section-lead">Diez acciones de mayor impacto. <span class="interp">(interpretación)</span> El orden es una propuesta de esta página; cada acción sale de un post enlazado.</p>
       {''.join(start)}
     </section>
+    {principles_section}
     {''.join(body_sections)}
   </main>
   <footer>

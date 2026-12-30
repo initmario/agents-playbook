@@ -251,18 +251,19 @@ Dex habla mucho de producto y de benchmarks. La evidencia de principios está en
 
 Las seis cuentas están leídas, mes a mes, en este orden: @mattpocockuk, @theo, @Rasmic, @poteto, @bcherny, @dexhorthy. Total de archivos: 412 + 1395 + 163 + 566 + 117 + 363 = 3016.
 
-## Síntesis (borrador, citas aún por comprobar contra los .md)
+## Síntesis final
 
-Candidatos que cruzan varios autores y meses tempranos y tardíos:
+Ocho principios, ordenados por fuerza de evidencia. Cada cita de la página se comprobó contra el `.md`.
 
-1. Verificación en bucle cerrado
-2. Restringir el espacio de diseño / el código es la memoria
-3. La prosa no sustituye un check ejecutable
-4. Alinear la intención antes de implementar
-5. El humano se queda con el juicio
-6. No fiarse de lo que el modelo dice que hizo
-7. Cada fallo repetido se convierte en un check
-8. Planear lo justo, con evidencia
-9. Determinismo donde se pueda (puede fundirse con 2 o 3)
+1. **Cerrar el ciclo.** Dex jul, Lauren jul–dic, Theo sep, Matt nov, Rasmic dic, Boris dic.
+2. **El código es el entorno.** Theo jul y dic, Matt ago, Lauren ago, Boris sep, Dex sep.
+3. **La prosa se queda vieja.** Matt ago, Lauren oct y dic, Dex oct y nov, Boris dic.
+4. **Alinear antes de construir.** Matt ago y oct, Theo ago, Lauren sep, Boris oct, Dex nov.
+5. **El humano se queda con el juicio.** Matt ago, Lauren ago, Dex sep, Boris sep, Rasmic oct, Dex dic.
+6. **No creer el «ya está».** Theo ago, Dex ago, Lauren sep, Theo nov, Rasmic dic, Theo dic.
+7. **El fallo repetido se vuelve un check.** Theo ago, Lauren ago y nov, Matt sep, Theo oct, Boris dic.
+8. **Planear lo justo.** Matt jul, Dex ago, Lauren sep, Boris oct, Dex dic.
 
-Descartes fuertes a documentar: revisión cruzada entre modelos (poteto la llama desperdicio en noviembre); "no leas el código"; maintainability ya no importa; software factory; rankings de modelos; skills concretas de un autor.
+Descartados: revisión cruzada entre modelos; no leer el código; la mantenibilidad ya no importa; software factory; ranking de modelos; skills o productos concretos; lenguaje ubicuo (casi solo Matt).
+
+Determinismo se fundió con «el código es el entorno» y «el fallo repetido se vuelve un check»: Matt, Lauren y Dex lo dicen, y ya queda cubierto por esos dos.
