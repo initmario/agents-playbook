@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 382" class="blueprint" role="img" aria-label="Un lápiz marca la primera acción de una lista de diez.">
   <defs>
     <g id="sheet">
-      <path class="wash" d="m136 169 191-94 137 65-191 94z"/>
-      <path class="side" d="M136 169v4l137 65 191-94v-4l-191 94z"/>
+      <path fill="var(--wash)" d="m136 169 191-94 137 65-191 94z"/>
+      <path fill="var(--side)" d="M136 169v4l137 65 191-94v-4l-191 94z"/>
       <path d="m273 234 191-94"/>
     </g>
     <g id="item">
       <rect width="10" height="10" rx="1.5"/>
-      <path d="M19 2h73M19 8h45" class="fine"/>
+      <path d="M19 2h73M19 8h45" stroke-width=".85"/>
     </g>
   </defs>
   <g data-move="0 -29">
@@ -30,7 +30,7 @@
     </g>
   </g>
   <g data-move="0 78">
-    <g transform="rotate(42 310 75) translate(0 8) scale(1 .9)">
+    <g transform="rotate(42 310 75) translate(0 18) scale(1 .76)">
       <path d="M299-29v73l11 31 11-31v-73Z" class="surface"/>
       <path class="side" d="M299-29h22v73l-6-4-10 2-6-2Z"/>
       <path class="ink" d="M305-28h10v68l-10 2zm1 91h8l-4 12Z"/>

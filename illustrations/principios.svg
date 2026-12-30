@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 382" class="blueprint" role="img" aria-label="Una brújula alinea su aguja con una referencia estable aunque cambie la dirección de partida.">
   <defs>
     <g id="rose">
-      <circle r="125" class="surface"/><circle r="117"/><circle r="110" class="wash"/>
-      <circle r="101" stroke-dasharray="1 7.81" stroke-width="11"/><circle r="94"/>
-      <circle r="88" stroke-dasharray="2 21" stroke-width="12"/>
-      <circle r="74" class="surface"/>
-      <path d="M0-74 12-25 53-53 25-12 74 0 25 12 53 53 12 25 0 74-12 25-53 53-25 12-74 0-25-12-53-53-12-25Z" class="side"/>
-      <path d="M0-74V74M-74 0H74M-53-53 53 53M53-53-53 53" class="fine"/>
-      <circle r="24" class="surface"/><circle r="14" class="side"/><circle r="5" class="ink"/>
+      <circle r="125" fill="var(--paper)"/><circle r="117"/><circle r="110" fill="var(--wash)"/>
+      <circle r="101" stroke-linecap="butt" stroke-dasharray="1 7.81" stroke-width="11"/><circle r="94"/>
+      <circle r="88" stroke-linecap="butt" stroke-dasharray="2 21" stroke-width="12"/>
+      <circle r="74" fill="var(--paper)"/>
+      <path d="M0-74 12-25 53-53 25-12 74 0 25 12 53 53 12 25 0 74-12 25-53 53-25 12-74 0-25-12-53-53-12-25Z" fill="var(--side)"/>
+      <path d="M0-74V74M-74 0H74M-53-53 53 53M53-53-53 53" stroke-width=".85"/>
+      <circle r="24" fill="var(--paper)"/><circle r="14" fill="var(--side)"/><circle r="5" fill="currentColor" stroke="none"/>
     </g>
     <g id="ring">
-      <path d="M166 0a134 62 0 1 0 268 0 134 62 0 1 0-268 0M176 0a124 56 0 1 1 248 0 124 56 0 1 1-248 0" fill-rule="evenodd" class="wash"/>
+      <path d="M166 0a134 62 0 1 0 268 0 134 62 0 1 0-268 0M176 0a124 56 0 1 1 248 0 124 56 0 1 1-248 0" fill-rule="evenodd" fill="var(--wash)"/>
     </g>
   </defs>
   <g data-move="0 -64">
