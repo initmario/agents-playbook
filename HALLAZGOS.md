@@ -97,6 +97,66 @@ Para cambios arquitectónicos grandes, usa /architect. El flujo que describe Lau
 4. Implementar sobre el diseño elegido.
 5. Descartar y empezar de nuevo si el diseño estaba mal.
 
+### Dale a Claude un objetivo, un esfuerzo y una forma de verificar
+
+Boris recomienda hablarle a Claude como a un compañero de trabajo. Incluye:
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2107565388250874193) · [archivo](posts/bcherny/2026-10-06-2107565388250874193.md)
+
+```text
+1. What you want it to do
+2. How much effort you want it to spend
+3. How it should verify that it did the right thing
+```
+
+### Pide el resultado en lugar de detallar cada paso
+
+Prompt que Boris pone como buen ejemplo:
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821793848156191) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+```text
+fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.
+```
+
+### Amplía el alcance de tus tareas
+
+En vez de pedir que arregle una prueba, pide que arregle todas y evite que vuelvan a fallar. En vez de un bug, pide que vigile la cola de reportes y corrija y verifique cada uno. Conserva tu participación en las decisiones importantes de arquitectura.
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821804933611812) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+### Planea antes de construir, sin pasarte
+
+Dex recomienda entender el sistema, planear alrededor de 30 minutos y dejar algunas decisiones para cuando estés en contacto con el código.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2129689840921006381) · [archivo](posts/dexhorthy/2026-12-06-2129689840921006381.md)
+
+```text
+2) know your enemy - the data suggests models can't maintain a codebase over time, so you should maintain system understanding
+
+with that in mind:
+
+3) plan before you build - 30 minutes up front saves hours during review
+
+4) don't over plan - specs etc are great but there are diminishing returns, and certain things can only be decided upon direct contact with the code / problem
+```
+
+### Instala una skill para investigar y planear
+
+RPI es el flujo de investigación y planeación de HumanLayer. Dex también menciona revisar o reescribir skills y AGENTS.md con cada nueva generación de modelos.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2127507969290195366) · [archivo](posts/dexhorthy/2026-11-30-2127507969290195366.md)
+
+```text
+npx skills add humanlayer/skills --skill rpi
+```
+
+### Combina preguntas al inicio con explicaciones visuales
+
+Usa /grill-me para pasarle tu intención al agente y /show-me para entender lo que el agente propone o hizo.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2122805408230429095) · [archivo](posts/dexhorthy/2026-11-17-2122805408230429095.md)
+
 ## 2. Verificar el trabajo de los agentes
 
 ### Crea y mantén una skill de verificación
@@ -178,6 +238,77 @@ use /create-formal-verification-skill to model these state machines, one skill p
 ```
 
 TLA+ es un lenguaje para describir cómo cambia el estado de un sistema y encontrar errores en esa lógica.
+
+### Crea skills de verificación por proyecto o subdirectorio
+
+Dale al agente una forma de probar la app de punta a punta: un simulador, el navegador o un contenedor de Docker. Crea una skill llamada "verify" dentro de la carpeta .claude/skills/ correspondiente; puedes tener varias y anidarlas.
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821789733499201) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+### Haz que revise casos límite
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135853371508814317) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+```text
+use a workflow + my verify.md to check for edge cases
+```
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135848839303327922) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+```text
+Try this: make sure you’re using medium/high effort, and if it’s still taking shortcuts, tell the model to figure out how to test fully e2e without shortcuts and document it succinctly in a verify.md skill for next time.
+```
+
+### Usa revisión automática y pruebas adversariales
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2087284684103537011) · [archivo](posts/bcherny/2026-08-11-2087284684103537011.md)
+
+```text
+use a dynamic workflow to adversarial test every edge case in an iOS simulator
+```
+
+```text
+/code-review
+```
+
+### Busca errores con verificación formal
+
+Boris usó Lean y también combina Lean con TLA+ para revisar flujos de datos, concurrencia y manejo de estado.
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2102543349102338309) · [archivo](posts/bcherny/2026-09-22-2102543349102338309.md)
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2102898067133595992) · [archivo](posts/bcherny/2026-09-22-2102543349102338309.md)
+
+```text
+1. Building a model of the program, targeting a tricky state machine or race-prone part of the code
+2. Finding counter-examples in the model. These are suspected bugs
+3. Reproducing the bugs
+4. Fixing the bugs in the code
+```
+
+### Prueba propiedades del software, no solo casos exactos
+
+Dex comparte una clase sobre probar propiedades del software en vez de su lógica exacta. Para probar más rápido, propone usar algoritmos deterministas que recorran el espacio de estados.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2134725522223509833) · [archivo](posts/dexhorthy/2026-12-20-2134725522223509833.md)
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2133608171038216453) · [archivo](posts/dexhorthy/2026-12-17-2133608171038216453.md)
+
+```text
+If you're trying to enumerate every case, things will go a lot faster if you can use deterministic algorithms to test the whole state space!
+```
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2130044688296214741) · [archivo](posts/dexhorthy/2026-12-07-2130044688296214741.md)
+
+```text
+6) help agents test their work (browsers, sims, local stacks, ios emulators, etc)
+```
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2130044688296214741) · [archivo](posts/dexhorthy/2026-12-07-2130044688296214741.md)
+
+```text
+9) let models test their work with canaries, feature flags, and good metrics so they can continuously chase user value and biz outcomes
+```
 
 ## 3. Convertir correcciones en reglas automáticas
 
@@ -268,6 +399,30 @@ Once this is done:
 - Create a /delete-comment skill in this repository so we can repeat this process later
 - Estimate for me how many lines of code we'll shed by deleting all comments
 ```
+
+### Convierte errores pasados en checks de CI
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2136639215517786301) · [archivo](posts/bcherny/2026-12-25-2136639215517786301.md)
+
+```text
+Look at every past bug and regression, and implement the ci checks that would have prevented them. Prefer simple checks like using types and lint rules where possible. Make sure your fixes are robust and won’t quickly regress as the codebase evolves. Hill climb until you find the guardrails that would have prevented 90% of past breakages.
+```
+
+### Usa herramientas deterministas para combatir el código de baja calidad
+
+Dale a los agentes medidas para acercarse al resultado. Dex reserva el código sin revisar para prototipos, aprendizaje, proyectos personales y vistas previas.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2130044688296214741) · [archivo](posts/dexhorthy/2026-12-07-2130044688296214741.md)
+
+```text
+7) fight slop with deterministic tools.
+```
+
+### Repite las reglas importantes o conviértelas en hooks
+
+Si una regla importa durante todo el proceso, repítela en cada paso o usa un hook (una acción automática que ejecuta la herramienta).
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2114408588991222156) · [archivo](posts/dexhorthy/2026-10-25-2114408588991222156.md)
 
 ## 4. Configuración, AGENTS.md y contexto
 
@@ -363,6 +518,66 @@ Matt probó poner en su CLAUDE.md una instrucción para hablar en inglés técni
 Fuente: [@mattpocockuk](https://x.com/mattpocockuk/status/2085681281795232026) · [archivo](posts/mattpocockuk/2026-08-07-2085681281795232026.md)
 
 Prueba original: Fuente: [@mattpocockuk](https://x.com/mattpocockuk/status/2084753070437609606) · [archivo](posts/mattpocockuk/2026-08-04-2084753070437609606.md)
+
+### Documenta los principios del producto en el repo
+
+Boris está probando estos archivos para que el modelo conozca los principios de producto, diseño y seguridad:
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821797371326959) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+```text
+- docs/PRODUCT.md
+- docs/DESIGN.md
+- docs/SECURITY.md
+```
+
+### Simplifica tus instrucciones y vuelve a agregar solo lo necesario
+
+Boris sugiere empezar sin CLAUDE.md y otros apoyos, ver cómo trabaja el modelo reciente y recuperar instrucciones poco a poco si repite errores. Hazlo en un espacio donde puedas recuperar la configuración anterior (interpretación).
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135852965693190250) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+### Si el agente decide mal, revisa qué contexto le faltaba
+
+Pregúntate qué contexto habría necesitado y conecta las herramientas donde está esa información. Boris mantiene conectados GitHub, Datadog, Slack, BigQuery y Google Docs.
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821795576156378) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+### Cambia el estilo de respuesta
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2091589586405429638) · [archivo](posts/bcherny/2026-08-23-2091589586405429638.md)
+
+```text
+/config outputStyle=concise
+```
+
+### Guarda las decisiones fuera del chat
+
+Escribe el contexto y las decisiones en documentos. En una sesión nueva, pídele al agente que los cargue o menciónalos directamente.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2107211004132368843) · [archivo](posts/dexhorthy/2026-10-05-2107211004132368843.md)
+
+```text
+offload all context to artifacts so resume / handoff is really easy
+```
+
+### Revisa si una skill aporta algo que el modelo no sabe
+
+Pide al modelo una skill con poca guía. Lee el resultado: si ya está correcto sin agregar conocimiento propio, borra esa skill.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2114411775550693527) · [archivo](posts/dexhorthy/2026-10-25-2114411775550693527.md)
+
+### Reutiliza una skill dentro de otra
+
+En HumanLayer toman el contenido del SKILL.md de otra skill y lo agregan como referencia de la skill principal.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2100537593808945244) · [archivo](posts/dexhorthy/2026-09-17-2100537593808945244.md)
+
+### Devuelve al agente solo los datos que necesita
+
+Dex usó llamadas programáticas a herramientas para mostrar solo los campos de Linear necesarios para decidir. El recorrido diario bajó de 245 mil tokens a 23 mil y de 7 minutos a 36 segundos. Los números están en [su post original](https://x.com/dexhorthy/status/2124624191563698426).
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2124626368499794190) · [archivo](posts/dexhorthy/2026-11-22-2124624191563698426.md)
 
 ## 5. Auditar y mejorar un código existente
 
@@ -545,6 +760,46 @@ Split this "one-way door" PR into two:
 AKA expand/contract. Use feature flags as needed.
 ```
 
+### Pon metas medibles y pide que siga optimizando
+
+Combínalo con una forma de verificar el resultado.
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821801209184764) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+```text
+optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly
+```
+
+```text
+make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that
+```
+
+### Automatiza la revisión de PRs
+
+Boris automatiza la revisión de código, la corrección de pruebas y comentarios de PR, y las aprobaciones. Puede hacerse en CI o dentro de la sesión:
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821799330050445) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+```text
+/code-review medium
+```
+
+### Pide que el agente cuide el código a largo plazo
+
+En las primeras pruebas de Dex, esta indicación redujo duplicación y aumentó las pruebas. En un caso, las pruebas tempranas fijaron comportamientos malos.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2126446998543118515) · [archivo](posts/dexhorthy/2026-11-27-2126446998543118515.md)
+
+```text
+you own this codebase and will be working in it over time
+```
+
+### Compara niveles de esfuerzo en tu propio proyecto
+
+Antes de usar siempre el esfuerzo máximo, compara esfuerzo medio y máximo: revisa pruebas nuevas, regresiones y archivos basura. En SlopCodeBench de octubre, Opus 5.5 pasó más etapas con esfuerzo medio que con el máximo, aunque con el máximo dejó código más limpio. Dex corrió cada configuración una sola vez.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2115115507183685850) · [archivo](posts/dexhorthy/2026-10-27-2115115507183685850.md)
+
 ## 6. T3 Code y máquinas remotas
 
 ### Corre T3 Code en otra computadora
@@ -627,6 +882,44 @@ Pi -> (fake antigravity shim) -> Google API ❌
 
 IMO this is pretty clear (same way that Claude subs work)
 ```
+
+### Trabaja en proyectos grandes y ejecuta agentes fuera de tu laptop
+
+Boris hace 95% de su trabajo en Claude Projects: manda tareas grandes y Claude coordina subagentes. Crea un proyecto desde la pestaña Code de la app de escritorio de Claude.
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821783450460597) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+### Evita aprobar cada comando
+
+Usa el modo automático de Claude Code. Si bloquea algo que sí querías permitir, corrígelo con:
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821787854422273) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+```text
+/permissions
+```
+
+### Reduce el uso de subagentes si consumen de más
+
+Pídele a Claude que use menos subagentes o pídele que los desactive en tus permisos.
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2102544559817551923) · [archivo](posts/bcherny/2026-09-22-2102543349102338309.md)
+
+### Limita el trabajo en paralelo
+
+Recomendación que Dex compartió de un post del equipo de exedev.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2105698983142449180) · [archivo](posts/dexhorthy/2026-10-01-2105698983142449180.md)
+
+```text
+Do fewer things in parallel, do them very well, optimize for getting incremental value out to users, FOCUS
+```
+
+### Usa skills para dar instrucciones y subagentes para separar contexto
+
+Dex considera que las skills sirven para definir comportamientos o procesos, mientras que los subagentes ayudan a administrar el contexto.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2114118885750521875) · [archivo](posts/dexhorthy/2026-10-24-2114117782111752262.md)
 
 ## 7. Grok Bot y automatizaciones
 
@@ -721,6 +1014,77 @@ Fuente: [@mattpocockuk](https://x.com/mattpocockuk/status/2123810087361810663) �
 
 Fuente: [@poteto](https://x.com/poteto/status/2107527180263829827) · [archivo](posts/poteto/2026-10-06-2107527180263829827.md)
 
+### Programa mantenimiento periódico
+
+Boris usa rutinas para:
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2135821792099041602) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+
+```text
+- Deleting dead code
+- Fuzzing the app to find crashes
+- Inlining shipped experiments
+- Fixing flaky tests
+- Optimizing CI speed
+- Reducing bundle size
+- Keeping docs up to date
+```
+
+### Crea rutinas para encontrar y corregir fallas
+
+Boris revisa los PRs con revisión automática y humana, y ajusta la rutina cuando falla.
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2088022665017901167) · [archivo](posts/bcherny/2026-08-13-2088014489438621990.md)
+
+```text
+lets start new daily routines for crash fuzzing ios, android, and desktop apps e2e. make routines for each that use workflows to run the real apps (no mocks) and fuzz them to trigger crashes, then put up fix prs for those crashes. each pr must run /verify and post a repro and truth table to the pr. post updates in a new top level Fuzzer thread in this channel
+```
+
+### Configura un agente permanente en Slack
+
+Prompts de Boris para Claude Tag:
+
+Fuente: [@bcherny](https://x.com/bcherny/status/2103538666597691552) · [archivo](posts/bcherny/2026-09-25-2103538666597691552.md)
+
+```text
+@Claude react to threads in this channel with ✅ when resolved
+```
+
+```text
+@Claude from now on, attempt to repro every bug in this channel end to end, running the full app. once you reproduce the bug, put up a pr to fix it and tag the right team for code review
+```
+
+```text
+@Claude brainstorm ~100 hypotheses for what could explain this weird data, use a workflow to in/validate. spend 10m tokens or so digging very deep. draw a chart with the result.
+```
+
+```text
+@Claude make me an interactive game explaining how this part of the code works, then make a slide deck explaining it for others on the team
+```
+
+### Separa lo que inicia una automatización de lo que la verifica
+
+Define por separado qué dispara el trabajo (eventos, horarios, objetivos) y qué comprueba el resultado (pruebas, verificación, rendimiento).
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2082615161819717857) · [archivo](posts/dexhorthy/2026-07-29-2082615161819717857.md)
+Mide desde el principio y mejora contra esas métricas; convierte las ejecuciones exitosas en evals (pruebas para evaluar agentes).
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2113777513675801074) · [archivo](posts/dexhorthy/2026-10-23-2113777513675801074.md)
+
+### Crea una sesión que te ayude a configurar una plataforma
+
+Ejemplo de Dex para Factory. Usa credenciales ya disponibles en el entorno, sin pegarlas en el chat (interpretación).
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2134762939395789013) · [archivo](posts/dexhorthy/2026-12-20-2134762939395789013.md)
+
+```text
+you are gonna use your FACTORY_API_KEY to help me configure and integrate with the factory platform, setting up environments, connectors, service accounts, etc - you should use docs and the openAPI spec to help
+```
+
+```text
+create an automation that runs every [day|week] that reviews my usage of droid, where things get stuck waiting, what the bottlenecks are, and suggests new droid features or how to better leverage the platform
+```
+
 ## 8. Diseño
 
 ### De referencias visuales a implementación
@@ -734,6 +1098,26 @@ Step 3: tweak design system to liking (use paper comment feature)
 Step 4: tell agent to build
 ```
 
+### Pide planes y revisiones visuales
+
+Antes de programar, revisa tipos, funciones y flujos con diagramas, árboles de archivos o pseudocódigo. Después usa el mismo formato para entender un cambio grande. Detalles en [el artículo de Dex](https://x.com/dexhorthy/status/2087569590268391897).
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2107557043565666502) · [archivo](posts/dexhorthy/2026-10-06-2107557043565666502.md)
+
+```text
+npx skills add humanlayer/skills --skill show-me
+```
+
+### Quita ruido de las descripciones de PR
+
+Versión de /show-me para preparar pull requests con menos relleno.
+
+Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2100558413314859118) · [archivo](posts/dexhorthy/2026-09-17-2100558413314859118.md)
+
+```text
+npx skills add humanlayer/skills --skill visual-pr
+```
+
 ## Qué probar
 
 Aplicaciones propuestas para tus proyectos **(interpretación)**. Si quieres crear bots o skills, pídeselo a dr eggbot o al bot del proyecto.
@@ -744,6 +1128,9 @@ Aplicaciones propuestas para tus proyectos **(interpretación)**. Si quieres cre
 2. Ejecuta primero el prompt de Theo para conservar el historial de tus agentes y luego uno de los prompts de auditoría. Fuente: [@theo](https://x.com/theo/status/2136193752117252340) · [archivo](posts/theo/2026-12-24-2136193752117252340.md)
 3. Si compras una PC x86 con Ubuntu, conéctala con npx t3 connect y corre ahí los agentes. Fuente: [@theo](https://x.com/theo/status/2103710437951131865) · [archivo](posts/theo/2026-09-25-2103704797237096741.md)
 4. Configura una alerta por webhook para que un hilo diagnostique las fallas de CI. Fuente: [@theo](https://x.com/theo/status/2136175494228033739) · [archivo](posts/theo/2026-12-24-2136175494228033739.md)
+5. Manda tareas completas a un hilo de T3 Code indicando el objetivo, el esfuerzo y cómo verificar el resultado. Fuente: [@bcherny](https://x.com/bcherny/status/2107565388250874193) · [archivo](posts/bcherny/2026-10-06-2107565388250874193.md)
+6. Agrega a tu repo docs/PRODUCT.md, docs/DESIGN.md y docs/SECURITY.md. Fuente: [@bcherny](https://x.com/bcherny/status/2135821797371326959) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+7. Al cerrar o cambiar de hilo en T3 Code, guarda las decisiones del juego en un documento y cárgalo en el siguiente hilo. Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2107211004132368843) · [archivo](posts/dexhorthy/2026-10-05-2107211004132368843.md)
 
 ### Grok Bot
 
@@ -751,6 +1138,8 @@ Aplicaciones propuestas para tus proyectos **(interpretación)**. Si quieres cre
 2. Pasa el texto de la sección 7 a un bot existente y corrige su resumen antes de dejarlo ejecutar. Fuente: [@poteto](https://x.com/poteto/status/2123159537016533493) · [archivo](posts/poteto/2026-11-18-2123159537016533493.md)
 3. Conecta Grok Bot con T3 Code mediante MCP para delegarle tareas de programación. MCP es un estándar para conectar asistentes con otras herramientas. Fuente: [@theo](https://x.com/theo/status/2137803098911539676) · [archivo](posts/theo/2026-12-29-2137803098911539676.md)
 4. Cada vez que le enseñes una tarea a un bot, pídele que guarde esa instrucción como skill. Fuente: [@poteto](https://x.com/poteto/status/2116576229319233596) · [archivo](posts/poteto/2026-10-31-2116576229319233596.md)
+5. Cuando apruebes una rutina, adapta el prompt de Boris para que un bot revise reportes, reproduzca errores y prepare correcciones. Fuente: [@bcherny](https://x.com/bcherny/status/2103538666597691552) · [archivo](posts/bcherny/2026-09-25-2103538666597691552.md)
+6. Haz que tus bots procesen reportes mostrando solo los campos que necesitan para decidir. Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2124626368499794190) · [archivo](posts/dexhorthy/2026-11-22-2124624191563698426.md)
 
 ### pstack
 
@@ -759,3 +1148,7 @@ Aplicaciones propuestas para tus proyectos **(interpretación)**. Si quieres cre
 3. Ejecuta el prompt de auditoría de instrucciones y compara los resultados sin decirle al evaluador qué versión generó cada cambio. Fuente: [@poteto](https://x.com/poteto/status/2128595523787431957) · [archivo](posts/poteto/2026-12-03-2128593148456898836.md)
 4. Para el estado del juego (misiones, inventario, guardado), prueba /create-formal-verification-skill y /statechart. Fuente: [@poteto](https://x.com/poteto/status/2119521036660314339) · [archivo](posts/poteto/2026-11-08-2119521036660314339.md)
 5. Pide varios prototipos con /poteto-mode cuando vayas a decidir una mecánica o una pantalla. Fuente: [@poteto](https://x.com/poteto/status/2097732320606507506) · [archivo](posts/poteto/2026-09-09-2097732320606507506.md)
+6. Complementa la skill de verificación de pstack con instrucciones por carpeta y pide una revisión de casos límite. Fuente: [@bcherny](https://x.com/bcherny/status/2135821789733499201) · [archivo](posts/bcherny/2026-12-23-2135821781680509089.md)
+7. Pide al agente que revise los errores anteriores del juego y cree checks que los hubieran evitado. Fuente: [@bcherny](https://x.com/bcherny/status/2136639215517786301) · [archivo](posts/bcherny/2026-12-25-2136639215517786301.md)
+8. Antes de implementar una pantalla del juego, pide un diagrama del cambio y revisa ahí los tipos y archivos. Fuente: [@dexhorthy](https://x.com/dexhorthy/status/2087569590268391897) · [archivo](posts/dexhorthy/2026-08-12-2087569590268391897.md)
+

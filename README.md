@@ -1,6 +1,6 @@
 # agents-playbook
 
-Repositorio de investigación sobre cómo cuatro desarrolladores construyen software con agentes de IA. Cada publicación de X se guarda en un archivo Markdown. La guía práctica está en `index.html`.
+Repositorio de investigación sobre cómo seis desarrolladores construyen software con agentes de IA. Cada publicación de X se guarda en un archivo Markdown. La guía práctica está en `index.html`.
 
 Este repositorio pertenece a Mario Moreno ([initmario](https://github.com/initmario) en GitHub).
 
@@ -12,8 +12,10 @@ Este repositorio pertenece a Mario Moreno ([initmario](https://github.com/initma
 | Theo | [@theo](https://x.com/theo) | `posts/theo/` | 1395 |
 | Rasmic | [@Rasmic](https://x.com/Rasmic) | `posts/Rasmic/` | 163 |
 | Lauren Tan | [@poteto](https://x.com/poteto) | `posts/poteto/` | 566 |
+| Boris Cherny | [@bcherny](https://x.com/bcherny) | `posts/bcherny/` | 117 |
+| Dex Horthy | [@dexhorthy](https://x.com/dexhorthy) | `posts/dexhorthy/` | 363 |
 
-Total: 2536 archivos.
+Total: 3016 archivos.
 
 ## Ventana de fechas
 
@@ -37,6 +39,8 @@ posts/
   theo/                   Publicaciones de @theo
   Rasmic/                 Publicaciones de @Rasmic
   poteto/                 Publicaciones de @poteto
+  bcherny/                Publicaciones de @bcherny
+  dexhorthy/              Publicaciones de @dexhorthy
 ```
 
 Cada publicación se guarda como `posts/<handle>/<YYYY-MM-DD>-<postid>.md`.
