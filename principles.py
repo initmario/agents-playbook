@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import html
 
+from challenges import PRINCIPLES as EXERCISES, challenge
+from illustrations import simulator
 from sources import source, links
 from workshop import illustration, refs
 
@@ -416,7 +418,8 @@ def section_html(must_contain) -> str:
             + f'<h3><span class="num">{index}</span>{html.escape(principle["name"])}</h3>'
             f'<p class="statement">{html.escape(principle["statement"])}</p>'
             f'<p><span class="interp">(interpretación)</span> {html.escape(principle["why"])}</p>'
-            f'<details><summary>Ver {len(principle["evidence"])} citas y matriz de fuentes</summary>'
+            + challenge(EXERCISES[principle["id"]])
+            + f'<details><summary>Ver {len(principle["evidence"])} citas y matriz de fuentes</summary>'
             f'{_strip(principle["evidence"])}'
             f'{_evidence(principle["evidence"], must_contain)}'
             '</details>'
@@ -432,8 +435,9 @@ def section_html(must_contain) -> str:
         '<section class="topic" id="principios">'
         '<!-- ilustracion: Las reglas se ponen a prueba. Sin ejemplos se presume consenso, con ellos se ve qué dijo cada autor. Interacción sugerida, selecciona autor y mes. -->'
         '<details><summary><h2>Underlying Principles</h2></summary>'
-        '<p class="section-lead">Ocho principios para poner a prueba. Cada uno reúne citas de varios autores y meses. El orden es editorial (interpretación).</p>'
+        '<div class="chapter"><div class="intro"><p class="section-lead">Ocho principios para poner a prueba. Cada uno reúne citas de varios autores y meses. El orden es editorial (interpretación).</p>'
+        + simulator("principios") + '</div><div class="entries">'
         + "".join(cards)
         + '<article class="card"><h3>Ideas que dependen del contexto</h3>'
-        f'<ul class="checks">{discarded}</ul></article></details></section>'
+        f'<ul class="checks">{discarded}</ul></article></div></div></details></section>'
     )
