@@ -93,6 +93,37 @@ Leído: julio (19), agosto (163), septiembre (258), octubre (348), noviembre (29
 
 Theo habla mucho de producto y de modelos. La evidencia de principios está en respuestas cortas y en hilos de trabajo, no en ensayos.
 
+## Cuenta 3 — @Rasmic (163 archivos; agosto–diciembre; julio: 0)
+
+Leído: agosto (17), septiembre (39), octubre (27), noviembre (19), diciembre (61).
+
+### Candidatos que Rasmic sostiene
+
+1. **La fábrica es el flujo, las skills y el conocimiento del dominio.** Agosto: "a \"software factory\" is more about your workflows + skills + domain knowledge than it is some harness" y "your software factory should be harness agnostic". Septiembre: "My software factory = agents.md + 5 skills" / "A software factory should be harness / model agnostic". Noviembre: rstack "includes how i want work isolated, code written, and work verified". Diciembre: "If you plan on using AI to build software then you must have verification loops".
+
+2. **Un verificador contra el que el agente pueda iterar.** Noviembre: Fable 5.2 como "test the new features, find where things fail, write code to fix and then run the loop". Diciembre: "You need a good verifier that your agent can loop work against" — preview, el agente prueba y graba, pass/fail, si falla itera, si pasa abre PR y revisa.
+
+3. **Aislar el trabajo y revisar antes de mezclar.** Noviembre: rstack pide aislamiento, PRs revisados y preview links. Diciembre: "Use git to version control your apps" para volver al último checkpoint.
+
+4. **El entorno de las máquinas importa.** Agosto: "I no longer use my macbook pro for agentic work" / Linux. Septiembre: agentes en caja Linux y Mac secundaria, SSH en ambos sentidos. Diciembre: para trabajo pesado, mini PC con Linux.
+
+5. **Diseñar con referencias y un sistema, no a ciegas.** Octubre: diseñar con IA "when you have the right tools and workflow". Diciembre: inspo en Mobbin, sistema de diseño, comentarios, luego construir. "No more slop".
+
+6. **Los modelos siguen saltándose instrucciones.** Diciembre: Astra "sometimes it oversteps on the instructions" y "will straight up skip steps". Encaja con no fiarse de la palabra del modelo.
+
+7. **Siguen haciendo falta ingenieros.** Octubre: "models have gotten exceptional good, yes" / "you still need engineers (more than ever now)".
+
+### Descartados o débiles en Rasmic
+
+- Grok Bot, Bezalel, rstack, cliproxy: herramientas concretas.
+- Rankings de modelos y fine-tuning de modelos abiertos: cambian y no son el principio.
+- "3D is not a good judge of coding ability": útil como descarte de demos, no como principio de construcción.
+- Reescribir la app entera (diciembre): consejo de un momento, no invariante.
+
+### Huecos
+
+Rasmic no tiene julio. Muchos posts son anuncios de producto. La evidencia de principios está en pocos posts densos (fábrica, rstack, verificador).
+
 ## Siguiente
 
-Cuenta 3: @Rasmic, agosto → diciembre.
+Cuenta 4: @poteto, julio → diciembre.
