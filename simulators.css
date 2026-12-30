@@ -1,9 +1,3 @@
-.tryout header { padding: 20px 0; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
-.tryout h1 { display: flex; align-items: center; gap: 12px; font: 600 19px/1.2 var(--sans); letter-spacing: -.03em; }
-.tryout h2 { font-size: 36px; margin-bottom: 20px; }
-.tryout main { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 36px; padding-bottom: 48px; }
-.tryout section { min-width: 0; }
-
 .sim {
   --dots: light-dark(#dce3fa, #2c3850);
   --pad: clamp(14px, 1.8vw, 22px);
@@ -66,13 +60,7 @@
 .sim[data-phase="2"] [data-part="result"] { transform: none; }
 .verifying [data-part="probe"] { transform: translateY(52px); }
 .scene .invisible { opacity: 0; }
-@media (max-width: 890px) {
-  .tryout main { grid-template-columns: 1fr; max-width: 560px; }
-  .tryout h1 { font-size: 15px; }
-}
 @media (max-width: 490px) {
-  .tryout .wrap { width: calc(100% - 24px); }
-  .tryout h2 { font-size: 30px; }
   .sim { font-size: 15px; --pad: 13px; }
   .sim button { font-size: 13px; }
   .question strong { font-size: 18px; }
