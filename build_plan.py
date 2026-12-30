@@ -41,7 +41,7 @@ def page(title, body):
   {pieces(body)}
   <script src="app.js"></script>
   <script src="challenges.js"></script>
-  {'<script src="simulations/guide.js"></script><script src="simulators.js"></script>' if 'data-demo=' in body else ''}
+{'<script src="simulations/guide.js"></script><script src="simulators.js"></script>' if 'data-demo=' in body else ''}
 </body>
 </html>
 """
