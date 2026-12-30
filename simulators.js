@@ -10,7 +10,7 @@
     write("query", [...typed].slice(0, 9).join("") + ([...typed].length > 9 ? "…" : ""));
     write("match", match || (typed ? "Sin resultados" : "Escribe algo"));
     show("found", Boolean(match));
-    const goal = match === "Café" && typed === "cafe";
+    const goal = mode && typed === "cafe" && match === "Café";
     return [
       ["El pedido", mode ? "Das un ejemplo que se puede probar. El agente sabe qué resultado esperas." : "El agente crea una búsqueda literal. Nunca le dijiste qué hacer con las tildes.", "Pedir que lo repita"],
       ["El agente responde", mode ? "«Haré que cafe encuentre Café. Probaré ambas formas antes de entregar»." : "«Buscaré el texto tal como lo escribas». ¿Es eso lo que necesitabas?", "Probar con cafe"],

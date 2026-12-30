@@ -53,9 +53,13 @@ window.practiceDemos = {
     ];
   },
 
-  t3({ mode, step, value, display }) {
+  t3({ mode, step, value, display, show, part }) {
     const remote = value && !(mode && step > 0);
     const version = remote ? "a41" : "b72";
+    show("correct", step === 2 && value && !remote);
+    show("wrong", step === 2 && remote);
+    show("transfer", value);
+    part("transfer").style.transform = `translate(${step*57.5}px,${step*-29}px)`;
     display(`LOCAL b72 → ${value ? "REMOTA" : "LOCAL"} ${version}`, step / 2);
     return [
       ["Elegir equipo", "¿La máquina que ejecutará la prueba tiene tu cambio b72?", mode ? "Comparar versiones" : "Enviar tarea"],
@@ -76,10 +80,13 @@ window.practiceDemos = {
     ];
   },
 
-  diseno({ mode, step, value, display, part }) {
+  diseno({ mode, step, value, display, part, write }) {
     const saved = step === 0 || mode ? value : 0;
     display(`${saved} de ${value} campos conservados`, step / 2);
-    part("form").textContent = "▰".repeat(saved) + "▱".repeat(value - saved);
+    for (const [i, mark] of [...part("form").children].entries()) {
+      mark.style.opacity = i < saved ? 1 : 0;
+    }
+    write("button", ["ENVIAR", "SIN RED", saved ? "REENVIAR" : "RELLENAR"][step]);
     return [
       ["Prototipo", "La pantalla inicial se ve igual en las dos versiones. Llena uno o varios campos.", "Fallar el envío"],
       ["Sin red", mode ? "El formulario conserva lo escrito hasta que el servidor confirma." : "El primer intento vació el formulario antes de recibir confirmación.", "Reintentar"],

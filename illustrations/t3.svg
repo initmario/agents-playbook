@@ -16,12 +16,13 @@
   <g transform="translate(335 85)">
     <use href="#rack" y="92"/><use href="#rack" y="46"/><use href="#rack"/>
     <path d="M34 5l52-26m-43 30 52-26M52 13l52-26M61 17l52-26" class="fine"/>
-    <g data-fade="" data-range=".75 1">
+    <g data-part="correct">
       <path d="M24-36l31 18 40-42" stroke-width="8"/>
     </g>
   </g>
+  <path data-part="wrong" d="M382 25l42 42m0-42-42 42" stroke-width="8"/>
   <path class="guide" d="M229 198l128-65"/>
-  <g data-move="115 -58">
+  <g data-part="transfer">
     <path d="M230 179l20-10 20 10-20 10z" class="surface"/>
     <path d="M230 179v21l20 10v-21z" class="side"/>
     <path d="M250 189v21l20-10v-21z" class="ink"/>

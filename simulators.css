@@ -141,3 +141,11 @@
 @media (prefers-reduced-motion: reduce) {
   .routes *, .routes .traveler { animation: none !important; transition: none; }
 }
+/* Unselected outcomes remain legible when comparing the two routes. */
+:is(.micro,.quiz)[data-route="2"] .node-0,
+:is(.micro,.quiz)[data-route="0"] .node-2 { opacity: 1; color: var(--muted); }
+[data-route="2"] .node-0 use, [data-route="0"] .node-2 use { opacity: .35; }
+.scene [data-part="form"] path { transition: opacity .28s; }
+@media (prefers-reduced-motion: reduce) {
+  .scene [data-part="form"] path { transition: none; }
+}
