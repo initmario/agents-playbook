@@ -32,7 +32,7 @@
     (function () {
       var params = new URLSearchParams(location.search);
       var file = params.get("f") || "";
-      var ok = /^posts\/(mattpocockuk|theo|Rasmic|poteto)\/\d{4}-\d{2}-\d{2}-\d+\.md$/.test(file);
+      var ok = /^posts\/(mattpocockuk|theo|Rasmic|poteto|bcherny|dexhorthy)\/\d{4}-\d{2}-\d{2}-\d+\.md$/.test(file);
       var estado = document.getElementById("estado");
       var contenido = document.getElementById("contenido");
       var titulo = document.getElementById("titulo");

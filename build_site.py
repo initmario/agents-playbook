@@ -112,6 +112,41 @@ S = {
     "vector": src("mattpocockuk", "2026-11-20-2123810087361810663.md", "2123810087361810663"),
     "release": src("poteto", "2026-10-06-2107527180263829827.md", "2107527180263829827"),
     "design": src("Rasmic", "2026-12-06-2129614689327816756.md", "2129614689327816756"),
+    "boris_verify": src("bcherny", "2026-12-23-2135821781680509089.md", "2135821789733499201"),
+    "boris_routines": src("bcherny", "2026-12-23-2135821781680509089.md", "2135821792099041602"),
+    "boris_flaky": src("bcherny", "2026-12-23-2135821781680509089.md", "2135821793848156191"),
+    "boris_docs": src("bcherny", "2026-12-23-2135821781680509089.md", "2135821797371326959"),
+    "boris_review": src("bcherny", "2026-12-23-2135821781680509089.md", "2135821799330050445"),
+    "boris_goals": src("bcherny", "2026-12-23-2135821781680509089.md", "2135821801209184764"),
+    "boris_claude": src("bcherny", "2026-12-23-2135821781680509089.md", "2135852965693190250"),
+    "boris_edge": src("bcherny", "2026-12-23-2135821781680509089.md", "2135853371508814317"),
+    "boris_ci": src("bcherny", "2026-12-25-2136639215517786301.md", "2136639215517786301"),
+    "boris_fuzz": src("bcherny", "2026-08-13-2088014489438621990.md", "2088022665017901167"),
+    "boris_prompt": src("bcherny", "2026-10-06-2107565388250874193.md", "2107565388250874193"),
+    "boris_adversarial": src("bcherny", "2026-08-11-2087284684103537011.md", "2087284684103537011"),
+    "boris_lean": src("bcherny", "2026-09-22-2102543349102338309.md", "2102898067133595992"),
+    "boris_style": src("bcherny", "2026-08-23-2091589586405429638.md", "2091589586405429638"),
+    "boris_tag": src("bcherny", "2026-09-25-2103538666597691552.md", "2103538666597691552"),
+    "dex_show": src("dexhorthy", "2026-10-06-2107557043565666502.md", "2107557043565666502"),
+    "dex_showuse": src("dexhorthy", "2026-08-12-2087569590268391897.md", "2087569590268391897"),
+    "dex_grill": src("dexhorthy", "2026-11-17-2122805408230429095.md", "2122805408230429095"),
+    "dex_resume": src("dexhorthy", "2026-10-05-2107211004132368843.md", "2107211004132368843"),
+    "dex_tokens": src("dexhorthy", "2026-11-22-2124624191563698426.md", "2124624191563698426"),
+    "dex_fields": src("dexhorthy", "2026-11-22-2124624191563698426.md", "2124626368499794190"),
+    "dex_plan": src("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"),
+    "dex_visual": src("dexhorthy", "2026-09-17-2100558413314859118.md", "2100558413314859118"),
+    "dex_rpi": src("dexhorthy", "2026-11-30-2127507969290195366.md", "2127507969290195366"),
+    "dex_factory": src("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"),
+    "dex_hooks": src("dexhorthy", "2026-10-25-2114408588991222156.md", "2114408588991222156"),
+    "dex_ablate": src("dexhorthy", "2026-10-25-2114411775550693527.md", "2114411775550693527"),
+    "dex_own": src("dexhorthy", "2026-11-27-2126446998543118515.md", "2126446998543118515"),
+    "dex_states": src("dexhorthy", "2026-12-17-2133608171038216453.md", "2133608171038216453"),
+    "dex_focus": src("dexhorthy", "2026-10-01-2105698983142449180.md", "2105698983142449180"),
+    "dex_loops": src("dexhorthy", "2026-07-29-2082615161819717857.md", "2082615161819717857"),
+    "dex_measure": src("dexhorthy", "2026-10-23-2113777513675801074.md", "2113777513675801074"),
+    "dex_skills": src("dexhorthy", "2026-10-24-2114117782111752262.md", "2114118885750521875"),
+    "dex_props": src("dexhorthy", "2026-12-20-2134725522223509833.md", "2134725522223509833"),
+    "dex_effort": src("dexhorthy", "2026-10-27-2115115507183685850.md", "2115115507183685850"),
 }
 
 Q = {
@@ -336,6 +371,77 @@ Q["loopbot"] = """1. watch this slack channel for feedback about our app
 4. if the issue clearly reproduces, put up a fix and fuzz the pull request with a small swarm of agents
 5. if the fuzz has no issues, ping me on Slack, and rebase and auto-merge the PR after 1 hour unless i request changes"""
 
+Q.update({
+    "boris_verify": 'The best way to do this is to create a skill called "verify" with instructions. Put the skill in the relevant .claude/skills/ folder. You can have as many of these as you want in your codebase, and they can even nest. Claude will know to reach for the right one.',
+    "boris_e2e": "It's super important that Claude has a way to test its work end-to-end, whether that's the iOS simulator built into the Claude Desktop app, or the Claude Chrome extension so it can click around your website, or a way to start a Docker container with your service running.",
+    "boris_routines": """- Deleting dead code
+- Fuzzing the app to find crashes
+- Inlining shipped experiments
+- Fixing flaky tests
+- Optimizing CI speed
+- Reducing bundle size
+- Keeping docs up to date
+- etc.""",
+    "boris_flaky_bad": 'Bad prompt: "audit every unit test in tests/unit/ and run them 5 times to find flaky tests. record results in results.txt. then start a new agent to check each result. then give me the list so I can confirm and tell you which tests to fix."',
+    "boris_flaky_good": 'Good prompt: "fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly."',
+    "boris_docs": """- docs/PRODUCT.md
+- docs/DESIGN.md
+- docs/SECURITY.md""",
+    "boris_review": 'You can decide what effort level to use, or run review in your session with "/code-review medium" (or whatever effort). For a cheap and fast review use low effort. Personally I run all my reviews in CI, but some people prefer doing it as part of their Code session.',
+    "boris_ci_goal": '"optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly"',
+    "boris_page_goal": '"make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that"',
+    "boris_claude": "Don’t overthink it. Start by deleting your CLAUDE.md’s and other scaffolding, and turning off graph MCPs. Then see how the latest model does. Introduce it back bit by bit if you see Claude making the same mistakes repeatedly. Modern models need way less of this.",
+    "boris_edge": "Have Claude check for edge cases: “use a workflow + my verify.md to check for edge cases”",
+    "boris_verify_md": "Make sure Claude tests your changes end to end, usually a verify.md is enough",
+    "boris_ci": "Look at every past bug and regression, and implement the ci checks that would have prevented them. Prefer simple checks like using types and lint rules where possible. Make sure your fixes are robust and won’t quickly regress as the codebase evolves. Hill climb until you find the guardrails that would have prevented 90% of past breakages.",
+    "boris_fuzz": "lets start new daily routines for crash fuzzing ios, android, and desktop apps e2e. make routines for each that use workflows to run the real apps (no mocks) and fuzz them to trigger crashes, then put up fix prs for those crashes. each pr must run /verify and post a repro and truth table to the pr. post updates in a new top level Fuzzer thread in this channel",
+    "boris_prompt": """1. What you want it to do
+2. How much effort you want it to spend
+3. How it should verify that it did the right thing""",
+    "boris_adversarial": "use a dynamic workflow to adversarial test every edge case in an iOS simulator",
+    "boris_lean": """1. Building a model of the program, targeting a tricky state machine or race-prone part of the code
+2. Finding counter-examples in the model. These are suspected bugs
+3. Reproducing the bugs
+4. Fixing the bugs in the code""",
+    "boris_style": "claude /config outputStyle=concise",
+    "boris_tag": '"@Claude from now on, attempt to repro every bug in this channel end to end, running the full app. once you reproduce the bug, put up a pr to fix it and tag the right team for code review"',
+    "dex_show": "npx skills add humanlayer/skills --skill show-me",
+    "dex_showuse": "After installing the skill, invoke /show-me or ask the agent to use the show-me skill. Point it at a route, service, feature, pull request, or current topic, or just use it to ask the model to restate a question or statement.",
+    "dex_show_html": "/show-me as an html explainer",
+    "dex_grill": "/grill-me is popular because it extracts intent from human to agent",
+    "dex_showwhy": "/show-me is popular because it extracts intent (or status) from agent to human",
+    "dex_resume": """1. make sure all context/decisions are into a doc in the artifacts (design, research, etc)
+2. you can use a `/rpi:iterate-*` skill, e.g. `/rpi:iterate-design-discussion` to tell the agent in a new session to load context from artifacts
+2b. You can also just @-mention the artifacts that matter in a new session""",
+    "dex_offload": 'But the core approach is "offload all context to artifacts so resume / handoff is really easy" - nothing that matters should ever live ONLY in your context window',
+    "dex_tokens": """245k tokens to 23k 
+7 minutes to 36 seconds""",
+    "dex_fields": "mostly about making sure the model only sees the linear fields that matter to decision making, instead of the giant gobs of json that usually come out",
+    "dex_plan": "3) plan before you build - 30 minutes up front saves hours during review",
+    "dex_overplan": "4) don't over plan - specs etc are great but there are diminishing returns, and certain things can only be decided upon direct contact with the code / problem",
+    "dex_visual": "npx skills add humanlayer/skills --skill visual-pr",
+    "dex_rpi": "npx skills add humanlayer/skills --skill rpi",
+    "dex_test": "6) help agents test their work (browsers, sims, local stacks, ios emulators, etc)",
+    "dex_slop": "7) fight slop with deterministic tools. much has been said on this and my favorite takes are from @poteto @GeoffreyHuntley @badlogicgames @dillon_mulroy",
+    "dex_hooks": "Behavior? Depends. Adherence can decay over a long session. Fine to split or combine, but if it’s important, you want some way of repeating important rules, either by including rules in all the steps of a process, or by something more deterministic like hooks",
+    "dex_ablate": """Alternative - ask the model to make a detailed skill for some task, with very light steering. Basically just the natural language message you would normally expect to activate the skill. 
+
+Read the created skill contents (primarily from the weights and whatever light harness-supplied context it may have eg about your codebase)
+
+If the skill contents look correct, delete the skill. It’s in the weights.""",
+    "dex_own": 'what happens to code quality when you tell fable 5.2 "you own this codebase and will be working in it over time"',
+    "dex_own_bad": "in at least one case, the tests written early locked in bad behavior that caused worse performance over time, compared to the stock \"just build the feature\" prompt without the ownership line",
+    "dex_states": "If you're trying to enumerate every case, things will go a lot faster if you can use deterministic algorithms to test the whole state space!",
+    "dex_focus": "Do fewer things in parallel, do them very well, optimize for getting incremental value out to users, FOCUS",
+    "dex_loops": "is it possible that the idea of “loops” can be detangled into “forward pressure” (events, crons, while true loops, /goal nudges) that pushes new work / iteration, and “back pressure” (tests, verification, performance testing) that drives model inside a particular task/goal",
+    "dex_measure": "- a good software factory starts with measurement, then self improvement against those metrics",
+    "dex_evals": "- turning successful agent runs into evals for testing future models / harnesses / etc",
+    "dex_skills": "Now, skills serve as the best method of instruction modules - steering a behavior or process. In most harnesses, they can be invoked from a parent agent or a subagent.",
+    "dex_props": "the more tests you write, the more brittle your software becomes.",
+    "dex_props2": "gave me and @vaibcode a master class on how to test the properties of your software, rather than the exact logic",
+    "dex_effort": "One interesting thing here that I'll dig into - medium effort performed better than XHigh for some newer models. XHigh costs 2.11-4.22x as much as Medium in the three complete pairs, and most notably, opus 5.5 did BETTER on medium effort than on xhigh. (Note: Astra/Sol models *do* seem to perform better on xhigh, for this benchmark)",
+})
+
 # Image-only quotes, checked against the attached images, not the saved post text.
 WEBHOOK = "Can we set up some type of webhook that always pings a given thread in t3 code when ci fails on main?"
 VECTOR = [
@@ -541,6 +647,38 @@ def build() -> str:
             + prompt_block("/architect this new <feature request>", S["proto"]),
             [S["proto"]],
         ),
+        card(
+            "Di qué quieres, cuánto esfuerzo y cómo comprobarlo",
+            p("Boris pide comunicar tres cosas al modelo:")
+            + prompt_block(Q["boris_prompt"], S["boris_prompt"], "Lista")
+            + note("El mismo post dice que hablarle como a un compañero basta en la mayoría de tareas."),
+            [S["boris_prompt"]],
+        ),
+        card(
+            "Pide el resultado y deja el procedimiento al agente",
+            p("Para arreglar pruebas inestables, el post contrasta estos dos prompts:")
+            + prompt_block(Q["boris_flaky_bad"], S["boris_flaky"], "Prompt demasiado prescrito")
+            + prompt_block(Q["boris_flaky_good"], S["boris_flaky"], "Prompt de objetivo"),
+            [S["boris_flaky"]],
+        ),
+        card(
+            "Planea unos 30 minutos y para a tiempo",
+            prompt_block(Q["dex_plan"], S["dex_plan"], "Cita")
+            + prompt_block(Q["dex_overplan"], S["dex_plan"], "Cita")
+            + note("El post también pide mantener la comprensión del sistema, porque los modelos no mantienen solos un código a lo largo del tiempo."),
+            [S["dex_plan"]],
+        ),
+        card(
+            "Haz menos cosas en paralelo",
+            prompt_block(Q["dex_focus"], S["dex_focus"], "Cita"),
+            [S["dex_focus"]],
+        ),
+        card(
+            "Instala la skill de investigación y planificación",
+            prompt_block(Q["dex_rpi"], S["dex_rpi"], "Comando")
+            + note("El post presenta <code>/rpi</code> como la skill de investigación, planificación y el flujo qrspi."),
+            [S["dex_rpi"]],
+        ),
     ]))
 
     sections.append(("verificar", "2. Verificar el trabajo", "El agente debe poder comprobar su propio cambio y dejarte evidencia.", [
@@ -573,6 +711,64 @@ def build() -> str:
             prompt_block(Q["formal"], S["formal"]),
             [S["formal"]],
         ),
+        card(
+            "Dale al agente una skill verify",
+            p("Boris dice que esto sigue siendo el consejo más relevante:")
+            + prompt_block(Q["boris_e2e"], S["boris_verify"], "Cita")
+            + prompt_block(Q["boris_verify"], S["boris_verify"], "Cita")
+            + prompt_block(Q["boris_verify_md"], S["boris_edge"], "Cita")
+            + prompt_block(Q["boris_edge"], S["boris_edge"], "Cita"),
+            [S["boris_verify"], S["boris_edge"]],
+        ),
+        card(
+            "Prueba casos límite y revisión adversarial",
+            prompt_block(Q["boris_adversarial"], S["boris_adversarial"], "Prompt")
+            + prompt_block(Q["boris_review"], S["boris_review"], "Cita"),
+            [S["boris_adversarial"], S["boris_review"]],
+        ),
+        card(
+            "Pon una meta medible y deja que itere",
+            prompt_block(Q["boris_ci_goal"], S["boris_goals"], "Prompt")
+            + prompt_block(Q["boris_page_goal"], S["boris_goals"], "Prompt")
+            + note("El mismo post pide combinar la optimización con una forma de perfilar y probar el cambio de punta a punta."),
+            [S["boris_goals"]],
+        ),
+        card(
+            "Modela la parte difícil y reproduce el contraejemplo",
+            p("Boris describe así el uso de Lean o TLA+ para encontrar fallos:")
+            + prompt_block(Q["boris_lean"], S["boris_lean"], "Pasos"),
+            [S["boris_lean"]],
+        ),
+        card(
+            "Pide /show-me para que el agente te explique el estado",
+            prompt_block(Q["dex_show"], S["dex_show"], "Comando")
+            + prompt_block(Q["dex_showuse"], S["dex_showuse"], "Uso")
+            + prompt_block(Q["dex_show_html"], S["dex_showuse"], "Uso")
+            + prompt_block(Q["dex_grill"], S["dex_grill"], "Cita")
+            + prompt_block(Q["dex_showwhy"], S["dex_grill"], "Cita")
+            + note("El comando de instalación está en el post del 6 de octubre. El uso está en el post del 12 de agosto. El post del 6 de octubre añade un enlace acortado después del comando; el comando a ejecutar es el de arriba."),
+            [S["dex_show"], S["dex_showuse"], S["dex_grill"]],
+        ),
+        card(
+            "Pide un PR visual y menos ruido",
+            prompt_block(Q["dex_visual"], S["dex_visual"], "Comando")
+            + note("El post describe <code>/show-me</code> junto con indicaciones para recortar el ruido de muchos PRs hechos por agentes."),
+            [S["dex_visual"]],
+        ),
+        card(
+            "Dale al agente un navegador, un simulador o el stack local",
+            prompt_block(Q["dex_test"], S["dex_factory"], "Cita")
+            + prompt_block(Q["dex_states"], S["dex_states"], "Cita")
+            + prompt_block(Q["dex_props"], S["dex_props"], "Cita")
+            + prompt_block(Q["dex_props2"], S["dex_props"], "Cita"),
+            [S["dex_factory"], S["dex_states"], S["dex_props"]],
+        ),
+        card(
+            "Separa el empuje de trabajo y la comprobación",
+            prompt_block(Q["dex_loops"], S["dex_loops"], "Cita")
+            + note('<span class="interp">(interpretación)</span> Usa un disparador para empezar el trabajo y pruebas o verificación para decidir si el cambio quedó bien.'),
+            [S["dex_loops"]],
+        ),
     ]))
 
     sections.append(("reglas", "3. Convertir correcciones en reglas", "Cada corrección repetida debe terminar en código, una prueba o una skill.", [
@@ -585,6 +781,31 @@ def build() -> str:
             "Limpia comentarios y deja solo decisiones",
             prompt_block(Q["comments"], S["comments"]),
             [S["comments"]],
+        ),
+        card(
+            "Convierte bugs pasados en checks de CI",
+            prompt_block(Q["boris_ci"], S["boris_ci"])
+            + note("El post dice que Claude llegó con facilidad a un 30-40% en el código de Claude Code, y que el 90% le cuesta."),
+            [S["boris_ci"]],
+        ),
+        card(
+            "Combate el desorden con herramientas deterministas",
+            prompt_block(Q["dex_slop"], S["dex_factory"], "Cita")
+            + prompt_block(Q["dex_hooks"], S["dex_hooks"], "Cita"),
+            [S["dex_factory"], S["dex_hooks"]],
+        ),
+        card(
+            "Borra una skill si el modelo ya la sabe",
+            prompt_block(Q["dex_ablate"], S["dex_ablate"], "Pasos")
+            + note("Si el contenido de la skill coincide con lo que el modelo ya haría, el post pide borrarla."),
+            [S["dex_ablate"]],
+        ),
+        card(
+            "Prueba la frase de propiedad del código",
+            prompt_block(Q["dex_own"], S["dex_own"], "Cita")
+            + prompt_block(Q["dex_own_bad"], S["dex_own"], "Cita")
+            + note("Dex reporta menos duplicación y más pruebas, y también un caso en el que las pruebas tempranas fijaron un comportamiento malo. Revisa el resultado antes de dejar esa frase fija."),
+            [S["dex_own"]],
         ),
     ]))
 
@@ -641,6 +862,40 @@ def build() -> str:
             + note("Acción: no añadas esa regla. El post de seguimiento dice que no funcionó ni como CLAUDE.md ni como estilo de salida."),
             [S["ste"], src("mattpocockuk", "2026-08-04-2084753070437609606.md", "2084753070437609606")],
         ),
+        card(
+            "Guarda principios de producto, diseño y seguridad",
+            p("Boris documenta estos archivos en el repo:")
+            + prompt_block(Q["boris_docs"], S["boris_docs"], "Archivos")
+            + note("El post dice que el modelo de amenazas ayuda a que el agente tome decisiones de seguridad acordes a lo que el equipo sí cuida."),
+            [S["boris_docs"]],
+        ),
+        card(
+            "Guarda decisiones en documentos para poder retomar",
+            prompt_block(Q["dex_resume"], S["dex_resume"], "Pasos")
+            + prompt_block(Q["dex_offload"], S["dex_resume"], "Cita"),
+            [S["dex_resume"]],
+        ),
+        card(
+            "Devuelve al agente solo los datos que necesita",
+            p("Dex bajó una revisión diaria de Linear con llamadas procedurales a herramientas:")
+            + prompt_block(Q["dex_tokens"], S["dex_tokens"], "Resultado")
+            + prompt_block(Q["dex_fields"], S["dex_fields"], "Cita")
+            + note("Los números son de su implementación en Factory, no una medición de este sitio."),
+            [S["dex_tokens"], S["dex_fields"]],
+        ),
+        card(
+            "Empieza con poco andamiaje",
+            prompt_block(Q["boris_claude"], S["boris_claude"], "Cita")
+            + prompt_block(Q["boris_style"], S["boris_style"], "Comando")
+            + note("El comando de estilo conciso es la respuesta de Boris a quien pedía un tono más agradable."),
+            [S["boris_claude"], S["boris_style"]],
+        ),
+        card(
+            "Usa skills para dirigir un proceso",
+            prompt_block(Q["dex_skills"], S["dex_skills"], "Cita")
+            + note("El mismo hilo pide no confundir la gestión de contexto con los módulos de instrucciones."),
+            [S["dex_skills"]],
+        ),
     ]))
 
     # Verify the follow-up source too.
@@ -665,6 +920,18 @@ def build() -> str:
         card("Acelera CI", prompt_block(Q["ci"], S["prompts"]), [src("theo", "2026-12-24-2136193752117252340.md", "2136193768747589704")]),
         card("Pide metas más ambiciosas", prompt_block(Q["delusion"], S["delusion"]), [S["delusion"]]),
         card("Separa un cambio difícil de revertir", prompt_block(Q["door"], S["door"]), [S["door"]]),
+        card(
+            "Mide y convierte ejecuciones buenas en evals",
+            prompt_block(Q["dex_measure"], S["dex_measure"], "Cita")
+            + prompt_block(Q["dex_evals"], S["dex_measure"], "Cita"),
+            [S["dex_measure"]],
+        ),
+        card(
+            "Prueba esfuerzo medio antes de subir",
+            prompt_block(Q["dex_effort"], S["dex_effort"], "Cita")
+            + note("Es un resultado de SlopCodeBench en ese post. Otros modelos del mismo texto sí mejoraron con esfuerzo xhigh."),
+            [S["dex_effort"]],
+        ),
     ]))
 
     # Extra status ids live in the same thread file.
@@ -781,6 +1048,24 @@ def build() -> str:
             + note("Úsalo cuando ya exista una skill de verificación. El mismo hilo dice que el proceso fue posible por esa skill."),
             [S["release"]],
         ),
+        card(
+            "Programa rutinas de mantenimiento",
+            p("Boris usa rutinas semanales para tareas de mantenimiento:")
+            + prompt_block(Q["boris_routines"], S["boris_routines"], "Lista")
+            + note("El post dice que basta con pedírselo a Claude o a Tag, sin redactar un prompt perfecto."),
+            [S["boris_routines"]],
+        ),
+        card(
+            "Fuzz diario de la app real y PR con repro",
+            prompt_block(Q["boris_fuzz"], S["boris_fuzz"])
+            + note("El texto está citado dentro del hilo. Cada PR debe correr <code>/verify</code> y publicar un repro y una tabla de verdad."),
+            [S["boris_fuzz"]],
+        ),
+        card(
+            "Reproduce cada bug de punta a punta",
+            prompt_block(Q["boris_tag"], S["boris_tag"], "Prompt"),
+            [S["boris_tag"]],
+        ),
     ]))
 
     sections.append(("diseno", "8. Diseño", "De una referencia visual a una implementación.", [
@@ -800,8 +1085,12 @@ def build() -> str:
             "<li>En T3 Code, conecta Grok Bot con <code>cmd+k \"mcp\"</code> si quieres delegar tareas de programación.</li>"
             "<li>Elige una tarea repetitiva, aplica las seis preguntas de VECTOR y no dejes que el bot ejecute hasta que confirme el proceso.</li>"
             "<li>Si una máquina se queda corta, prueba <code>npx t3 connect</code> en otra computadora con Ubuntu.</li>"
-            "</ol>",
-            [S["verify"], S["restate"], S["verifiable"], S["mcp"], S["vector"], S["t3remote"]],
+            "<li>Si usas Claude Code, crea una skill <code>verify</code> en <code>.claude/skills/</code> y pide que pruebe el cambio de punta a punta.</li>"
+            "<li>Guarda las decisiones del cambio en un documento del repo antes de compactar o abrir una sesión nueva.</li>"
+            "<li>Instala <code>/show-me</code> y pídele al agente que te explique el estado del cambio antes de revisarlo.</li>"
+            "</ol>"
+            + note("Los tres últimos pasos resumen fuentes de las secciones 2 y 4. El orden de esta lista es una propuesta para tu stack."),
+            [S["verify"], S["restate"], S["verifiable"], S["mcp"], S["vector"], S["t3remote"], S["boris_verify"], S["dex_resume"], S["dex_show"]],
         ),
     ]))
 
@@ -836,7 +1125,7 @@ def build() -> str:
       <div class="meta">
         <span>Para Mario Moreno</span>
         <span>Ventana: 29 jul 2026 – 29 dic 2026</span>
-        <span>2.536 posts guardados</span>
+        <span>3.016 posts guardados</span>
       </div>
     </div>
   </header>
@@ -853,7 +1142,7 @@ def build() -> str:
   </main>
   <footer>
     <div class="wrap">
-      <p>Fuentes: Matt Pocock (@mattpocockuk), Theo (@theo), Rasmic (@Rasmic) y Lauren Tan (@poteto). Los prompts se comprobaron contra los archivos en <code>posts/</code>. El prompt del webhook y las tablas de VECTOR, rstack y el diagrama de máquinas se comprobaron en las imágenes adjuntas, porque no están en el texto guardado.</p>
+      <p>Fuentes: Matt Pocock (@mattpocockuk), Theo (@theo), Rasmic (@Rasmic), Lauren Tan (@poteto), Boris Cherny (@bcherny) y Dex Horthy (@dexhorthy). Los prompts se comprobaron contra los archivos en <code>posts/</code>. El prompt del webhook y las tablas de VECTOR, rstack y el diagrama de máquinas se comprobaron en las imágenes adjuntas, porque no están en el texto guardado.</p>
     </div>
   </footer>
   <script src="app.js"></script>
