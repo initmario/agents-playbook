@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 600 382" role="img" aria-label="Un terminal para planear, una placa que ejecuta el cambio y un banco que lo verifica se ensamblan en un agente.">
+  <defs>
+    <marker id="loop-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="currentColor"/>
+    </marker>
+    <g id="socket">
+      <ellipse rx="6" ry="3.1" class="surface"/>
+      <ellipse rx="3" ry="1.5" class="ink"/>
+    </g>
+    <g id="pins" stroke-width="2.2">
+      <path d="M0 0v6m5-6v6m5-6v6m5-6v6m5-6v6m5-6v6m5-6v6m5-6v6"/>
+    </g>
+    <g id="memory">
+      <path d="M0 0h32v10H0z" class="side"/>
+      <path d="M3-2v2m5-2v2m5-2v2m5-2v2m5-2v2m5-2v2M3 10v2m5-2v2m5-2v2m5-2v2m5-2v2m5-2v2"/>
+      <circle cx="4" cy="5" r="1.5" class="ink"/>
+    </g>
+    <path id="fins" stroke-width="2.1" d="M0 0v21M4 0v21M8 0v21M12 0v21M16 0v21M20 0v21M24 0v21M28 0v21M32 0v21M36 0v21M40 0v21"/>
+  </defs>
+
+  <!-- Zócalo de comprobación -->
+  <g data-move="0 -67" data-range="0 .95">
+    <path d="M184 310v12l16 7 11-6v-7m185-4v12l14-6v-11m-98 51v13l15 6 12-6v-13" class="side"/>
+    <path d="M167 286v22q0 5 6 8l146 60q6 2 12 0l102-50q5-3 5-8v-22" class="wash"/>
+    <path d="M326 351v26l5-1 102-50q5-3 5-8v-22z" class="side"/>
+    <path d="M167 286q0-4 6-7l101-49q5-2 11 0l147 60q12 5 0 11l-101 49q-6 3-12 0l-146-60q-6-2-6-4Z" class="surface"/>
+    <path d="M167 300q0 4 6 6l146 60q6 2 12 0l102-50q5-3 5-8" class="fine"/>
+    <g transform="matrix(1 .41 -1 .49 280 236)">
+      <rect x="0" y="0" width="146" height="102" rx="4" class="wash"/>
+      <rect x="17" y="14" width="112" height="74" rx="4" class="side"/>
+      <rect x="21" y="18" width="104" height="66" rx="2" class="surface"/>
+      <path class="fine" d="M26 24h94v54H26zM31 29h84v44H31z"/>
+      <use href="#pins" x="36" y="18"/><use href="#pins" x="76" y="18"/>
+      <use href="#pins" x="36" y="78"/><use href="#pins" x="76" y="78"/>
+      <path class="ink" d="M49 51l6-6 12 12 24-25 6 6-30 31z"/>
+      <path d="M7 32v38m4-38v38m124-38v38m4-38v38" class="fine"/>
+    </g>
+    <g transform="matrix(1 .41 0 1 177 296)">
+      <rect width="50" height="14" rx="2" class="surface"/>
+      <path d="M6 7h38" stroke-width="3"/>
+      <g class="ink"><circle cx="103" cy="7" r="2.5"/><circle cx="113" cy="7" r="2.5"/><circle cx="123" cy="7" r="2.5"/></g>
+    </g>
+    <g transform="matrix(1 -.49 0 1 337 352)">
+      <path d="M4 2v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14" stroke-width="2"/>
+      <rect x="48" y="1" width="36" height="14" rx="2" class="wash"/>
+      <path d="M53 6h26v4H53z" class="ink"/>
+    </g>
+    <use href="#socket" x="190" y="286"/><use href="#socket" x="410" y="296"/>
+    <use href="#socket" x="320" y="339"/>
+  </g>
+  <path class="guide" data-fade="" data-range=".92 0" d="M190 107v179m220-166v176m-90-129v172"/>
+
+  <!-- Tarjeta lógica y pistas de cobre -->
+  <g data-move="0 9">
+    <path d="M174 201v6l144 59 108-53v-6" class="side"/>
+    <path d="M318 260v6l108-53v-6" class="deep"/>
+    <g transform="matrix(1 .41 -1 .49 282 148)">
+      <path d="M0 0h144v108H0z" class="wash"/>
+      <g class="fine">
+        <path d="M15 25h9l10 10h25M0 39h23l8 8h28M0 44h22l8 8h29M0 50h21l8 8h19M0 56h18l8 8h28M0 62h17l10 10h20"/>
+        <path d="M46 0v13l12 12v13m-6-38v11l12 12v15M70 8v29m6-26v26m6-26v26m6-4V22l12-12h24M94 38V26l10-11h16"/>
+        <path d="M96 44h14l12-12h22M93 49h19l12-12h20M90 54h24l12-12h18M90 59h27l9 9h18M90 64h25l11 11h18M90 69h22l12 12h20"/>
+        <path d="M52 72v8L37 95v13m21-36v10L43 97v11m21-36v10l-14 14v12m20-36v36m6-36v36m6-36v36m6-36v36m6-36v10l15 15v11"/>
+        <circle cx="15" cy="25" r="2"/><circle cx="70" cy="8" r="1.7"/><circle cx="120" cy="15" r="1.7"/>
+      </g>
+      <use href="#memory" x="12" y="10"/><use href="#memory" x="12" y="79"/>
+      <use href="#memory" x="99" y="84"/>
+      <path class="ink" d="M47 98h5v10h-5zM54 98h5v10h-5zM61 98h5v10h-5zM68 98h5v10h-5zM75 98h5v10h-5zM82 98h5v10h-5zM89 98h5v10h-5z"/>
+      <rect x="44" y="29" width="56" height="50" rx="2" class="surface"/>
+      <use href="#pins" x="54" y="75"/><use href="#pins" transform="translate(98 36) rotate(-90) scale(-1 1)"/>
+    </g>
+    <path d="M249 197v8l50 20 46-22v-8" class="deep"/>
+    <path d="M249 197l46-22 50 20-46 22z" class="surface"/>
+    <path d="M259 197l36-17 40 15-36 17z" class="side"/>
+    <path d="M287 194l8-4 12 5-8 4z" class="ink"/>
+    <use href="#socket" x="190" y="201"/><use href="#socket" x="410" y="207"/>
+    <use href="#socket" x="320" y="251"/>
+  </g>
+
+  <!-- Terminal del agente -->
+  <g data-move="0 73" data-range=".1 1">
+    <path d="M202 115v17l116 48 85-42v-18" class="side"/>
+    <path d="M318 158v22l85-42v-18" class="deep"/>
+    <path d="M190 53q0-5 6-8l78-38q6-3 13 0l118 48q6 3 6 10v58q0 6-5 9l-80 39q-6 3-12 0l-118-49q-6-2-6-9z" class="surface"/>
+    <path d="M190 49q1-2 6-4l78-38q6-3 13 0l118 48q9 4 1 8l-80 39q-6 3-12 0L196 54q-6-2-6-5Z" class="wash"/>
+    <path d="M320 104q3 0 6-2l80-39q5-2 4-4l1 6v58q0 6-5 9l-80 39-6 2Z" class="side"/>
+    <path d="M211 38l126 52q6 3 6 9v64" class="fine"/>
+    <g transform="matrix(1 -.49 0 1 355 98)">
+      <use href="#fins"/><use href="#fins" y="26"/>
+    </g>
+    <g transform="matrix(1 .41 -1 .49 280 13)" class="fine">
+      <rect x="9" y="6" width="94" height="10" rx="4" class="side"/>
+      <path d="M11 13h90"/>
+      <path d="M16 26h80M16 30h80M16 34h80M16 38h80M16 42h80M16 46h80M16 50h80"/>
+    </g>
+    <g transform="matrix(1 .41 0 1 197 61)">
+      <rect x="0" y="0" width="92" height="53" rx="6" class="side"/>
+      <rect x="4" y="4" width="84" height="45" rx="5" class="ink"/>
+      <path d="M30 18l10 9-10 9m17-1h15" stroke="var(--paper)" stroke-linecap="square" stroke-width="4.5"/>
+      <path d="M104 5h10m-10 4h10m-10 4h10m-10 4h10m-10 4h10m-10 4h10" class="fine"/>
+      <circle cx="109" cy="42" r="6" class="wash"/><circle cx="109" cy="42" r="3" class="ink"/>
+    </g>
+  </g>
+  <g data-fade="" data-range=".52 0">
+    <g class="label">
+      <text x="28" y="87">PLANEAR</text>
+      <text x="489" y="207">ACTUAR</text>
+      <text x="20" y="289">VERIFICAR</text>
+    </g>
+    <g stroke-width="1" marker-end="url(#loop-arrow)">
+      <path d="M110 82h69"/><path d="M478 202h-45"/><path d="M125 284h34"/>
+    </g>
+    <path d="M150 257V111" class="guide" marker-end="url(#loop-arrow)"/>
+  </g>
+</svg>
