@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post guardado</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    main { padding-top: 28px; }
+    pre.post {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p><a href="index.html">Volver a la guía</a></p>
+    <h1 id="titulo">Post guardado</h1>
+    <p class="note" id="estado">Cargando…</p>
+    <pre class="post" id="contenido" hidden></pre>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var file = params.get("f") || "";
+      var ok = /^posts\/(mattpocockuk|theo|Rasmic|poteto)\/\d{4}-\d{2}-\d{2}-\d+\.md$/.test(file);
+      var estado = document.getElementById("estado");
+      var contenido = document.getElementById("contenido");
+      var titulo = document.getElementById("titulo");
+      if (!ok) {
+        estado.textContent = "Ruta de archivo no válida.";
+        return;
+      }
+      titulo.textContent = file;
+      fetch(file).then(function (res) {
+        if (!res.ok) throw new Error("No se pudo abrir el archivo.");
+        return res.text();
+      }).then(function (text) {
+        estado.hidden = true;
+        contenido.hidden = false;
+        contenido.textContent = text;
+      }).catch(function (err) {
+        estado.textContent = err.message || "No se pudo abrir el archivo.";
+      });
+    })();
+  </script>
+</body>
+</html>
