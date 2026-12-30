@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blueprint" viewBox="0 0 600 382" role="img" aria-label="Una cinta plegada recorre seis meses de publicaciones, de julio a diciembre de 2026.">
+  <defs>
+    <g id="month">
+      <path d="M0 0h128v80H0Z" fill="var(--paper)"/>
+      <path d="M0 9h128M0 71h128" stroke-dasharray="6 6" stroke-width="4" stroke-linecap="butt"/>
+      <path d="M0 17h128M0 63h128M8 40h112" stroke-width=".8"/>
+      <circle cx="64" cy="40" r="12" fill="var(--wash)"/>
+      <circle cx="64" cy="40" r="5" fill="currentColor"/>
+    </g>
+    <g id="spool">
+      <path d="M-32-11V8a32 16 0 0 0 64 0v-19" fill="var(--side)"/>
+      <ellipse cy="-10" rx="32" ry="16" fill="var(--paper)"/>
+      <ellipse cy="-10" rx="26" ry="12" fill="var(--wash)"/>
+      <ellipse cy="-10" rx="10" ry="5" fill="currentColor"/>
+    </g>
+  </defs>
+  <g transform="translate(41 55)">
+    <use href="#spool" x="82" y="114"/>
+    <g transform="matrix(1 -.48 .86 .48 80 93)">
+      <use href="#month"/><use href="#month" x="128"/>
+    </g>
+    <path d="M336-30v92l69 38V8Z" class="side"/>
+    <g transform="matrix(1 -.48 .86 .48 80 185)">
+      <use href="#month"/><use href="#month" x="128"/>
+    </g>
+    <path d="M80 185v92l69 38v-92Z" class="side"/>
+    <path d="M87 195v76l54 31v-76z" class="fine"/>
+    <g transform="matrix(1 -.48 .86 .48 80 277)">
+      <use href="#month"/><use href="#month" x="128"/>
+    </g>
+    <g data-move="219 -105">
+      <use href="#spool" x="132" y="260"/>
+    </g>
+  </g>
+  <g class="label">
+    <text x="48" y="70">JUL</text>
+    <text x="493" y="210">DIC</text>
+  </g>
+  <path d="M83 65h21l13 65-4-6m4 6 2-7M483 205h-41l6 3m-6-3 6-3"/>
+</svg>
