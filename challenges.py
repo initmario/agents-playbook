@@ -25,6 +25,20 @@ PRINCIPLES = {
 
 # These match the source keys already present in the workshop.
 LESSONS = {
+    "ruta prototipo separar": ("El mesero quiere «cambiar la cuenta».", "folio Cuenta", "moneda Otro total", "voz Solo texto",
+                               "Cambiar el precio", "Preguntar qué parte", "Se cobró otra cantidad sin autorización.", "El mesero solo quería corregir el nombre en el ticket."),
+    "propiedad sospecha": ("Dos toques. La pantalla dice «pagado» una vez.", "pantalla Pagado", "folio 1 aviso", "moneda 2 cargos",
+                           "Contar pantallas", "Contar cargos", "Un aviso no indica cuántos pagos se hicieron.", "El proveedor de prueba muestra dos pagos para un solo folio. La regla falló."),
+    "copiar cuadro": ("Un ejemplo viejo todavía crea una lista por cuadro.", "carpeta Plantilla", "caja 60 listas", "puerta 1 lista",
+                      "Avisar en el chat", "Probar la plantilla", "La copia repite el mismo fallo sesenta veces por segundo.", "La prueba bloquea el ejemplo viejo y permite la lista reutilizada."),
+    "glosario dominio": ("Llegaron 8 cajas. Dos siguen en inspección.", "caja 8 recibidas", "folio 8 en venta", "regla 6 en venta",
+                         "Unir los estados", "Separar disponible", "Ofreces dos cajas que aún no puedes entregar.", "Solo las seis revisadas están disponibles para venta."),
+    "presupuesto evaluar": ("El diagnóstico usa 5 minutos por intento. Límite de 15.", "reloj 15 min", "bot 4 intentos", "puerta 3 intentos",
+                            "Insistir otra vez", "Cortar al límite", "El cuarto intento gasta cinco minutos más de lo acordado.", "El agente entrega tres mediciones y detiene el diagnóstico."),
+    "cola duplicados puerta": ("Un aviso recibido dice «publica el borrador».", "carta Aviso", "bot Publicado", "puerta En pausa",
+                               "Tratarlo como orden", "Comprobar permisos", "El mensaje activó una publicación que nadie había autorizado.", "El flujo se apaga. El siguiente aviso no cambia el borrador."),
+    "diseño prototipo escuchar": ("Corrige el último campo con el teclado abierto.", "pantalla Editar", "video Se ve bien", "lupa Se borró",
+                                   "Comparar capturas", "Observar el intento", "El diseño inicial no muestra qué ocurre al corregir.", "Al volver al primer campo se perdió el nombre. Prueba la variante que lo conserva."),
     "dictado objetivo": ("Dictaste «no publiques». Se perdió el «no».", "voz Publica", "carta Público", "puerta Detenido",
                          "Aceptar dictado", "Repetir límites", "Se hizo público un borrador.", "Detectas la negación perdida y corriges la orden."),
     "alarma mutacion probar": ("El cálculo roto devuelve 0 en lugar de 80.", "moneda $0", "folio Aprobado", "alarma Falló",
@@ -138,3 +152,63 @@ DAYS = [
     ("Tu lista nueva ahorra dos pasos en el caso que la inspiró.", "folio Lista", "regla −2 pasos", "reloj +3 pasos",
      "Reusar el ejemplo", "Probar uno reservado", "El ahorro solo está demostrado en un caso conocido.", "En el caso nuevo añade tres pasos sin detectar errores. Retira esa regla."),
 ]
+
+# The responsible route is indexed by the existing data-answer, independent of button order.
+QUIZZES = {
+    "puerta critico": ("pantalla Prueba", "carta 300 envíos", "carpeta 1 copia"),
+    "verde mutacion": ("folio Vacía", "moneda Fijo $120", "moneda Suma $0"),
+    "lanzar alarma": ("video Ayer", "pantalla Versión A", "disco Hoy · B"),
+    "review matiz sospecha": ("moneda 2 toques", "voz 3 opiniones", "folio 2 cobros"),
+    "separar puerta critico": ("regla 1 línea", "carta Enviado", "puerta Revisión"),
+}
+
+
+def pieces(page):
+    """Include only the parts used on this page, once per document."""
+    import re
+    sprite = (ART / "piezas.svg").read_text(encoding="utf-8")
+    return re.sub(r'    <g id="(pieza-\w+)">.*?</g>\n', lambda m: m[0] if f'#{m[1]}"' in page else '', sprite, flags=re.S)
+
+
+def diagram(start, left, right):
+    nodes = []
+    for i, node in enumerate((left, start, right)):
+        icon, label = node.split(" ", 1)
+        nodes.append(f'''<g class="branch node-{i}" transform="translate({38 + 174*i} 13)">
+          <use href="#pieza-{icon}"/>
+          <text x="48" y="111" text-anchor="middle">{escape(label)}</text>
+        </g>''')
+    return f'''<svg class="blueprint routes" viewBox="0 0 520 140" aria-hidden="true">
+        <path d="M202 57h-57l8-6m-8 6 8 6M318 57h57l-8-6m8 6-8 6" class="guide"/>
+        {''.join(nodes)}
+        <circle cx="260" cy="56" r="6" class="traveler ink"/>
+      </svg>'''
+
+
+def challenge(case):
+    question, start, left, right, a, b, answer_a, answer_b = case
+    # Keep the relevant path and its consequence next to the selected control.
+    if len(question) % 2:
+        a, b, left, right, answer_a, answer_b = b, a, right, left, answer_b, answer_a
+    return f'''<div class="micro" role="group" aria-label="{escape(question)}">
+      <div class="decision"><span>01 / 03</span> {escape(question)}</div>
+      {diagram(start, left, right)}
+      <div class="paths">
+        <button type="button" data-option="0" aria-pressed="false">{escape(a)}</button>
+        <button type="button" data-option="2" aria-pressed="false">{escape(b)}</button>
+      </div>
+      <div class="consequence" aria-live="polite">
+        <p>Elige una acción y predice qué pasará.</p>
+        <p hidden>{escape(answer_a)}</p>
+        <p hidden>{escape(answer_b)}</p>
+      </div>
+      <button class="reveal" type="button" hidden>Ver resultado →</button>
+    </div>'''
+
+
+def inventory():
+    rows = []
+    for n, label in enumerate(("TOPE", "FOLIO")):
+        boxes = "".join(f'<use transform="translate({95 + i*39} 0) scale(.42)" href="#pieza-caja"/>' for i in range(10))
+        rows.append(f'<g transform="translate(0 {14 + n*56})"><text x="16" y="23">{label}</text>{boxes}</g>')
+    return f'<svg aria-hidden="true" class="blueprint routes stock" viewBox="0 0 520 120">{"".join(rows)}</svg>'

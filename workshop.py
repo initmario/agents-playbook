@@ -1,5 +1,7 @@
 """Static missions, editorial exercises and their original sources."""
 
+from challenges import challenge, diagram, inventory, LESSONS, QUIZZES
+from illustrations import simulator
 from html import escape
 
 from sources import source, sources_html
@@ -136,17 +138,19 @@ def workshop():
         cards.append(f'''<article class="card mission" data-mission="{key}">
         {illustration(title, contrast, interaction)}
         <p class="kicker">Misión · 15 a 45 min</p><h3>{title}</h3>
-        <p class="challenge">{question}</p><p>{first}</p>
+        <p class="challenge">{question}</p>
+        <div class="workbench">{simulator(key)}<div><p>{first}</p>
         <details><summary>Dame una pista</summary><p>{hint}</p></details>
         {request("Solo lectura. Quiero " + goal + ". Repite el problema, señala una duda y explica cómo comprobarlo en local. Detente antes de editar o conectar servicios.")}
         <details><summary>Completar el reto en mi repo</summary><p>{test}</p>
         {'<a href="#lote">Simular recepciones</a>' if key == "tacsa" else ""}<details><summary>Revancha</summary><p>{bonus}</p></details>
         <a href="dia-19.html">Día 19 · Pon a prueba tu verificador</a></details>
-        {refs(sources)}</article>''')
+        {refs(sources)}</div></div></article>''')
     return f'''<section id="empieza">
     {illustration("Ensaya en una copia", "un cambio afecta el original. Con ella, puedes volver al inicio", "alterna la copia y el original antes de editar")}
     <h2>Empieza aquí</h2><div class="switcher">{picker()} <a data-resume href="dia-01.html">Día 1</a></div>
     <p class="note">Casos ficticios (interpretación). <a href="#stack">Prepara una copia local sin datos privados</a>.</p>
+    <details class="sandbox"><summary>Ensaya en una copia</summary>{simulator("copia")}</details>
     {''.join(cards)}{journal("reto")}</section>'''
 
 
@@ -155,7 +159,7 @@ def quiz(question, choices, right, explanation, keys, demo):
                       for i, choice in enumerate(choices))
     return f'''<article class="card quiz">
     {illustration(question, demo, "elige una opción y revela la consecuencia paso a paso")}
-    <h3>{question}</h3><div class="choices">{buttons}</div><p role="status"></p>
+    <h3>{question}</h3>{diagram(*QUIZZES[keys])}<div class="choices">{buttons}</div><p role="status"></p>
     <details><summary>Ver razonamiento</summary><p>{explanation}</p></details>{refs(keys)}</article>'''
 
 
@@ -177,7 +181,7 @@ def arcade():
         <!-- ilustracion: Dos saldos finales iguales pueden esconder errores. Sin historial se duplica R1, con historial se ve en la segunda fila. Interacción sugerida, avanza una recepción a la vez. -->
         <h3>TACSA · Apuesta por el segundo saldo</h3>
         <p>Orden de diez cajas. Llegan R1 de 4, R1 de 4, R2 de 6 y R1 de 5. ¿Basta con limitar la suma a diez?</p>
-        <div data-simulator hidden><div class="choices"><button data-step>Recibir una fila</button><button data-reset>Reiniciar</button><button data-rematch>Otro lote</button></div>
+        ''' + inventory() + '''<div data-simulator hidden><div class="choices"><button data-step>Recibir una fila</button><button data-reset>Reiniciar</button><button data-rematch>Otro lote</button></div>
         <p data-batch></p><ol aria-live="polite"></ol></div>
         <details><summary>Revelar la trampa</summary><p>Con el tope sale 4, 8, 10, 10. Por folio sale 4, 4, 10, 10. R1 de 5 entra en conflicto con la cantidad original. En el otro lote, dos folios distintos sí pueden traer cuatro cajas cada uno. El ejemplo solo guarda datos en memoria.</p></details>'''
         + refs("dominio propiedad") + '</article>',
@@ -186,7 +190,7 @@ def arcade():
 
 def lesson(title, text, keys, contrast, interaction="mueve un control y observa en qué momento cambia la decisión"):
     return f'''<article class="card">{illustration(title, contrast, interaction)}
-    <h3>{title}</h3><p>{text}</p>{refs(keys)}</article>'''
+    <h3>{title}</h3><p>{text}</p>{challenge(LESSONS[keys])}{refs(keys)}</article>'''
 
 
 def bridges():
@@ -255,8 +259,9 @@ def library(sections):
         blocks.append(f'''<section id="{sid}" class="topic">
         {illustration(title, *SECTION_DEMOS[sid])}
         <details><summary><h2>{escape(title)}</h2></summary>
-        <p class="section-lead"><span class="interp">(interpretación)</span> {lead}</p>
-        {''.join(cards)}</details></section>''')
+        <div class="chapter"><div class="intro"><p class="section-lead"><span class="interp">(interpretación)</span> {lead}</p>
+        {simulator("empieza" if sid == "recetas" else sid)}</div>
+        <div class="entries">{''.join(cards)}</div></div></details></section>''')
     return f'''<nav class="toc" aria-label="Secciones"><div class="wrap">
         <a href="#empieza">Mi reto</a><a href="#arcade">Jugar</a><a href="plan.html">Plan de 30 días</a>
         <details><summary>Índice</summary><div class="directory">{''.join(nav)}</div></details>

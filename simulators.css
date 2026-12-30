@@ -104,3 +104,40 @@
 [data-demo="principios"] .experiment { flex-wrap: wrap; font-size: 14px; }
 [data-demo="principios"] .range { width: auto; flex: 1; }
 .sim select { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--paper); }
+
+/* Two possible consequences. The animated path follows the selected decision. */
+.micro { margin: 22px 0; border-block: 1px dashed var(--line); padding-block: 18px; }
+.decision { font-weight: 550; line-height: 1.4; }
+.decision span { font: 13px var(--mono); color: var(--accent); margin-right: 6px; white-space: nowrap; }
+.routes {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 16px auto;
+  color: var(--accent);
+  background: radial-gradient(var(--dots) .85px, transparent 1px) center / 11px 11px;
+  stroke-width: 2;
+}
+.routes text { fill: currentColor; stroke: none; font: 600 18px var(--mono); }
+.routes .guide { stroke-width: 1.8; }
+.branch, .stock use { transition: opacity .28s ease; }
+.routes .traveler { opacity: 0; transition: transform .55s ease, opacity .22s ease; }
+[data-route="0"] .traveler { transform: translateX(-116px); opacity: 1; }
+[data-route="2"] .traveler { transform: translateX(116px); opacity: 1; }
+:is(.micro, .quiz):not([data-route="0"]) .node-0,
+:is(.micro, .quiz):not([data-route="2"]) .node-2 { opacity: .19; }
+:is(.micro, .quiz):not([data-route="0"],[data-route="2"]) :is(.node-0, .node-2) text { visibility: hidden; }
+[data-route="0"] .node-0 use, [data-route="2"] .node-2 use { animation: arrive .42s ease; }
+@keyframes arrive { from { transform: translateY(-9px); } }
+.paths { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+.micro [aria-pressed="true"] { color: var(--accent-ink); background: var(--chip); border-color: var(--accent); }
+.micro .consequence p { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
+.micro .reveal { display: block; margin: 10px 0 0 auto; background: var(--accent); color: var(--paper); border: 0; }
+.stock use:not(.counted) { opacity: .15; }
+@media (max-width: 540px) {
+  .routes text { font-size: 19px; }
+  .micro button { font-size: 14px; padding: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routes *, .routes .traveler { animation: none !important; transition: none; }
+}

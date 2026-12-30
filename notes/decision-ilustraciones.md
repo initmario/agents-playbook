@@ -130,3 +130,13 @@ Estas escenas comparten piezas como los folios, el reloj y la caja, y cambian el
 - **29.** Dos cajas con folios distintos protegen el caso anterior al corregir el nuevo.
 - **30.** Una lista se enfrenta a un ejemplo reservado para decidir si ahorra pasos.
 - **Lector.** Un carril de mensajes permite saltar del inicio del hilo a la respuesta citada por su ID y comparar el texto de ambos.
+
+### Casos adicionales del taller integrado
+
+- El ticket del mesero aclara si la corrección afecta al texto o al dinero.
+- La terminal de cobro distingue una sola pantalla de dos cargos reales.
+- Una plantilla y una barrera muestran qué pasa al copiar un ejemplo obsoleto.
+- Una caja recibida queda fuera del estante disponible hasta que alguien la revisa.
+- El reloj de quince minutos detiene el diagnóstico antes de gastar la cuota.
+- La compuerta del bot retiene una orden de publicar que llegó como dato.
+- El teclado de un cliente revela si se perdió el nombre al corregir el formulario.

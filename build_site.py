@@ -9,6 +9,7 @@ from pathlib import Path
 from principles import section_html
 import workshop as w
 from illustrations import hero
+from challenges import pieces
 from workshop import REFS
 
 from sources import source as src, must_contain, sources_html
@@ -1020,6 +1021,8 @@ def build() -> str:
       <p>3,016 archivos · 29 de julio al 29 de diciembre de 2026. Las fechas corresponden a los mensajes guardados. Los originales conservan su idioma. Las prácticas y los ejemplos son interpretaciones para el taller.</p>
     </div>
   </footer>
+  {pieces(library + principles_section)}
+  <script src="challenges.js"></script>
   <script src="app.js"></script>
   <script src="simulations/workshop.js"></script>
   <script src="simulations/practices.js"></script>

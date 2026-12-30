@@ -515,3 +515,6 @@ section, article { scroll-margin-top: calc(var(--mast) + 17px); }
   html { scroll-behavior: auto; }
   .proof [data-move], .proof [data-fade] { transition: none; }
 }
+.sandbox { margin: 6px 0 28px; }
+.sandbox .sim { max-width: 460px; }
+.entries, .workbench > *, .chapter > * { min-width: 0; }
