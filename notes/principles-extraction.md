@@ -50,6 +50,49 @@ Leído: julio (20), agosto (127), septiembre (83), octubre (113), noviembre (69)
 
 Matt no tiene posts de diciembre en esta recolección. La evidencia tardía de Matt llega hasta el 25 de noviembre.
 
+## Cuenta 2 — @theo (1.395 archivos; julio–diciembre)
+
+Leído: julio (19), agosto (163), septiembre (258), octubre (348), noviembre (296), diciembre (311). Texto propio de cada post, mes a mes. Los hilos citados de otras personas no cuentan como evidencia de Theo salvo que él los endose.
+
+### Candidatos que Theo sostiene a lo largo de sus meses
+
+1. **Dar al agente lo que necesita para verificar.** Septiembre: "Make sure you give it the tools it needs to verify it's changes." / "Ask it what it needs to verify it's own work." / "Give it what it needs to verify its work." Octubre: "Depends on the complexity of the problem and how well the model can verify results itself." Diciembre: prompts que bajan CI y evals sobre su propio uso.
+
+2. **El código tiene que ser legible para el agente.** Julio: "If you architect your codebase correctly and can map changes in your head". Noviembre: "If the architecture is clear in the code base, the models should adapt accordingly." / "Can kind of tell how bad of a programmer is if they haven’t set up their codebase to make it easy for Claude to find the truth". Diciembre: "Generally speaking, your agents should be able to figure out a project by reading the code. If they can't, your code sucks and should be fixed."
+
+3. **Convertir fallos repetidos en checks, skills o herramientas durables.** Agosto: "point agents at the diffs and ask “why didn’t we do it this way?”" / "put results in skills/markdown". Octubre: agentes reinventaron scripts de babysit de PRs; lint `noEmDashCopy`; hill climb de búsqueda con casos reales. Diciembre: webhook para que CI no quede roto; "You can prevent the slop, you just have to care enough to do it." (28 oct).
+
+4. **Revisión por otro modelo, y el humano sigue mirando lo que importa.** Septiembre: AI review "is a very good filter of slop PRs"; "one of my review agents catches it". Octubre: council skill antes de merge; "If you have real users, you should have agents obsessively vetting every PR". Noviembre: Sol y Opus revisan el mismo código en paralelo. Diciembre: "Have it call another model to look at what it did and share a 2nd opinion." Contraejemplo: Fable metió un screenshot en un PR y no vio el bug (13 sep).
+
+5. **Usar el producto y probar en el mundo real.** Septiembre: "If the developers aren't using the product as they introduce these things, it will fall apart faster than ever." Octubre: "Obsessive real world testing (and programmatic testing) helps as well, but it’s not enough. The nightly system helps". Diciembre: "Agents are fast to generate the code, but you still have to like try the app and make sure it works."
+
+6. **Alinear cuando la idea no está clara.** Agosto: grill-me de Matt "helps a ton with getting agents aligned with my brain". Octubre: "I still really like Matt's grilling skill". Septiembre: "Generally speaking I think models should do what they're told to."
+
+7. **No fiarse de la palabra del modelo.** Agosto: "Opus 5 seems good until you ship the code". Septiembre: leer código de IA "entirely differently from how we read human code". Noviembre: "do not trust ANYTHING your agents say about MCP". Diciembre: Opus/Astra/Neon no propusieron el recorte de espacio; "Read code (yes really)".
+
+8. **El entorno y el bucle importan más que el truco de la semana.** Agosto–diciembre: Linux, máquinas remotas, triage que clona el código fuente, "obsessively maintain your garden". Diciembre: t3os construido a partir de evals de fallos reales de agentes. Theo también dice que la diferencia entre harnesses "is approaching 0" (9 nov) y que la gente piensa demasiado en compaction, memoria, routing y harnesses (10 dic). El principio que queda es el entorno operable, no un harness concreto.
+
+9. **Cuidar y usar el producto.** Septiembre: software de gente desconectada de los usuarios "has never felt worse". Todo el corpus de T3 Code es dogfooding.
+
+10. **Entender el sistema aunque no se lea cada línea.** Agosto: "Understanding the code and reading the code are different things". Septiembre: "Real software is larger than what your brain can comprehend." / "Learning to operate with partial understandings of systems is key". Octubre: "I have not read a single line of the code" en tsc-rs, pero con tests de conformidad y proyectos reales. Tensión con Matt, que insiste en leer el código. No se queda como "no leas"; se queda como "el entendimiento no es lo mismo que haber leído cada línea, y hace falta una forma de comprobar".
+
+11. **Más autonomía pide más supervisión.** Septiembre: más autonomía "gives them the opportunity to make bigger mistakes without the right oversight."
+
+12. **Varios modelos, sin roles fijos.** Julio: Fable y Sol en paralelo. Noviembre: "Defined roles and “agent” archetypes are so 2024". Diciembre: "Model hierarchies are overrated." Combinar modelos es práctica de Theo; el principio estable es la segunda opinión, no un organigrama de agentes.
+
+### Descartados o débiles en Theo
+
+- Rankings de modelos, límites de suscripción, drama de forks, T3 Code como producto: cambian de mes a mes.
+- Linux/macOS y SSH: consejo de entorno de Theo; el principio transversal sería "el entorno del agente importa", si otros autores lo sostienen.
+- "No leas el código": Theo lo dice en contextos concretos (tsc-rs) y en diciembre dice que leyó código para el recorte de SQLite. No es estable ni siquiera en él.
+- Plan mode: el uso bajó y lo quitó; no es un principio.
+- Software factory como producto: "Stop trying to build a software factory and start trying to turn yourself into one" (3 sep). Encaja con proceso propio, no con comprar una fábrica.
+- Demos 3D: Theo dice que no representan el trabajo real de código (12 oct).
+
+### Huecos
+
+Theo habla mucho de producto y de modelos. La evidencia de principios está en respuestas cortas y en hilos de trabajo, no en ensayos.
+
 ## Siguiente
 
-Cuenta 2: @theo, julio → diciembre.
+Cuenta 3: @Rasmic, agosto → diciembre.
