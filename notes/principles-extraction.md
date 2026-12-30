@@ -206,6 +206,63 @@ Leído: agosto (28), septiembre (32), octubre (28), noviembre (3), diciembre (26
 
 Boris no tiene julio. Noviembre tiene solo 3 archivos. La evidencia tardía fuerte es el hilo del 23 de diciembre.
 
-## Siguiente
+## Cuenta 6 — @dexhorthy (363 archivos; julio–diciembre)
 
-Cuenta 6: @dexhorthy, julio → diciembre.
+Leído: julio (12), agosto (98), septiembre (55), octubre (62), noviembre (69), diciembre (67).
+
+### Candidatos que Dex sostiene
+
+1. **Backpressure: el agente necesita una forma de medir si el trabajo quedó bien.** Julio: "back pressure" (tests, verification, performance testing) separado de "forward pressure". Agosto: black-box tests en SlopCodeBench; "don't turn the lights off". Noviembre: backpressure = linters, tests, ai review, canaries, feature flags. Diciembre: "help agents test their work (browsers, sims, local stacks, ios emulators, etc)"; property tests; "fight slop with deterministic tools".
+
+2. **El humano sigue revisando algo.** Julio: no lee las descripciones de PR, lee el diff. Agosto: "Still read the code, still learning"; "if you're not reading the code, then you can't possibly know how much slop is getting in." Septiembre: "you should read the code"; "there will always be alpha in reviewing *something*". Octubre: "there will always be alpha in reviewing something". Noviembre: "if you don't read the code, please at least read the evals". Diciembre: "Maintain touch with the systems you're building"; "you should maintain system understanding".
+
+3. **Planear lo justo.** Julio: leverage; no gastar 6 horas planeando lo que 10 minutos resuelven. Agosto: "do the right amount of planning to reduce expected pain". Septiembre: planning for leverage vs planning for scope expansion. Diciembre: "plan before you build - 30 minutes up front saves hours during review"; "don't over plan".
+
+4. **Alinear la intención.** Septiembre: mashup de /grill-me y /show-me. Noviembre: "/grill-me is popular because it extracts intent from human to agent" / "/show-me is popular because it extracts intent (or status) from agent to human". Diciembre: modelos que toman todo demasiado literal.
+
+5. **Los guardarraíles de siempre importan más, no menos.** Septiembre: "The same guardrails and bumper lanes we're been building into systems for decades ... are even more important now". Noviembre: linters, tests, previews. Diciembre: "most of what makes a software factory great is technology and ideas that we've had for decades"; lint rules de SlopCodeBench.
+
+6. **La prosa y las specs se desincronizan.** Agosto: "how hard it is to try and keep ALL your specs in sync with ALL your code". Octubre: skills que repiten lo que ya está en los pesos se borran; "ask the model to do something and see if it gets it right". Noviembre: "storing two copies of truth is likely to slow down agents and humans". Diciembre: "every 6 months delete your CLAUDE.md" (citado, con matiz).
+
+7. **Convertir el steering humano en mejora del sistema.** Septiembre: post-mortems semanales para mejorar skills y prompts. Diciembre: "Improving the system over patching the output".
+
+8. **No fiarse de la palabra del modelo.** Agosto: Codex dice que no hizo commit cuando sí, o inventa el siguiente paso. Noviembre: Opus 5.5 parsea una URL con includes. Diciembre: modelos que siguen un patrón después de decir que no lo harán.
+
+9. **Menos trabajo en paralelo, más foco.** Octubre: "Do fewer things in parallel, do them very well". Diciembre: "coding got a lot easier. deciding what to build and how to spend your time is still hard."
+
+10. **Shift left.** Septiembre: "shift collaboration left, shift alignment left". Diciembre: "shift left - find the things that are easy to fix cheaply early on".
+
+11. **Determinismo donde el espacio de estados es grande.** Diciembre: property tests y recorridos deterministas baten enumerar casos; "the more tests you write, the more brittle your software becomes" (citando el episodio). Temprano: backpressure determinista desde julio.
+
+### Descartados o débiles en Dex
+
+- HumanLayer, Factory, RPI/QRSPI, /show-me como producto: herramienta.
+- Rankings de SlopCodeBench y de modelos: cambian cada mes; el hallazgo estable es que mantener un código en el tiempo sigue siendo difícil.
+- "Software factory": él mismo dice que el término está difundido hasta perder sentido.
+- Worktrees, mac minis, SSH: entorno concreto.
+- ASD-STE100: palanca de tono, no principio.
+- Subagentes: útiles a veces, "playing house" el resto; no es un principio de calidad.
+
+### Huecos
+
+Dex habla mucho de producto y de benchmarks. La evidencia de principios está en posts cortos y en los artículos embebidos.
+
+## Lectura completa
+
+Las seis cuentas están leídas, mes a mes, en este orden: @mattpocockuk, @theo, @Rasmic, @poteto, @bcherny, @dexhorthy. Total de archivos: 412 + 1395 + 163 + 566 + 117 + 363 = 3016.
+
+## Síntesis (borrador, citas aún por comprobar contra los .md)
+
+Candidatos que cruzan varios autores y meses tempranos y tardíos:
+
+1. Verificación en bucle cerrado
+2. Restringir el espacio de diseño / el código es la memoria
+3. La prosa no sustituye un check ejecutable
+4. Alinear la intención antes de implementar
+5. El humano se queda con el juicio
+6. No fiarse de lo que el modelo dice que hizo
+7. Cada fallo repetido se convierte en un check
+8. Planear lo justo, con evidencia
+9. Determinismo donde se pueda (puede fundirse con 2 o 3)
+
+Descartes fuertes a documentar: revisión cruzada entre modelos (poteto la llama desperdicio en noviembre); "no leas el código"; maintainability ya no importa; software factory; rankings de modelos; skills concretas de un autor.
