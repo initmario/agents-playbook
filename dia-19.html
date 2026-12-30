@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Día 19 — Convierte un bug pasado en un check</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="wrap plan">
+    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <h1>Día 19 — Convierte un bug pasado en un check</h1>
+<p>Tiempo: 30-45 min.</p>
+<p>Se apoya en: El día 5 pidió no repetir la corrección. Hoy eso se vuelve un check.</p>
+<h2>La práctica</h2>
+<p>Un check de CI corre solo. Boris pide mirar bugs pasados y agregar la revisión que los habría frenado. Hoy haz uno, no el 90%. El 90% es la meta del prompt, no la de estos 45 minutos. (interpretación)</p>
+<h2>Copia esto</h2>
+<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>Look at every past bug and regression, and implement the ci checks that would have prevented them. Prefer simple checks like using types and lint rules where possible. Make sure your fixes are robust and won’t quickly regress as the codebase evolves. Hill climb until you find the guardrails that would have prevented 90% of past breakages.</pre></div>
+<h2>Dónde aplicarlo</h2>
+<p>Elige un bug que ya te pasó en el juego o en un cliente. Si no hay CI, corre el check en tu máquina y anótalo.</p>
+<h2>Cómo sabes que funcionó</h2>
+<p>Reintrodujiste el bug a propósito en una copia y el check falló. Luego lo quitaste.</p>
+<h2>Fuentes</h2>
+<ul><li>Post: <a href="https://x.com/bcherny/status/2136639215517786301" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2136639215517786301</a></li><li>Archivo: <a href="leer.html?f=posts/bcherny/2026-12-25-2136639215517786301.md">Archivo .md</a></li></ul>
+<h2>Semilla para X</h2>
+<p><strong>Gancho:</strong> Tomé un bug que ya me había pasado y le puse un check.</p>
+<p><strong>Qué intenté:</strong> Usé el prompt de Boris y me quedé con un solo check que sí pude probar.</p>
+<p><strong>Qué contar:</strong> El check sirve si falla cuando el bug vuelve.</p>
+<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
+<p><strong>Crédito:</strong> <a href="https://x.com/bcherny/status/2136639215517786301" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2136639215517786301</a></p>
+<p>Esto es una semilla, no el post final.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

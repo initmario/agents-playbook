@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Día 20 — Borra comentarios que solo repiten el código</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="wrap plan">
+    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <h1>Día 20 — Borra comentarios que solo repiten el código</h1>
+<p>Tiempo: 30-45 min.</p>
+<p>Se apoya en: Menos texto muerto deja más espacio para las decisiones que sí importan.</p>
+<h2>La práctica</h2>
+<p>Matt pide clasificar comentarios. Tautología es un comentario que solo repite lo que el código ya dice. Hoy hazlo en un solo archivo o una carpeta chica.</p>
+<h2>Copia esto</h2>
+<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>Take a look at every code comment in &lt;my codebase | this section of the code&gt;.
+
+Categorise each comment as:
+
+- Tautology: simply repeats what is already visible from the code
+- Excuse: many comments allow the agent to get away with a hacky implementation, which then gets propagated through the code
+- Stale: references code or implementation information that is no longer relevant
+- Decision Record: documents an important, non-obvious decision about the code
+
+For each comment, take this action:
+
+- Tautology/Stale: delete the comment
+- Excuse: delete the comment and file an issue to fix the hacky implementation
+- Decision Record: move it into an ADR
+
+Once this is done:
+
+- Create a lint rule banning comments for &lt;my codebase | this section of the code&gt;
+- Take a ratchet approach, assuming not all comments will be deleted this PR
+- Create a /delete-comment skill in this repository so we can repeat this process later
+- Estimate for me how many lines of code we&#x27;ll shed by deleting all comments</pre></div>
+<h2>Dónde aplicarlo</h2>
+<p>Una carpeta del juego o del sitio de cliente. Cambia <code>&lt;my codebase | this section of the code&gt;</code> por esa ruta. El resto del prompt se queda igual.</p>
+<h2>Cómo sabes que funcionó</h2>
+<p>Tienes la lista clasificada. Borraste al menos un comentario que solo repetía el código, o anotaste que no había ninguno.</p>
+<h2>Fuentes</h2>
+<ul><li>Post: <a href="https://x.com/mattpocockuk/status/2123798388227403983" target="_blank" rel="noopener noreferrer">https://x.com/mattpocockuk/status/2123798388227403983</a></li><li>Archivo: <a href="leer.html?f=posts/mattpocockuk/2026-11-20-2123798388227403983.md">Archivo .md</a></li></ul>
+<h2>Semilla para X</h2>
+<p><strong>Gancho:</strong> Revisé comentarios de una carpeta y separé los que solo repetían el código.</p>
+<p><strong>Qué intenté:</strong> Pegué el prompt de Matt sobre una sola sección.</p>
+<p><strong>Qué contar:</strong> Una decisión que no es obvia se queda. Un comentario que repite el código, no.</p>
+<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
+<p><strong>Crédito:</strong> <a href="https://x.com/mattpocockuk/status/2123798388227403983" target="_blank" rel="noopener noreferrer">https://x.com/mattpocockuk/status/2123798388227403983</a></p>
+<p>Esto es una semilla, no el post final.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

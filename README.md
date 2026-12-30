@@ -29,11 +29,14 @@ INDEX.md                  Tabla de publicaciones: Fecha | Autor | Tema | Archivo
 PROGRESO.md               Avance de la recolección por cuenta
 HALLAZGOS.md              Hallazgos prácticos usados como punto de partida de la guía
 index.html                Guía de una página: Cómo construir con agentes de IA
+plan.html                 Plan de 30 días, generado desde plan-30-dias/
+plan-30-dias/             Un archivo Markdown por día, más el índice
 leer.html                 Lector UTF-8 de un post guardado
 styles.css                Estilos de la guía
 app.js                    Botón para copiar prompts
 favicon.svg               Icono de la guía
 build_site.py             Genera index.html y comprueba que cada prompt citado exista en su post
+build_plan.py             Genera plan.html y las páginas de cada día
 posts/
   mattpocockuk/           Publicaciones de @mattpocockuk
   theo/                   Publicaciones de @theo
@@ -57,4 +60,5 @@ Para regenerar la página después de cambiar el generador:
 
 ```bash
 python3 build_site.py
+python3 build_plan.py
 ```

@@ -1094,7 +1094,10 @@ def build() -> str:
         ),
     ]))
 
-    nav = ['<a href="#empieza">Empieza aquí</a>']
+    extra = extra_sections()
+    sections.extend(extra)
+
+    nav = ['<a href="#empieza">Empieza aquí</a>', '<a href="plan.html">Plan de 30 días</a>']
     body_sections = []
     for sid, title, lead, cards in sections:
         nav.append(f'<a href="#{sid}">{html.escape(title.split(". ", 1)[-1])}</a>')
@@ -1122,6 +1125,7 @@ def build() -> str:
       <p class="kicker">Guía práctica</p>
       <h1>Cómo construir con agentes de IA</h1>
       <p class="lede">Pasos, prompts y comandos que puedes usar hoy. Cada punto enlaza al post original y al archivo guardado. Las frases en inglés se copian tal cual. Lo que no es cita va marcado como <span class="interp">(interpretación)</span>.</p>
+      <p class="plan-link"><a href="plan.html">Abrir el plan de 30 días</a></p>
       <div class="meta">
         <span>Para Mario Moreno</span>
         <span>Ventana: 29 jul 2026 – 29 dic 2026</span>
@@ -1149,6 +1153,382 @@ def build() -> str:
 </body>
 </html>
 """
+
+
+def point(text: str, items: list[dict], quote: str | None = None) -> str:
+    if quote is not None:
+        for item in items:
+            must_contain(item, quote)
+        text += prompt_block(quote, None, "Cita")
+    return f'<article class="card"><div>{text}</div>{sources_html(items)}</article>'
+
+
+def extra_sections() -> list[tuple[str, str, str, list[str]]]:
+    def S_(handle: str, filename: str, status: str) -> dict:
+        return src(handle, filename, status)
+
+    timeline = [
+        ("Julio", [
+            point(
+                "Matt ya trabajaba con skills de planeación. Ese día dijo que renombraba una skill a <code>/writing-for-agents</code> para usarla sobre AGENTS.md.",
+                [S_("mattpocockuk", "2026-07-29-2082369395616075927.md", "2082369395616075927")],
+                "Yep, I'm renaming it /writing-for-agents and blessing it for exactly that use case",
+            ),
+            point(
+                "Theo anunció T3 Code en iOS y Android, con un comando para controlar Claude y Codex a distancia.",
+                [S_("theo", "2026-07-29-2082613200441524514.md", "2082613200441524514")],
+                "Run “npx t3 connect” in your terminal, install the app, and now you can control Claude and Codex fully remotely.",
+            ),
+            point(
+                "Lauren sumó a pstack dos skills de verificación: una crea la skill y otra la mantiene.",
+                [S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805")],
+                "/create-verification-skill",
+            ),
+            point(
+                "Dex separó el empujón de trabajo nuevo de la comprobación que frena un cambio.",
+                [S_("dexhorthy", "2026-07-29-2082615161819717857.md", "2082615161819717857")],
+                "“forward pressure” (events, crons, while true loops, /goal nudges)",
+            ),
+        ]),
+        ("Agosto", [
+            point(
+                "Boris dijo que su equipo usaba Auto mode y ya no quería aprobar cada permiso a mano. Auto mode es un segundo modelo que decide si un comando puede correr.",
+                [S_("bcherny", "2026-08-07-2085807103382519872.md", "2085807103382519872")],
+                "The team and I use Auto mode exclusively, and have been for many months.",
+            ),
+            point(
+                "Lauren anunció Grok Bot: bots que trabajan en su propia computadora mientras tú haces otra cosa.",
+                [S_("poteto", "2026-08-11-2087227636590465030.md", "2087227636590465030")],
+                "Extremely excited to share that we just launched Grok Bot!",
+            ),
+            point(
+                "Rasmic dejó de usar su MacBook para trabajo con agentes y pasó todo a una máquina Linux.",
+                [S_("Rasmic", "2026-08-20-2090561533889614195.md", "2090561533889614195")],
+                "I now run everything on a linux machine",
+            ),
+            point(
+                "Dex recomendó pedir ASD-STE100 si el tono del modelo molestaba. ASD-STE100 es un inglés técnico controlado. Días después, Matt escribió que a él no le funcionó.",
+                [
+                    S_("dexhorthy", "2026-08-03-2084306520955912548.md", "2084306520955912548"),
+                    S_("mattpocockuk", "2026-08-07-2085681281795232026.md", "2085681281795232026"),
+                ],
+            ),
+        ]),
+        ("Septiembre", [
+            point(
+                "Dex presentó <code>/show-me</code> para revisar PRs hechos por agentes.",
+                [S_("dexhorthy", "2026-09-01-2094923474426900687.md", "2094923474426900687")],
+                "With the /show-me skill in @humanlayer_dev, we’re making agent-authored PRs as easy to review as possible",
+            ),
+            point(
+                "Rasmic resumió su fábrica de software en un archivo de agentes y cinco skills.",
+                [S_("Rasmic", "2026-09-01-2094961656082079811.md", "2094961656082079811")],
+                "My software factory = agents.md + 5 skills",
+            ),
+            point(
+                "Theo criticó compactar el contexto todo el tiempo. Compactar es resumir una sesión larga.",
+                [S_("theo", "2026-09-17-2100762304862384257.md", "2100762304862384257")],
+                "It should be used sparingly when context gets too long, not constantly to keep context small.",
+            ),
+            point(
+                "Lauren publicó el prompt de repetir el problema antes de seguir.",
+                [S_("poteto", "2026-09-28-2104744961904394699.md", "2104744961904394699")],
+                "restate in your own words what you think my goals are and what the problem i'm trying to solve is",
+            ),
+        ]),
+        ("Octubre", [
+            point(
+                "Boris dijo que el prompt importa menos que antes. Lo que pide es el objetivo, el esfuerzo y la forma de verificar.",
+                [S_("bcherny", "2026-10-06-2107565388250874193.md", "2107565388250874193")],
+                "3. How it should verify that it did the right thing",
+            ),
+            point(
+                "Matt publicó el criterio para pedir el código directo, hacer preguntas o pasar a un mapa.",
+                [S_("mattpocockuk", "2026-10-08-2108216899439894574.md", "2108216899439894574")],
+                "So one-shotting is absolutely fine when you're only making small changes.",
+            ),
+            point(
+                "Dex pidió sacar las decisiones del chat para poder retomar la sesión.",
+                [S_("dexhorthy", "2026-10-05-2107211004132368843.md", "2107211004132368843")],
+                'nothing that matters should ever live ONLY in your context window',
+            ),
+            point(
+                "Dex publicó que, en su benchmark, Opus 5.5 sacó más pases estrictos con esfuerzo medio que con xhigh. El mismo texto dice que otros modelos sí mejoraron con xhigh.",
+                [S_("dexhorthy", "2026-10-27-2115115507183685850.md", "2115115507183685850")],
+                "opus 5.5 did BETTER on medium effort than on xhigh",
+            ),
+        ]),
+        ("Noviembre", [
+            point(
+                "Dex anunció que HumanLayer se unía a Factory.",
+                [S_("dexhorthy", "2026-11-04-2118034430543417382.md", "2118034430543417382")],
+                "HumanLayer is joining Factory",
+            ),
+            point(
+                "Rasmic dijo que ya casi no le hablaba directo a Claude Code: usaba Grok Bot para mover esas sesiones.",
+                [S_("Rasmic", "2026-11-05-2118344923175096485.md", "2118344923175096485")],
+                "I been using Grok Bot to orchestrate claude code sessions all over my network",
+            ),
+            point(
+                "Theo propuso mandar trabajo de Grok Bot a T3 Code cuando se acababa el límite de uso.",
+                [S_("theo", "2026-11-09-2119994608516276256.md", "2119994608516276256")],
+                'call T3 Code with Opus 5.5 for any task where it is applicable',
+            ),
+            point(
+                "Dex bajó una revisión diaria de Linear de 245k tokens a 23k. Un token es un pedazo de texto que el modelo lee.",
+                [S_("dexhorthy", "2026-11-22-2124624191563698426.md", "2124624191563698426")],
+                "245k tokens to 23k",
+            ),
+            point(
+                "Los posts guardados de Matt llegan hasta el 25 de noviembre. En diciembre no hay archivos suyos en esta recolección.",
+                [S_("mattpocockuk", "2026-11-25-2120000000000000000.md", "2120000000000000000")],
+            ),
+        ]),
+        ("Diciembre", [
+            point(
+                "Lauren pidió pasar las rutinas de Grok Bot a eventos, para que el bot despierte solo cuando hace falta.",
+                [S_("poteto", "2026-12-01-2127826975704088770.md", "2127826975704088770")],
+                "convert your routines to event based ones so it only wakes when it needs to!",
+            ),
+            point(
+                "Rasmic publicó el ciclo de preview, prueba, revisión y repetir hasta 5/5.",
+                [S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276")],
+                "1) preview links",
+            ),
+            point(
+                "Lauren escribió que casi todo el texto suelto del repo es un riesgo, y publicó el prompt para pasarlo a checks.",
+                [S_("poteto", "2026-12-03-2128593148456898836.md", "2128593148456898836")],
+                "increasingly feel like most if not all of the unstructured text you have in your codebase is a liability",
+            ),
+            point(
+                "Boris contó que habla su lista con Duet y al volver encuentra un PR o el cambio ya aplicado.",
+                [S_("bcherny", "2026-12-10-2131105499487887415.md", "2131105499487887415")],
+                "I talk through my to-do list with Duet on walks",
+            ),
+            point(
+                "Boris publicó cómo usa Claude Code ahora: Projects, nube, skill verify y rutinas.",
+                [S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821781680509089")],
+                "About six months ago I switched all my work to running in the cloud and haven't looked back.",
+            ),
+            point(
+                "Theo mostró cómo conectar T3 Code con Grok Bot.",
+                [S_("theo", "2026-12-29-2137803098911539676.md", "2137803098911539676")],
+                'cmd+k "mcp"',
+            ),
+        ]),
+    ]
+
+    # Matt's last saved file is found below; the placeholder above is replaced after the scan.
+    matt_files = sorted((ROOT / "posts/mattpocockuk").glob("*.md"))
+    last_matt = matt_files[-1].name
+    if not last_matt.startswith("2026-11-25"):
+        raise SystemExit(f"unexpected last Matt file: {last_matt}")
+    last_status = last_matt.rsplit("-", 1)[-1].removesuffix(".md")
+    timeline[4][1][-1] = point(
+        "Los posts guardados de Matt llegan hasta el 25 de noviembre. En diciembre no hay archivos suyos en esta recolección.",
+        [src("mattpocockuk", last_matt, last_status)],
+    )
+
+    timeline_cards = []
+    for month, cards in timeline:
+        timeline_cards.append(f'<h3 class="month">{html.escape(month)}</h3>')
+        timeline_cards.extend(cards)
+
+    agree = [
+        card(
+            "El agente tiene que poder comprobar su trabajo",
+            p("Lauren, Boris, Rasmic y Dex lo piden con palabras distintas: skill de verificación, skill verify, un ciclo de preview y prueba, y darle al agente un navegador o un simulador.")
+            + prompt_block("/create-verification-skill", S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"), "Comando")
+            + prompt_block('The best way to do this is to create a skill called "verify" with instructions.', S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821789733499201"), "Cita")
+            + prompt_block("1) preview links", S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276"), "Cita")
+            + prompt_block("6) help agents test their work (browsers, sims, local stacks, ios emulators, etc)", S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "Cita"),
+            [
+                S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"),
+                S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821789733499201"),
+                S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276"),
+                S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"),
+            ],
+        ),
+        card(
+            "Una corrección repetida debe volverse automática",
+            p("Lauren pone el lint o el test antes que la revisión humana. Boris pide checks de CI para bugs pasados. Dex pide herramientas deterministas contra el código de baja calidad.")
+            + prompt_block("2. turn it into a lint rule or test so CI catches it", S_("poteto", "2026-08-16-2089067865098113024.md", "2089067865098113024"), "Cita")
+            + prompt_block("Look at every past bug and regression, and implement the ci checks that would have prevented them.", S_("bcherny", "2026-12-25-2136639215517786301.md", "2136639215517786301"), "Cita")
+            + prompt_block("7) fight slop with deterministic tools.", S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "Cita"),
+            [
+                S_("poteto", "2026-08-16-2089067865098113024.md", "2089067865098113024"),
+                S_("bcherny", "2026-12-25-2136639215517786301.md", "2136639215517786301"),
+                S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"),
+            ],
+        ),
+        card(
+            "El contexto que importa vive en archivos",
+            p("Dex pide sacar las decisiones del chat. Boris guarda principios en docs del repo. Matt trata AGENTS.md como el archivo que hay que ordenar.")
+            + prompt_block("nothing that matters should ever live ONLY in your context window", S_("dexhorthy", "2026-10-05-2107211004132368843.md", "2107211004132368843"), "Cita")
+            + prompt_block("- docs/DESIGN.md", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821797371326959"), "Cita")
+            + prompt_block("AGENTS.md is the most common source of token inefficiency.", S_("mattpocockuk", "2026-10-06-2107433940638457866.md", "2107433940638457866"), "Cita"),
+            [
+                S_("dexhorthy", "2026-10-05-2107211004132368843.md", "2107211004132368843"),
+                S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821797371326959"),
+                S_("mattpocockuk", "2026-10-06-2107433940638457866.md", "2107433940638457866"),
+            ],
+        ),
+    ]
+
+    clash = [
+        card(
+            "Cuánto planear antes de codear",
+            p("Matt: un cambio chico se puede pedir directo; uno mediano o grande empieza con preguntas.")
+            + prompt_block("So one-shotting is absolutely fine when you're only making small changes.", S_("mattpocockuk", "2026-10-08-2108216899439894574.md", "2108216899439894574"), "Cita")
+            + p("Boris: habla como con un compañero y no dictes cada paso.")
+            + prompt_block("Nowadays, just give Claude a high level prompt the way you would a coworker.", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821793848156191"), "Cita")
+            + p("Dex: planea unos 30 minutos y no te pases.")
+            + prompt_block("3) plan before you build - 30 minutes up front saves hours during review", S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"), "Cita")
+            + note('<span class="interp">(interpretación)</span> Prueba: toma un cambio chico del juego y pídelo directo. Toma uno grande y planea 30 minutos. Compara cuánto tuviste que corregir después.'),
+            [
+                S_("mattpocockuk", "2026-10-08-2108216899439894574.md", "2108216899439894574"),
+                S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821793848156191"),
+                S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"),
+            ],
+        ),
+        card(
+            "Cuánto texto de instrucciones dejar en el repo",
+            p("Rasmic describe su fábrica como agents.md más cinco skills.")
+            + prompt_block("My software factory = agents.md + 5 skills", S_("Rasmic", "2026-09-01-2094961656082079811.md", "2094961656082079811"), "Cita")
+            + p("Boris pide empezar borrando CLAUDE.md y volver a meter solo lo que el modelo sigue fallando.")
+            + prompt_block("Start by deleting your CLAUDE.md’s and other scaffolding, and turning off graph MCPs.", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135852965693190250"), "Cita")
+            + p("Lauren dice que el texto suelto del repo es un riesgo.")
+            + prompt_block("increasingly feel like most if not all of the unstructured text you have in your codebase is a liability", S_("poteto", "2026-12-03-2128593148456898836.md", "2128593148456898836"), "Cita")
+            + note('<span class="interp">(interpretación)</span> Prueba: en una copia del repo, corre la misma tarea con tus instrucciones actuales y con la mitad. Quédate con la que deje menos correcciones.'),
+            [
+                S_("Rasmic", "2026-09-01-2094961656082079811.md", "2094961656082079811"),
+                S_("bcherny", "2026-12-23-2135821781680509089.md", "2135852965693190250"),
+                S_("poteto", "2026-12-03-2128593148456898836.md", "2128593148456898836"),
+            ],
+        ),
+        card(
+            "Un agente o varios a la vez",
+            p("Dex pide hacer menos cosas en paralelo.")
+            + prompt_block("Do fewer things in parallel, do them very well, optimize for getting incremental value out to users, FOCUS", S_("dexhorthy", "2026-10-01-2105698983142449180.md", "2105698983142449180"), "Cita")
+            + p("Boris deja que Claude arme subagentes dentro de un Project. Un subagente es otro agente que el principal lanza para una parte del trabajo.")
+            + prompt_block("Claude then orchestrates subagents to do the work, and bubbles up to me when it needs help.", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821783450460597"), "Cita")
+            + p("En otra respuesta del mismo hilo, Boris dice que ya no usa agentes separados para construir y verificar.")
+            + prompt_block("I don’t use separate agents anymore. Let Claude figure it out.", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135829829660647748"), "Cita")
+            + note('<span class="interp">(interpretación)</span> Prueba: haz el mismo cambio del juego en una sola sesión y, otro día, con dos sesiones. Compara tiempo y correcciones.'),
+            [
+                S_("dexhorthy", "2026-10-01-2105698983142449180.md", "2105698983142449180"),
+                S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821783450460597"),
+                S_("bcherny", "2026-12-23-2135821781680509089.md", "2135829829660647748"),
+            ],
+        ),
+        card(
+            "Pedir inglés técnico controlado",
+            p("Dex dijo que pedir ASD-STE100 era probablemente la mejor palanca en ese momento.")
+            + prompt_block('asking a model to use ASD-STE100 is probably your best lever for now', S_("dexhorthy", "2026-08-03-2084306520955912548.md", "2084306520955912548"), "Cita")
+            + p("Matt lo probó en su CLAUDE.md y como estilo de salida, y escribió que no funcionó.")
+            + prompt_block("BTW this didn't work", S_("mattpocockuk", "2026-08-07-2085681281795232026.md", "2085681281795232026"), "Cita")
+            + note('<span class="interp">(interpretación)</span> Prueba: pide el mismo resumen dos veces, una con esa regla y otra sin ella. Quédate con la que entiendas más rápido.'),
+            [
+                S_("dexhorthy", "2026-08-03-2084306520955912548.md", "2084306520955912548"),
+                S_("mattpocockuk", "2026-08-07-2085681281795232026.md", "2085681281795232026"),
+            ],
+        ),
+        card(
+            "Mirar el código o confiar en el flujo",
+            p("Theo le dijo a alguien que en un clip había mirado más archivos de código que él en todo su tiempo usando T3 Code.")
+            + prompt_block("You looked at code files more in this clip than I have in my entire time using T3 Code lol", S_("theo", "2026-08-03-2084164134187532522.md", "2084164134187532522"), "Cita")
+            + p("Dex pide mantener la comprensión del sistema, porque los modelos no mantienen solos un código con el tiempo.")
+            + prompt_block("you should maintain system understanding", S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"), "Cita")
+            + note('<span class="interp">(interpretación)</span> Prueba: después de un cambio del juego, explícale a alguien el flujo sin abrir el chat. Si no puedes, lee el diff antes del siguiente cambio.'),
+            [
+                S_("theo", "2026-08-03-2084164134187532522.md", "2084164134187532522"),
+                S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"),
+            ],
+        ),
+        card(
+            "Qué leer de un PR",
+            p("Dex escribió que ya no lee las descripciones de los PR. El texto guardado dice “I just read this” y no incluye qué es “this”.")
+            + prompt_block("I don’t read the pr descriptions anymore I just read this", S_("dexhorthy", "2026-07-30-2082869797688320364.md", "2082869797688320364"), "Cita")
+            + p("Rasmic pide preview, prueba y revisión antes de dar el cambio por listo.")
+            + prompt_block("2) agent tests feature out (should be recording)", S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276"), "Cita")
+            + note('<span class="interp">(interpretación)</span> Prueba: en un PR tuyo, lee la descripción y luego abre la preview. Anota cuál de las dos te mostró un problema.'),
+            [
+                S_("dexhorthy", "2026-07-30-2082869797688320364.md", "2082869797688320364"),
+                S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276"),
+            ],
+        ),
+        card(
+            "Esfuerzo medio o esfuerzo alto",
+            p("Dex reportó que Opus 5.5 pasó más casos estrictos en esfuerzo medio que en xhigh, en ese benchmark.")
+            + prompt_block("opus 5.5 did BETTER on medium effort than on xhigh", S_("dexhorthy", "2026-10-27-2115115507183685850.md", "2115115507183685850"), "Cita")
+            + p("Boris, ante un modelo que se saltaba pasos, pidió esfuerzo medio o alto.")
+            + prompt_block("make sure you’re using medium/high effort", S_("bcherny", "2026-12-23-2135821781680509089.md", "2135848839303327922"), "Cita")
+            + note('<span class="interp">(interpretación)</span> Prueba: corre la misma tarea del juego en esfuerzo medio y en alto. Compara si la prueba pasó y cuánto tardó.'),
+            [
+                S_("dexhorthy", "2026-10-27-2115115507183685850.md", "2115115507183685850"),
+                S_("bcherny", "2026-12-23-2135821781680509089.md", "2135848839303327922"),
+            ],
+        ),
+        card(
+            "Prototipo rápido o verificación desde el inicio",
+            p("Dex dice que programar a lo rápido sirve para prototipos, aprendizaje y proyectos personales.")
+            + prompt_block("vibe coding is great for prototypes, learning, side projects, feature-flagged previews, etc", S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "Cita")
+            + p("Lauren pide una skill para que el agente pueda verificar su propio trabajo.")
+            + prompt_block("/create-verification-skill creates a skill that teaches your agent how to run, control, and debug your app.", S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"), "Cita")
+            + note('<span class="interp">(interpretación)</span> Prueba: en el juego, un experimento de una tarde puede ir sin skill. Un cambio que vas a enseñar o entregar, no.'),
+            [
+                S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"),
+                S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"),
+            ],
+        ),
+    ]
+
+    # The August STE point cites two files; verify both quotes.
+    must_contain(S_("dexhorthy", "2026-08-03-2084306520955912548.md", "2084306520955912548"), "asking a model to use ASD-STE100 is probably your best lever for now")
+    must_contain(S_("mattpocockuk", "2026-08-07-2085681281795232026.md", "2085681281795232026"), "BTW this didn't work")
+    must_contain(S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"), "/create-verification-skill")
+    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821789733499201"), 'The best way to do this is to create a skill called "verify" with instructions.')
+    must_contain(S_("Rasmic", "2026-12-02-2128351848272728276.md", "2128351848272728276"), "1) preview links")
+    must_contain(S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "6) help agents test their work (browsers, sims, local stacks, ios emulators, etc)")
+    must_contain(S_("poteto", "2026-08-16-2089067865098113024.md", "2089067865098113024"), "2. turn it into a lint rule or test so CI catches it")
+    must_contain(S_("bcherny", "2026-12-25-2136639215517786301.md", "2136639215517786301"), "Look at every past bug and regression, and implement the ci checks that would have prevented them.")
+    must_contain(S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "7) fight slop with deterministic tools.")
+    must_contain(S_("dexhorthy", "2026-10-05-2107211004132368843.md", "2107211004132368843"), "nothing that matters should ever live ONLY in your context window")
+    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821797371326959"), "- docs/DESIGN.md")
+    must_contain(S_("mattpocockuk", "2026-10-06-2107433940638457866.md", "2107433940638457866"), "AGENTS.md is the most common source of token inefficiency.")
+    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821793848156191"), "Nowadays, just give Claude a high level prompt the way you would a coworker.")
+    must_contain(S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"), "3) plan before you build - 30 minutes up front saves hours during review")
+    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135852965693190250"), "Start by deleting your CLAUDE.md’s and other scaffolding, and turning off graph MCPs.")
+    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135821783450460597"), "Claude then orchestrates subagents to do the work, and bubbles up to me when it needs help.")
+    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135829829660647748"), "I don’t use separate agents anymore. Let Claude figure it out.")
+    must_contain(S_("dexhorthy", "2026-12-06-2129689840921006381.md", "2129689840921006381"), "you should maintain system understanding")
+    must_contain(S_("bcherny", "2026-12-23-2135821781680509089.md", "2135848839303327922"), "make sure you’re using medium/high effort")
+    must_contain(S_("dexhorthy", "2026-12-07-2130044688296214741.md", "2130044688296214741"), "vibe coding is great for prototypes, learning, side projects, feature-flagged previews, etc")
+    must_contain(S_("poteto", "2026-07-30-2082874054483255805.md", "2082874054483255805"), "/create-verification-skill creates a skill that teaches your agent how to run, control, and debug your app.")
+
+    return [
+        (
+            "linea",
+            "Línea de tiempo (jul-dic 2026)",
+            "Mes por mes, cambios de herramientas y de práctica que sí están en los posts guardados. Matt no tiene posts de diciembre en esta recolección. Rasmic empieza el 7 de agosto. Boris empieza el 1 de agosto.",
+            timeline_cards,
+        ),
+        (
+            "choques",
+            "Coincidencias y choques",
+            '<span class="interp">(interpretación)</span> Las coincidencias son prácticas que aparecen en varios de los seis. Los choques muestran los dos lados. La prueba de una línea es para tu proyecto, no un resultado ya medido.',
+            agree + clash,
+        ),
+        (
+            "plan",
+            "Plan de 30 días",
+            "Un día, una práctica, 30-45 minutos. Los días 7, 14, 21 y 28 son repaso.",
+            [
+                '<article class="card"><p><a href="plan.html">Abrir el plan de 30 días</a></p>'
+                "<p>Cada día trae el texto para copiar, el proyecto donde aplicarlo, la comprobación y una semilla para X.</p></article>"
+            ],
+        ),
+    ]
 
 
 def main() -> None:
