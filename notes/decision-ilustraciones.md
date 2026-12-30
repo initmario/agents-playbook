@@ -140,3 +140,25 @@ Estas escenas comparten piezas como los folios, el reloj y la caja, y cambian el
 - El reloj de quince minutos detiene el diagnóstico antes de gastar la cuota.
 - La compuerta del bot retiene una orden de publicar que llegó como dato.
 - El teclado de un cliente revela si se perdió el nombre al corregir el formulario.
+
+## Resultado y comprobaciones
+
+El primer A/B quedó documentado antes del rebase. Los intervalos entre commits de autor dan una aproximación al tiempo de cada prototipo. Para «Empieza aquí» fueron 1 min 51 s para A y 1 min 51 s para B. Para «Verificar» fueron 7 min 23 s para A y 1 min 44 s para B, con 6 min 07 s aparte para integrar y publicar la primera comparación. Incluyen el trabajo que coincidió con esos intervalos. No son mediciones de ejecución ni de tiempo de dibujo puro.
+
+- A da más detalle al mecanismo y necesita más piezas para representarlo.
+- B deja más sitio para leer el fallo en una pantalla pequeña.
+- En ambos faltaba una consecuencia visible. Mario eligió B y pidió poder provocar el fallo, ver a quién llega y repetir la prueba.
+
+La portada muestra una suma fija que pasa el primer caso, falla el segundo y se puede comparar con la función corregida. El taller usa una copia y cuatro casos concretos. El buscador de la comparación quedó en «Diez prácticas para consultar». El relevo está representado por fichas de dominó. El formulario de diseño enseña los campos que se pierden al fallar el envío.
+
+Los 98 comentarios de ilustración de la edición nueva se cubren con 62 escenas en la guía, 5 en el plan, una en cada lección y una en el lector. Las cuatro entregas se pueden repetir en la lección correspondiente. Son 102 apariciones. Las decisiones breves combinan piezas SVG compartidas, dos caminos y un paso de predicción. Los simuladores largos mantienen su propio estado. Los controles del almacén y las preguntas de la guía son los que mueven esas figuras. Ningún juego cambia el avance de la bitácora.
+
+Los SVG usan el color del texto y variables de tema. El ajuste de sistema es el inicial. Las animaciones se omiten al pedir movimiento reducido. No se ejecutan Anatomy, WebGL ni shaders en la página. Se sirve directamente desde la raíz, sin instalar dependencias para visitar el sitio.
+
+### Verificación
+
+- Regenerar con `python3 build_site.py` y `python3 build_plan.py`. Revisar rutas, citas, figuras y tema con `python3 verify_site.py`.
+- Comparé las 33 páginas con la versión integrada del taller en `79a78aa`. Se conservaron el texto editorial, 994 enlaces, 194 botones de copia y 233 bloques preformateados. Las frases nuevas pertenecen a las ilustraciones.
+- En Chromium comprobé las dos rutas de los retos de los 30 días, las 174 fuentes y las 53 respuestas que permiten saltar entre el inicio y un mensaje posterior. Probé los 21 simuladores de la guía con ambas estrategias y los extremos de sus controles. Verifiqué el índice con teclado y la persistencia de tema, proyecto y bitácora al recargar en un perfil de prueba.
+- Capturas de escritorio a 1440 px y de móvil a 390 px con tema claro y oscuro. Revisé además 320 y 768 px, el movimiento reducido y un recorrido con animación. La portada con sus hojas de estilo y scripts ronda los 105 kB comprimidos con gzip en local.
+- La meta de comprensión en diez segundos orientó el diseño. No se realizó una prueba cronometrada con lectores nuevos.

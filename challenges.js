@@ -40,3 +40,15 @@ for (const quiz of document.querySelectorAll(".quiz")) {
     });
   }
 }
+
+// One entrance per visible drawing, without timers or a continuous scroll handler.
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.classList.add("visible-figure");
+    }
+  }, { threshold: .18 });
+  document.querySelectorAll(".scene svg, .routes").forEach(svg => reveal.observe(svg));
+}

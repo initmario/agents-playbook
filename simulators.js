@@ -7,14 +7,17 @@
     };
     const match = ["Café", "Té", "Agua"].find(item => typed && fold(item).includes(fold(typed)));
     write("prompt", step === 1 ? (mode ? "«Ignoraré las tildes»" : "«Buscaré el texto exacto»") : mode ? "«Encuentra Café con cafe»" : "«Añade un buscador»");
-    write("query", [...typed].slice(0, 9).join("") + ([...typed].length > 9 ? "…" : ""));
+    write("query", [...typed].slice(0, 7).join("") + ([...typed].length > 7 ? "…" : ""));
     write("match", match || (typed ? "Sin resultados" : "Escribe algo"));
     show("found", Boolean(match));
     const goal = mode && typed === "cafe" && match === "Café";
+    const diagnosis = typed.toLowerCase() === "cafe"
+      ? "cafe no encuentra Café. Cambia a «Pedido preciso» y repite la misma búsqueda."
+      : "Has probado otra entrada. Escribe cafe sin tilde para comprobar el pedido.";
     return [
       ["El pedido", mode ? "Das un ejemplo que se puede probar. El agente sabe qué resultado esperas." : "El agente crea una búsqueda literal. Nunca le dijiste qué hacer con las tildes.", "Pedir que lo repita"],
       ["El agente responde", mode ? "«Haré que cafe encuentre Café. Probaré ambas formas antes de entregar»." : "«Buscaré el texto tal como lo escribas». ¿Es eso lo que necesitabas?", "Probar con cafe"],
-      [goal ? "Lo lograste" : "Falta una condición", goal ? "La prueba pasa. Tanto cafe como café encuentran Café. Prueba también con te." : "cafe no encuentra Café. Cambia a «Pedido preciso» y repite la misma búsqueda.", goal ? "Probar sin la condición" : "Aclarar el pedido"],
+      [goal ? "Lo lograste" : "Falta una condición", goal ? "La prueba pasa. Tanto cafe como café encuentran Café. Prueba también con te." : diagnosis, goal ? "Probar sin la condición" : "Aclarar el pedido"],
     ];
   }
 
