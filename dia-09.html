@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,27 +9,29 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Pide el resultado, no cada paso. Sin la práctica, se automatiza una sospecha. Con ella, se aísla una ejecución. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 09 — Pide el resultado, no cada paso</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Ya sabes nombrar el objetivo. Hoy quitas el instructivo largo.</p>
-<h2>La práctica</h2>
-<p>Boris compara un prompt que dicta cada paso con uno que pide el resultado. Si no tienes pruebas inestables, usa el prompt bueno como modelo y cambia el objetivo por el tuyo. El texto de abajo es el del post. (interpretación)</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>Good prompt: &quot;fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.&quot;</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>Si tu repo tiene CI, pega el prompt tal cual. Si no tiene, escribe un prompt igual de corto para un problema real, y guarda el del post sin editarlo en tus notas.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Tu pedido dice el resultado y de dónde sacar los datos. No lista diez pasos.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/bcherny/status/2135821793848156191" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2135821793848156191</a></li><li>Archivo: <a href="leer.html?f=posts/bcherny/2026-12-23-2135821781680509089.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Dejé de dictarle al agente cada clic. Le pedí el resultado.</p>
-<p><strong>Qué intenté:</strong> Comparé un prompt largo con el prompt corto de Boris.</p>
-<p><strong>Qué contar:</strong> Un prompt corto sirve si el objetivo y la prueba están claros.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/bcherny/status/2135821793848156191" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2135821793848156191</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Anota qué puede tapar la cámara.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Conserva el nombre al reintentar.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Define qué significa pendiente.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Aclara cuándo una caja queda disponible.</p>
+    <p>Una prueba inestable cambia de resultado sin cambiar el código. Usa dos salidas locales o un historial de ejemplo.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Diagnostica una sola prueba inestable a partir de las salidas que compartí. Señala la evidencia, una hipótesis y un dato faltante. Termina con el diagnóstico. No programes rutinas. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Distingue qué observaste de lo que falta comprobar. Si no hay historial, registra cómo obtener dos ejecuciones comparables.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2135821793848156191">Good prompt: &quot;fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.&quot;</pre></details>
+    <div class="sources"><span><a href="https://x.com/bcherny/status/2135821793848156191" target="_blank" rel="noopener noreferrer">@bcherny · 2026-12-23</a> <a href="leer.html?f=posts/bcherny/2026-12-23-2135821781680509089.md&amp;id=2135821793848156191">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-09" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>¿Qué dato te faltaba para decidir si la prueba era inestable? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-08.html">← Día 8</a>9 de 30<a href="dia-10.html">Día 10 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

@@ -1,42 +1,30 @@
-# Día 13 — Compacta solo cuando el contexto ya es largo
+# Día 13 — Conserva lo importante al compactar
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Ya sacaste decisiones del chat. Hoy no borres el historial a mano.
+Compactar resume una conversación larga. Si el hilo es corto, prueba con la nota del día 10.
 
-## La práctica
+## Pedido para el chat
 
-Compactar es resumir una sesión larga para que el agente siga. Theo dice que se usa cuando el contexto ya es largo, no todo el tiempo.
+Solo lectura. Extrae de la conversación el objetivo, una restricción, la última prueba y el siguiente paso. Señala lo que no puedes reconstruir. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Compara el resumen con la nota. Conserva el dato que faltó y úsalo en otro hilo.
+
+## Originales de referencia
 
 ```text
 It should be used sparingly when context gets too long, not constantly to keep context small.
 ```
-
-## Dónde aplicarlo
-
-Una sesión larga de T3 Code sobre el juego o un cliente. Si la sesión todavía es corta, no compactes. Solo anota la regla.
-
-## Cómo sabes que funcionó
-
-No recortaste el historial a mano. Si compactaste, fue porque la sesión ya estaba larga, y el documento del día 10 seguía disponible.
 
 ## Fuentes
 
 - Post: https://x.com/theo/status/2100762304862384257
 - Archivo: `posts/theo/2026-09-17-2100762304862384257.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Compactar no es borrar el chat cada rato.
+Si borro a mano, pierdo el hilo y el agente también. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Dejé la sesión quieta hasta que el contexto de verdad estorbara.
-
-**Qué contar:** Si borro a mano, pierdo el hilo y el agente también.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/theo/status/2100762304862384257
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Conserva lo importante al compactar. Sin la práctica, el resumen pierde un límite. Con ella, el límite se conserva. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

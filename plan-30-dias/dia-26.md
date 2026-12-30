@@ -1,42 +1,30 @@
 # Día 26 — Pon una meta que se pueda medir
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Ya sabes pedir verificación. Hoy la verificación es un número.
+Los 500 ms del ejemplo pertenecen a ese pedido. Elige tu propio objetivo y protege otra métrica.
 
-## La práctica
+## Pedido para el chat
 
-Boris pone metas con un número. El post habla de CI y de carga de página. Usa la meta de la página si tienes un sitio. Si no, escribe tu propio número y guarda la frase del post. (interpretación)
+Solo lectura. Con mis mediciones compara la mediana de cinco intentos por versión. Revisa que dispositivo, caché, inicio y fin coincidan. Reporta también errores y detente aunque no se alcance la meta. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Cronometra ambas versiones bajo las mismas condiciones. Descarta una mejora que pierda datos. Anota que la comparación es exploratoria.
+
+## Originales de referencia
 
 ```text
 "make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that"
 ```
-
-## Dónde aplicarlo
-
-Un sitio de cliente. Mide la carga antes. Pide la meta y mide después.
-
-## Cómo sabes que funcionó
-
-Tienes dos números: antes y después. Si no bajó, el resultado es ese, no una excusa.
 
 ## Fuentes
 
 - Post: https://x.com/bcherny/status/2135821801209184764
 - Archivo: `posts/bcherny/2026-12-23-2135821781680509089.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Le puse al agente una meta con número, no un “hazlo más rápido”.
+Sin el número de antes, no sé si el cambio sirvió. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Medí la carga de una página de cliente antes y después.
-
-**Qué contar:** Sin el número de antes, no sé si el cambio sirvió.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/bcherny/status/2135821801209184764
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Pon una meta que se pueda medir. Sin la práctica, solo importa la velocidad. Con ella, también se cuentan errores. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

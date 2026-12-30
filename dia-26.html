@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,27 +9,29 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Pon una meta que se pueda medir. Sin la práctica, solo importa la velocidad. Con ella, también se cuentan errores. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 26 — Pon una meta que se pueda medir</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Ya sabes pedir verificación. Hoy la verificación es un número.</p>
-<h2>La práctica</h2>
-<p>Boris pone metas con un número. El post habla de CI y de carga de página. Usa la meta de la página si tienes un sitio. Si no, escribe tu propio número y guarda la frase del post. (interpretación)</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>&quot;make it so when I click the blue button the page loads in &lt;500ms. keep iterating and testing till you hit that&quot;</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>Un sitio de cliente. Mide la carga antes. Pide la meta y mide después.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Tienes dos números: antes y después. Si no bajó, el resultado es ese, no una excusa.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/bcherny/status/2135821801209184764" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2135821801209184764</a></li><li>Archivo: <a href="leer.html?f=posts/bcherny/2026-12-23-2135821781680509089.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Le puse al agente una meta con número, no un “hazlo más rápido”.</p>
-<p><strong>Qué intenté:</strong> Medí la carga de una página de cliente antes y después.</p>
-<p><strong>Qué contar:</strong> Sin el número de antes, no sé si el cambio sirvió.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/bcherny/status/2135821801209184764" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2135821801209184764</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Guarda y recupera la posición del jugador.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Repite el envío sin crear dos solicitudes.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Compara el ticket con el registro de cargos.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Repite un lote con dos entregas distintas de cuatro cajas.</p>
+    <p>Los 500 ms del ejemplo pertenecen a ese pedido. Elige tu propio objetivo y protege otra métrica.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Con mis mediciones compara la mediana de cinco intentos por versión. Revisa que dispositivo, caché, inicio y fin coincidan. Reporta también errores y detente aunque no se alcance la meta. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Cronometra ambas versiones bajo las mismas condiciones. Descarta una mejora que pierda datos. Anota que la comparación es exploratoria.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2135821801209184764">&quot;make it so when I click the blue button the page loads in &lt;500ms. keep iterating and testing till you hit that&quot;</pre></details>
+    <div class="sources"><span><a href="https://x.com/bcherny/status/2135821801209184764" target="_blank" rel="noopener noreferrer">@bcherny · 2026-12-23</a> <a href="leer.html?f=posts/bcherny/2026-12-23-2135821781680509089.md&amp;id=2135821801209184764">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-26" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>Sin el número de antes, no sé si el cambio sirvió. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-25.html">← Día 25</a>26 de 30<a href="dia-27.html">Día 27 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

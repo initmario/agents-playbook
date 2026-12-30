@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,28 +9,29 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Guarda las decisiones fuera del chat. Sin la práctica, solo el chat conoce el motivo. Con ella, el relevo conserva la decisión. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 10 — Guarda las decisiones fuera del chat</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Las decisiones de los días anteriores no deben vivir solo en la sesión.</p>
-<h2>La práctica</h2>
-<p>Dex pide pasar el contexto a un documento. Contexto es lo que el agente necesita para seguir. Si cierras la sesión, el documento queda.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>1. make sure all context/decisions are into a doc in the artifacts (design, research, etc)</pre></div>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>But the core approach is &quot;offload all context to artifacts so resume / handoff is really easy&quot; - nothing that matters should ever live ONLY in your context window</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>Juego de Tapachula. Crea <code>docs/decisiones.md</code> con tres decisiones ya tomadas, por ejemplo cómo se mueve la cámara.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Cerraste la sesión, abriste una nueva y el agente pudo seguir leyendo ese archivo. Si inventó otra decisión, el archivo estaba incompleto.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/dexhorthy/status/2107211004132368843" target="_blank" rel="noopener noreferrer">https://x.com/dexhorthy/status/2107211004132368843</a></li><li>Archivo: <a href="leer.html?f=posts/dexhorthy/2026-10-05-2107211004132368843.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Lo que importa de una sesión ya no se queda solo en el chat.</p>
-<p><strong>Qué intenté:</strong> Pasé tres decisiones del juego a un documento y abrí una sesión nueva.</p>
-<p><strong>Qué contar:</strong> Retomar el trabajo sale más fácil si el archivo existe.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/dexhorthy/status/2107211004132368843" target="_blank" rel="noopener noreferrer">https://x.com/dexhorthy/status/2107211004132368843</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Anota qué puede tapar la cámara.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Conserva el nombre al reintentar.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Define qué significa pendiente.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Aclara cuándo una caja queda disponible.</p>
+    <p>El contexto es lo que otra sesión necesita para retomar el trabajo.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Resume una decisión de este cambio, la alternativa rechazada y la prueba que podría hacerme cambiar de opinión. Devuelve una nota corta. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Guarda la nota en tu copia y prueba en otro hilo si basta para repetir el caso.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2107211004132368843">1. make sure all context/decisions are into a doc in the artifacts (design, research, etc)</pre><pre data-source="2107211004132368843">But the core approach is &quot;offload all context to artifacts so resume / handoff is really easy&quot; - nothing that matters should ever live ONLY in your context window</pre></details>
+    <div class="sources"><span><a href="https://x.com/dexhorthy/status/2107211004132368843" target="_blank" rel="noopener noreferrer">@dexhorthy · 2026-10-05</a> <a href="leer.html?f=posts/dexhorthy/2026-10-05-2107211004132368843.md&amp;id=2107211004132368843">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-10" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>Retomar el trabajo sale más fácil si el archivo existe. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-09.html">← Día 9</a>10 de 30<a href="dia-11.html">Día 11 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

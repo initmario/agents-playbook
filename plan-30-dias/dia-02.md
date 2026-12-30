@@ -1,42 +1,30 @@
 # Día 02 — Pregunta cómo vas a comprobar el cambio
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Usa el problema que ya dejaste claro el día 1.
+Elige una sola ruta. Si es una mejora, registra el punto de partida.
 
-## La práctica
+## Pedido para el chat
 
-Cuando ya sabes qué quieres, pregunta cómo se va a poder comprobar. Comprobar significa ver el resultado, no solo leer que el agente dice que ya quedó.
+Solo lectura. Propón una prueba repetible para el caso que describí. Indica datos, pasos y señal de fallo. ¿Qué resultado equivocado podría pasarla? Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Ejecuta la prueba en la versión inicial. Guarda el error o el valor de referencia.
+
+## Originales de referencia
 
 ```text
 How do we make this change fully verifiable?
 ```
-
-## Dónde aplicarlo
-
-El mismo cambio del juego, o un detalle chico de un sitio de cliente. Pégalo en la misma sesión de T3 Code.
-
-## Cómo sabes que funcionó
-
-El agente propuso una prueba que tú puedes repetir: abrir una ruta, hacer clic o correr un comando. Si solo dijo “ya quedó”, no pasó.
 
 ## Fuentes
 
 - Post: https://x.com/mattpocockuk/status/2118313863917564136
 - Archivo: `posts/mattpocockuk/2026-11-05-2118313863917564136.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Le pregunté al agente cómo iba a demostrar que el cambio sí funcionaba.
+La respuesta útil es un paso que yo también puedo repetir. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Después de aclarar el problema, pegué la pregunta de Matt Pocock.
-
-**Qué contar:** La respuesta útil es un paso que yo también puedo repetir.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/mattpocockuk/status/2118313863917564136
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Pregunta cómo vas a comprobar el cambio. Sin la práctica, se acepta una promesa. Con ella, ves la línea base. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

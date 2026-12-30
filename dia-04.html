@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,27 +9,29 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Deja que pruebe la app de verdad. Sin la práctica, se confunde arranque con prueba. Con ella, se observa una acción. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 04 — Deja que pruebe la app de verdad</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: La skill del día 3 es el lugar donde vive esta instrucción si usas Claude.</p>
-<h2>La práctica</h2>
-<p>Boris pide una skill llamada verify. Verify quiere decir comprobar. La skill va en la carpeta de skills de Claude.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>The best way to do this is to create a skill called &quot;verify&quot; with instructions. Put the skill in the relevant .claude/skills/ folder. You can have as many of these as you want in your codebase, and they can even nest. Claude will know to reach for the right one.</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>Si abres el juego o el sitio con Claude dentro de T3 Code, crea <code>.claude/skills/verify/SKILL.md</code>. Si esa sesión no lee esa carpeta, pega la instrucción en el chat y guarda el archivo igual. (interpretación)</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Pediste un cambio chico y el agente intentó probarlo en la app real. Tienes captura o el error de por qué no pudo.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/bcherny/status/2135821789733499201" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2135821789733499201</a></li><li>Archivo: <a href="leer.html?f=posts/bcherny/2026-12-23-2135821781680509089.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Boris dice que la skill se llame verify y viva en .claude/skills/.</p>
-<p><strong>Qué intenté:</strong> Creé esa skill para el proyecto que estoy cambiando y pedí una prueba de punta a punta.</p>
-<p><strong>Qué contar:</strong> Probar de punta a punta es abrir la app y recorrer el flujo, no solo correr un test inventado.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/bcherny/status/2135821789733499201" target="_blank" rel="noopener noreferrer">https://x.com/bcherny/status/2135821789733499201</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Dobla la esquina de la plaza.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Simula un envío fallido.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Simula el doble toque en Cobrar.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Registra dos veces el folio R1.</p>
+    <p>En otro hilo usa la ruta de ayer. En Claude Code puedes usar verify si ya está disponible.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Con los pasos que te compartí, identifica una acción visible y un control que deba fallar. Dime qué observar en ambos. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Corre la acción localmente. Repite con una entrada incorrecta y confirma que falla por la causa esperada.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2135821789733499201">The best way to do this is to create a skill called &quot;verify&quot; with instructions. Put the skill in the relevant .claude/skills/ folder. You can have as many of these as you want in your codebase, and they can even nest. Claude will know to reach for the right one.</pre></details>
+    <div class="sources"><span><a href="https://x.com/bcherny/status/2135821789733499201" target="_blank" rel="noopener noreferrer">@bcherny · 2026-12-23</a> <a href="leer.html?f=posts/bcherny/2026-12-23-2135821781680509089.md&amp;id=2135821789733499201">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-04" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>Probar de punta a punta es abrir la app y recorrer el flujo, no solo correr un test inventado. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-03.html">← Día 3</a>4 de 30<a href="dia-05.html">Día 5 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

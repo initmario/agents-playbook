@@ -1,42 +1,30 @@
 # Día 28 — Repaso: tu flujo de una semana real
 
-Tiempo: 20-30 min.
+20-30 min · Práctica (interpretación)
 
-Se apoya en: Repaso ligero de los días 22 a 27.
+Pide a otra persona que complete una tarea en la copia local sin decirle cómo. Usa datos inventados.
 
-## La práctica
+## Pedido para el chat
 
-Elige un cambio de esta semana y recórrelo otra vez: pedido corto, prueba, evidencia y, si aplica, el hilo en T3 Code.
+Solo lectura. Convierte mi observación en pasos de reproducción sin atribuirle intenciones a la persona. Distingue el obstáculo del arreglo propuesto. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Guarda el primer tropiezo o la evidencia de que terminó sin pistas. Si no hubo participante, déjalo pendiente.
+
+## Originales de referencia
 
 ```text
 2) agent tests feature out (should be recording)
 ```
-
-## Dónde aplicarlo
-
-El cambio de cliente o del juego que más se acercó a producción.
-
-## Cómo sabes que funcionó
-
-Puedes mostrar la prueba. Si no hay grabación, hay una captura y el paso que faltó.
 
 ## Fuentes
 
 - Post: https://x.com/Rasmic/status/2128351848272728276
 - Archivo: `posts/Rasmic/2026-12-02-2128351848272728276.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Repetí un solo cambio de la semana para ver si el flujo ya se sostiene.
+Si no puedo mostrar la prueba, el flujo todavía depende de mi memoria. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Volví a pedir la prueba del cambio, no un cambio nuevo.
-
-**Qué contar:** Si no puedo mostrar la prueba, el flujo todavía depende de mi memoria.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/Rasmic/status/2128351848272728276
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Repaso: tu flujo de una semana real. Sin la práctica, das todas las pistas. Con ella, ves el primer tropiezo. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

@@ -1,42 +1,30 @@
 # Día 14 — Repaso: ¿puedes retomar el trabajo mañana?
 
-Tiempo: 20-30 min.
+20-30 min · Práctica (interpretación)
 
-Se apoya en: Repaso ligero de los días 8 a 13.
+Oculta la implementación y comparte solo la decisión y un requisito nuevo.
 
-## La práctica
+## Pedido para el chat
 
-Cierra la sesión de hoy. Mañana, o en diez minutos, abre una nueva y apunta al documento de decisiones. No pegues otra vez todo el chat.
+Solo lectura. Usa la nota para proponer un cambio compatible con la decisión. Dime qué probarías antes y después y qué te falta saber. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Mide cuánto tardas en retomar el trabajo. Repite la prueba anterior y señala si el cambio propuesto la respetaría.
+
+## Originales de referencia
 
 ```text
 2b. You can also just @-mention the artifacts that matter in a new session
 ```
-
-## Dónde aplicarlo
-
-La sesión nueva del juego. Menciona `docs/decisiones.md` o `docs/DESIGN.md`.
-
-## Cómo sabes que funcionó
-
-El agente resumió las decisiones leyendo el archivo. Anota qué faltó en el documento.
 
 ## Fuentes
 
 - Post: https://x.com/dexhorthy/status/2107211004132368843
 - Archivo: `posts/dexhorthy/2026-10-05-2107211004132368843.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Probé si una sesión nueva puede seguir sin que yo le cuente todo otra vez.
+Si tuvo que adivinar, el archivo todavía no alcanza. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Abrí un chat nuevo y le pasé solo el archivo de decisiones.
-
-**Qué contar:** Si tuvo que adivinar, el archivo todavía no alcanza.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/dexhorthy/status/2107211004132368843
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Repaso: ¿puedes retomar el trabajo mañana?. Sin la práctica, reinicias desde cero. Con ella, retomas la decisión. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

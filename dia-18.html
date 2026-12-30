@@ -1,36 +1,37 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Día 18 — Pide /show-me antes de revisar</title>
+  <title>Día 18 — Dibuja la ruta con o sin /show-me</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
-    <h1>Día 18 — Pide /show-me antes de revisar</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: Ya tienes pruebas. Hoy pides que el agente te explique el cambio para revisarlo más rápido.</p>
-<h2>La práctica</h2>
-<p>show-me es una skill de Dex. Sirve para que el agente te muestre el estado, no solo un diff largo.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>npx skills add humanlayer/skills --skill show-me</pre></div>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>After installing the skill, invoke /show-me or ask the agent to use the show-me skill. Point it at a route, service, feature, pull request, or current topic, or just use it to ask the model to restate a question or statement.</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>El repo del cambio de esta semana. Instala la skill y apunta /show-me al flujo que cambiaste.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>Recibiste una explicación que puedes contrastar con la app. Si el comando de instalación falla, guarda el error.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/dexhorthy/status/2107557043565666502" target="_blank" rel="noopener noreferrer">https://x.com/dexhorthy/status/2107557043565666502</a></li><li>Archivo: <a href="leer.html?f=posts/dexhorthy/2026-10-06-2107557043565666502.md">Archivo .md</a></li><li>Post: <a href="https://x.com/dexhorthy/status/2087569590268391897" target="_blank" rel="noopener noreferrer">https://x.com/dexhorthy/status/2087569590268391897</a></li><li>Archivo: <a href="leer.html?f=posts/dexhorthy/2026-08-12-2087569590268391897.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Antes de revisar el diff, le pedí al agente que me muestre el cambio.</p>
-<p><strong>Qué intenté:</strong> Instalé show-me y lo apunté al flujo de esta semana.</p>
-<p><strong>Qué contar:</strong> Si la explicación no coincide con la app, el diff todavía no está listo.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/dexhorthy/status/2107557043565666502" target="_blank" rel="noopener noreferrer">https://x.com/dexhorthy/status/2107557043565666502</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Dibuja la ruta con o sin /show-me. Sin la práctica, el dibujo inventa una flecha. Con ella, la app confirma la ruta. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
+    <h1>Día 18 — Dibuja la ruta con o sin /show-me</h1>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Prueba el muro desde el otro lado.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Prueba una pantalla angosta.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Reinicia antes de recibir la respuesta.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Cambia la cantidad del mismo folio.</p>
+    <p>Usa /show-me si ya lo tienes. También sirve un dibujo en papel.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Traza entrada, decisión y efecto de una ruta concreta. Vincula cada paso con un archivo y una línea. Señala qué parte falta comprobar. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Abre el archivo de la última flecha y comprueba su efecto en la app. Corrige el diagrama si difiere.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2107557043565666502">npx skills add humanlayer/skills --skill show-me</pre><pre data-source="2087569590268391897">After installing the skill, invoke /show-me or ask the agent to use the show-me skill. Point it at a route, service, feature, pull request, or current topic, or just use it to ask the model to restate a question or statement.</pre></details>
+    <div class="sources"><span><a href="https://x.com/dexhorthy/status/2107557043565666502" target="_blank" rel="noopener noreferrer">@dexhorthy · 2026-10-06</a> <a href="leer.html?f=posts/dexhorthy/2026-10-06-2107557043565666502.md&amp;id=2107557043565666502">Leer aquí</a></span><span><a href="https://x.com/dexhorthy/status/2087569590268391897" target="_blank" rel="noopener noreferrer">@dexhorthy · 2026-08-12</a> <a href="leer.html?f=posts/dexhorthy/2026-08-12-2087569590268391897.md&amp;id=2087569590268391897">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-18" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>Si la explicación no coincide con la app, el diff todavía no está listo. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-17.html">← Día 17</a>18 de 30<a href="dia-19.html">Día 19 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

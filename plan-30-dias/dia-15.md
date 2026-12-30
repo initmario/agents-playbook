@@ -1,43 +1,33 @@
 # Día 15 — Pide evidencia, no una promesa
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Ya pediste una forma de comprobar. Hoy la palabra clave es evidencia.
+Dos capturas idénticas de la plaza pueden ocultar recorridos distintos.
 
-## La práctica
+## Pedido para el chat
 
-Lauren recomienda meter la idea de evidencia en el prompt. Evidencia es una captura, un número o un error que tú puedes ver.
+Solo lectura. Dime qué evidencia permitiría distinguir rodear la pared de atravesarla aunque el cuadro final sea idéntico. Propón una observación intermedia. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Graba o dibuja ambas rutas y señala el primer paso distinto. Usa el mismo método con dos tickets iguales.
+
+## Originales de referencia
 
 ```text
 • be empirical
 • prove empirically
 ```
 
-## Dónde aplicarlo
-
-Un bug del juego o de un sitio de cliente. Pide el arreglo y pega esas dos líneas.
-
-## Cómo sabes que funcionó
-
-La respuesta trae una prueba que puedes repetir. “Debería funcionar” no cuenta.
-
 ## Fuentes
 
 - Post: https://x.com/poteto/status/2127183911050690606
 - Archivo: `posts/poteto/2026-11-29-2127183911050690606.md`
+- Post: https://x.com/mattpocockuk/status/2100962855033950546
+- Archivo: `posts/mattpocockuk/2026-09-18-2100928387753635892.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Le pedí al agente que pruebe el arreglo, no que me lo prometa.
+Sin evidencia, yo termino haciendo de tester a ciegas. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Agregué las dos líneas de Lauren a un pedido real.
-
-**Qué contar:** Sin evidencia, yo termino haciendo de tester a ciegas.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/poteto/status/2127183911050690606
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Pide evidencia, no una promesa. Sin la práctica, solo ves la meta. Con ella, se revela el atajo. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

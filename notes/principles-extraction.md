@@ -170,7 +170,7 @@ Julio de poteto tiene solo 5 archivos. La evidencia temprana fuerte empieza el 2
 
 ## Cuenta 5 — @bcherny (117 archivos; agosto–diciembre; julio: 0)
 
-Leído: agosto (28), septiembre (32), octubre (28), noviembre (3), diciembre (26).
+Archivos por fecha del nombre: agosto (37), septiembre (32), octubre (33), noviembre (3), diciembre (12).
 
 ### Candidatos que Boris sostiene
 
@@ -208,7 +208,7 @@ Boris no tiene julio. Noviembre tiene solo 3 archivos. La evidencia tardía fuer
 
 ## Cuenta 6 — @dexhorthy (363 archivos; julio–diciembre)
 
-Leído: julio (12), agosto (98), septiembre (55), octubre (62), noviembre (69), diciembre (67).
+Archivos por fecha del nombre: julio (13), agosto (92), septiembre (64), octubre (59), noviembre (62), diciembre (73).
 
 ### Candidatos que Dex sostiene
 

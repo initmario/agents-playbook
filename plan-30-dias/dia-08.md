@@ -1,14 +1,18 @@
 # Día 08 — Di qué quieres, cuánto esfuerzo y cómo verificar
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: El día 2 ya preguntaba cómo verificar. Hoy eso va dentro del pedido.
+Escoge una mejora pequeña. El tiempo incluye la comprobación.
 
-## La práctica
+## Pedido para el chat
 
-Boris dice que ya no hace falta dictar cada paso. Sí hace falta decir tres cosas.
+Solo lectura. Convierte mi objetivo en un encargo de 15 minutos con un límite, una comprobación y una condición para detenerte. Devuelve solo el encargo. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Otra persona puede explicar qué se entrega, cuándo parar y qué medir.
+
+## Originales de referencia
 
 ```text
 1. What you want it to do
@@ -16,29 +20,13 @@ Boris dice que ya no hace falta dictar cada paso. Sí hace falta decir tres cosa
 3. How it should verify that it did the right thing
 ```
 
-## Dónde aplicarlo
-
-Un cambio del juego en T3 Code, con Claude o Codex. Escribe las tres líneas en español y pega la lista en inglés como referencia.
-
-## Cómo sabes que funcionó
-
-Tu pedido tiene las tres partes. El agente intentó la verificación que tú nombraste.
-
 ## Fuentes
 
 - Post: https://x.com/bcherny/status/2107565388250874193
 - Archivo: `posts/bcherny/2026-10-06-2107565388250874193.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Mi prompt de hoy cabe en tres líneas: qué, cuánto esfuerzo y cómo comprobarlo.
+Si falta la tercera línea, el agente puede decir que ya acabó sin probar nada. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Pedí un cambio del juego con la lista de Boris.
-
-**Qué contar:** Si falta la tercera línea, el agente puede decir que ya acabó sin probar nada.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/bcherny/status/2107565388250874193
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Di qué quieres, cuánto esfuerzo y cómo verificar. Sin la práctica, se agota la tarde. Con ella, paras en un límite. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

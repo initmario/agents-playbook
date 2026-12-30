@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import html
 
+from sources import source, links
+from workshop import illustration, refs
+
 AUTHORS = [
     ("mattpocockuk", "Matt"),
     ("theo", "Theo"),
@@ -25,14 +28,6 @@ MONTHS = [
 ]
 
 
-def source(handle: str, filename: str, status: str) -> dict:
-    return {
-        "handle": handle,
-        "file": f"posts/{handle}/{filename}",
-        "url": f"https://x.com/{handle}/status/{status}",
-        "month": filename[:7],
-    }
-
 
 # Quotes below were copied from the saved .md files. build_site.must_contain checks them again.
 PRINCIPLES = [
@@ -41,7 +36,7 @@ PRINCIPLES = [
         "name": "Cerrar el ciclo",
         "statement": "El agente tiene que poder comprobar su propio trabajo; si no puede, tú sigues siendo el cuello de botella.",
         "why": "Un modelo más capaz escribe más rápido y también se equivoca más rápido. La comprobación sigue haciendo falta porque el resultado se juzga por lo que el programa hace, no por lo bien que el modelo habla.",
-        "apply": "En el juego 3D de Tapachula, corre <code>/create-verification-skill</code> en pstack y no aceptes un cambio hasta ver un video o una captura del flujo de entrar a la plaza.",
+        "apply": "Graba la ruta hacia la plaza. Comprueba que el personaje rodea el muro y detecta el intento de atravesarlo.",
         "links": [
             ("Verificar el trabajo", "#verificar"),
             ("Día 2", "dia-02.html"),
@@ -49,14 +44,6 @@ PRINCIPLES = [
             ("Día 4", "dia-04.html"),
             ("Día 15", "dia-15.html"),
         ],
-        "backing": {
-            "mattpocockuk": ["2026-07", "2026-09", "2026-11"],
-            "theo": ["2026-09", "2026-10", "2026-12"],
-            "Rasmic": ["2026-11", "2026-12"],
-            "poteto": ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"],
-            "bcherny": ["2026-08", "2026-09", "2026-12"],
-            "dexhorthy": ["2026-07", "2026-11", "2026-12"],
-        },
         "evidence": [
             (
                 source("dexhorthy", "2026-07-29-2082615161819717857.md", "2082615161819717857"),
@@ -95,13 +82,6 @@ PRINCIPLES = [
             ("Día 5", "dia-05.html"),
             ("Día 20", "dia-20.html"),
         ],
-        "backing": {
-            "mattpocockuk": ["2026-08", "2026-10", "2026-11"],
-            "theo": ["2026-07", "2026-11", "2026-12"],
-            "poteto": ["2026-07", "2026-08", "2026-10", "2026-12"],
-            "bcherny": ["2026-09", "2026-12"],
-            "dexhorthy": ["2026-09", "2026-12"],
-        },
         "evidence": [
             (
                 source("theo", "2026-07-30-2082792644737208446.md", "2082792644737208446"),
@@ -134,21 +114,15 @@ PRINCIPLES = [
         "name": "La prosa se queda vieja",
         "statement": "Una spec, un comentario o una skill que solo repite el código se desincroniza; lo que se puede comprobar con un test o un lint no debe vivir solo en texto.",
         "why": "El código cambia y el texto no se actualiza solo. Un modelo más listo lee el texto viejo con más confianza, y por eso el texto suelto sigue siendo un riesgo.",
-        "apply": "Abre el AGENTS.md del juego o de un cliente y borra cada frase que el código, un tipo o un test ya dicen. Deja solo lo que un check no puede decidir.",
+        "apply": "En una copia, quita una regla repetida de AGENTS.md y confirma que la prueba sigue detectando el fallo. Conserva el mapa si ayuda a encontrar la función.",
         "links": [
             ("AGENTS.md, contexto y navegación", "#contexto"),
             ("Día 11", "dia-11.html"),
             ("Día 20", "dia-20.html"),
         ],
-        "backing": {
-            "mattpocockuk": ["2026-08", "2026-10", "2026-11"],
-            "poteto": ["2026-08", "2026-10", "2026-12"],
-            "bcherny": ["2026-12"],
-            "dexhorthy": ["2026-08", "2026-10", "2026-11"],
-        },
         "evidence": [
             (
-                source("mattpocockuk", "2026-08-01-2083563195671667176.md", "2083563195671667176"),
+                source("mattpocockuk", "2026-08-01-2083563195671667176.md", "2083565169313980721"),
                 "As soon as a new commit arrives, the cache will likely go stale",
             ),
             (
@@ -184,16 +158,9 @@ PRINCIPLES = [
             ("Día 1", "dia-01.html"),
             ("Día 8", "dia-08.html"),
         ],
-        "backing": {
-            "mattpocockuk": ["2026-08", "2026-10"],
-            "theo": ["2026-08", "2026-10"],
-            "poteto": ["2026-09", "2026-10", "2026-11"],
-            "bcherny": ["2026-10", "2026-12"],
-            "dexhorthy": ["2026-11"],
-        },
         "evidence": [
             (
-                source("mattpocockuk", "2026-08-01-2083563195671667176.md", "2083563195671667176"),
+                source("mattpocockuk", "2026-08-01-2083563195671667176.md", "2083968515388678255"),
                 "However good a model is, it's always going to have a communication barrier.",
             ),
             (
@@ -229,17 +196,9 @@ PRINCIPLES = [
             ("Día 18", "dia-18.html"),
             ("Día 29", "dia-29.html"),
         ],
-        "backing": {
-            "mattpocockuk": ["2026-08", "2026-09", "2026-10", "2026-11"],
-            "theo": ["2026-09", "2026-12"],
-            "Rasmic": ["2026-10"],
-            "poteto": ["2026-08", "2026-09", "2026-10"],
-            "bcherny": ["2026-09", "2026-12"],
-            "dexhorthy": ["2026-08", "2026-09", "2026-10", "2026-11", "2026-12"],
-        },
         "evidence": [
             (
-                source("mattpocockuk", "2026-08-23-2091434155561107647.md", "2091434155561107647"),
+                source("mattpocockuk", "2026-08-23-2091434155561107647.md", "2091620519376544153"),
                 "I agree that AI has largely eaten tactical programming. But I've seen no evidence that it can think strategically.",
             ),
             (
@@ -275,15 +234,9 @@ PRINCIPLES = [
             ("Día 15", "dia-15.html"),
             ("Día 16", "dia-16.html"),
         ],
-        "backing": {
-            "theo": ["2026-08", "2026-11", "2026-12"],
-            "Rasmic": ["2026-12"],
-            "poteto": ["2026-09", "2026-12"],
-            "dexhorthy": ["2026-08", "2026-09", "2026-11", "2026-12"],
-        },
         "evidence": [
             (
-                source("theo", "2026-08-29-2093855759532765397.md", "2093855759532765397"),
+                source("theo", "2026-08-29-2093855759532765397.md", "2093944828421935197"),
                 "Opus 5 seems good until you ship the code",
             ),
             (
@@ -311,7 +264,7 @@ PRINCIPLES = [
     {
         "id": "check",
         "name": "El fallo repetido se vuelve un check",
-        "statement": "Si corriges el mismo error dos veces, el arreglo duradero es un lint, un test o un cambio de código, no otra conversación.",
+        "statement": "Convierte un error repetido o costoso en una prueba o una regla automática. Para un cobro doble, actúa desde la primera vez.",
         "why": "Cada generación de modelos vuelve a cometer los errores que el entorno todavía permite. Convertir el fallo en un check hace que el siguiente modelo, y el siguiente mes, no dependan de que alguien se acuerde.",
         "apply": "Elige un bug del juego o de un cliente que ya hayas corregido más de una vez. Pide un test o un lint que falle si ese bug vuelve.",
         "links": [
@@ -320,13 +273,6 @@ PRINCIPLES = [
             ("Día 19", "dia-19.html"),
             ("Día 21", "dia-21.html"),
         ],
-        "backing": {
-            "mattpocockuk": ["2026-09", "2026-10", "2026-11"],
-            "theo": ["2026-08", "2026-10"],
-            "poteto": ["2026-08", "2026-10", "2026-11"],
-            "bcherny": ["2026-12"],
-            "dexhorthy": ["2026-09", "2026-12"],
-        },
         "evidence": [
             (
                 source("theo", "2026-08-11-2087327258705014930.md", "2087327258705014930"),
@@ -359,21 +305,15 @@ PRINCIPLES = [
         "name": "Planear lo justo",
         "statement": "Planear de más y planear de menos cuestan; el plan útil baja el riesgo del cambio y luego se comprueba contra algo que se puede ver.",
         "why": "Los modelos de diciembre siguen necesitando el problema bien acotado, y un plan largo sigue pudiendo ser teatro. La fidelidad correcta depende del tamaño del cambio, no del modelo de la semana.",
-        "apply": "Para el siguiente cambio de un sitio de cliente, dedica unos 30 minutos a decir qué tiene que quedar cierto al final. Si el cambio es grande, pide un prototipo visible antes de un plan largo.",
+        "apply": "Compara el costo de rehacer un cambio de texto y el de reenviar un correo. Si la duda es visual, pide dos prototipos.",
         "links": [
             ("Definir el problema y planear", "#planear"),
             ("Día 6", "dia-06.html"),
             ("Día 9", "dia-09.html"),
         ],
-        "backing": {
-            "mattpocockuk": ["2026-07", "2026-10", "2026-11"],
-            "poteto": ["2026-08", "2026-09", "2026-12"],
-            "bcherny": ["2026-10", "2026-12"],
-            "dexhorthy": ["2026-07", "2026-08", "2026-12"],
-        },
         "evidence": [
             (
-                source("mattpocockuk", "2026-07-29-2082456028717654525.md", "2082456028717654525"),
+                source("mattpocockuk", "2026-07-29-2082456028717654525.md", "2082546347622674752"),
                 "We can think of waterfall as just 'planning at the wrong fidelity'",
             ),
             (
@@ -401,62 +341,50 @@ PRINCIPLES = [
 ]
 
 DISCARDED = [
-    (
-        "Revisión cruzada entre modelos",
-        "Theo, Boris y Matt la usan, y en diciembre Theo todavía pide una segunda opinión. Lauren, en noviembre, dice que las revisiones adversariales son casi un desperdicio de tokens frente a la verificación empírica. No es estable entre autores.",
-    ),
-    (
-        "No hace falta leer el código",
-        "Theo y Lauren lo dicen en contextos concretos. Matt y Dex insisten en leer o en mantener la comprensión del sistema. El propio Theo, en diciembre, escribe “Read code (yes really)”.",
-    ),
-    (
-        "La mantenibilidad ya no importa",
-        "Lauren lo argumenta en octubre. Dex define el slop como código difícil de cambiar, y en diciembre dice que los modelos no mantienen solos un código con el tiempo.",
-    ),
-    (
-        "Montar una software factory",
-        "El término cambia de significado entre autores y meses. Lauren y Dex terminan pidiendo hablar de técnicas concretas. Lo que sí se sostiene es la verificación, los checks y el juicio humano.",
-    ),
-    (
-        "El ranking de modelos de la semana",
-        "Los seis publican comparaciones que se contradicen de un mes a otro. No es un principio.",
-    ),
-    (
-        "Una skill o un producto concreto",
-        "grill-me, pstack, T3 Code, Grok Bot, HumanLayer y Claude Code son medios. El principio es lo que esas herramientas intentan conseguir.",
-    ),
-    (
-        "Lenguaje ubicuo de dominio",
-        "Matt lo sostiene de julio a noviembre. En los otros cinco casi no aparece como práctica propia. No cruza autores.",
-    ),
+    ("Revisión cruzada", "Distingue revisar en abstracto de correr una comprobación.", "review matiz"),
+    ("Saltarse el código", "Si el agente se atora, vuelve a leer e instrumentar la ruta.", "medir entender"),
+    ("Ignorar el mantenimiento", "Lauren también valora que un agente pueda mantener el código.", "mantener cambio"),
+    ("Fábrica de software", "Desglosa la etiqueta en pruebas y mediciones concretas.", "mutacion evaluar"),
+    ("Ranking de modelos", "Una evaluación depende de los casos y el esfuerzo elegido.", "medio ahorro"),
+    ("Una herramienta obligatoria", "Observa primero qué falta en tu flujo.", "inicio mapa"),
+    ("Un glosario para todo", "Pruébalo donde un término ambiguo sí cambia el resultado.", "glosario dominio"),
 ]
+
+CONTRASTS = {
+    "ciclo": "solo hay promesas. Con ella, puedes reproducir el resultado",
+    "entorno": "se acepta una entrada inválida. Con ella, se bloquea al escribir",
+    "prosa": "un manual viejo apunta a una ruta rota. Con ella, el mapa se comprueba",
+    "alinear": "se programa otra cosa. Con ella, se aclara el objetivo",
+    "juicio": "se activa un efecto irreversible. Con ella, una persona decide",
+    "palabra": "la captura engaña. Con ella, el trayecto revela el error",
+    "check": "el error regresa. Con ella, la prueba lo detecta",
+    "plan": "todo cuesta igual. Con ella, el esfuerzo depende del riesgo",
+}
 
 
 def _links(items: list[tuple[str, str]]) -> str:
     parts = []
     for label, href in items:
         parts.append(f'<a href="{html.escape(href)}">{html.escape(label)}</a>')
-    return '<p class="related">En la guía: ' + " · ".join(parts) + "</p>"
+    return '<p class="related">En la guía · ' + " · ".join(parts) + "</p>"
 
 
-def _strip(backing: dict[str, list[str]]) -> str:
+def _strip(evidence) -> str:
+    backing = {(s["handle"], s["month"]): s["url"] for s, _ in evidence}
     head = "".join(f"<th scope=\"col\">{html.escape(label)}</th>" for _, label in MONTHS)
     rows = []
     for handle, label in AUTHORS:
-        months = set(backing.get(handle, []))
         cells = []
         for month, month_label in MONTHS:
-            on = month in months
-            mark = "sí" if on else "·"
-            cls = "on" if on else "off"
-            cells.append(
-                f'<td class="{cls}"><span class="sr">{html.escape(label)} {html.escape(month_label)}: {"sí" if on else "no"}</span>'
-                f'<span aria-hidden="true">{mark}</span></td>'
-            )
+            url = backing.get((handle, month))
+            if url:
+                cells.append(f'<td class="on"><a href="{url}" aria-label="{label}, {month_label}, ver post">sí</a></td>')
+            else:
+                cells.append('<td class="off"><span class="sr">Sin cita seleccionada</span><span aria-hidden="true">·</span></td>')
         rows.append(f'<tr><th scope="row">{html.escape(label)}</th>{"".join(cells)}</tr>')
     return (
         '<div class="matrix"><table>'
-        "<caption>Autores y meses con evidencia de este principio</caption>"
+        "<caption>Cada sí abre un ejemplo. El punto indica que aquí no seleccionamos una cita.</caption>"
         f"<thead><tr><th scope=\"col\">Autor</th>{head}</tr></thead>"
         f"<tbody>{''.join(rows)}</tbody></table></div>"
     )
@@ -468,9 +396,8 @@ def _evidence(items: list[tuple[dict, str]], must_contain) -> str:
         must_contain(src, quote)
         blocks.append(
             '<figure class="quote">'
-            f"<blockquote>{html.escape(quote)}</blockquote>"
-            f'<figcaption><a href="{html.escape(src["url"])}" target="_blank" rel="noopener noreferrer">Post en X · @{html.escape(src["handle"])}</a> '
-            f'<a href="leer.html?f={html.escape(src["file"])}">Archivo .md</a></figcaption>'
+            f'<blockquote data-source="{src["status"]}">{html.escape(quote)}</blockquote>'
+            f'<figcaption>{links(src)}</figcaption>'
             "</figure>"
         )
     return '<div class="evidence">' + "".join(blocks) + "</div>"
@@ -485,31 +412,28 @@ def section_html(must_contain) -> str:
             raise SystemExit(f"principle {principle['name']} lacks cross-author evidence")
         cards.append(
             f'<article class="card principle" id="principio-{html.escape(principle["id"])}">'
-            f'<h3><span class="num">{index}</span>{html.escape(principle["name"])}</h3>'
+            + illustration(principle["name"], CONTRASTS[principle["id"]], "alterna ambos casos y compara el resultado")
+            + f'<h3><span class="num">{index}</span>{html.escape(principle["name"])}</h3>'
             f'<p class="statement">{html.escape(principle["statement"])}</p>'
             f'<p><span class="interp">(interpretación)</span> {html.escape(principle["why"])}</p>'
-            f'{_strip(principle["backing"])}'
+            f'<details><summary>Ver {len(principle["evidence"])} citas y matriz de fuentes</summary>'
+            f'{_strip(principle["evidence"])}'
             f'{_evidence(principle["evidence"], must_contain)}'
-            f'<p class="apply"><strong>Esta semana:</strong> {principle["apply"]}</p>'
+            '</details>'
+            f'<p class="apply"><strong>Esta semana</strong> · {principle["apply"]}</p>'
             f'{_links(principle["links"])}'
             "</article>"
         )
     discarded = "".join(
-        f"<li><strong>{html.escape(name)}.</strong> {html.escape(reason)}</li>"
-        for name, reason in DISCARDED
-    )
-    lead = (
-        "Principios que se sostienen aunque cambie el autor o el mes, y aunque los modelos mejoren. "
-        "No son trucos de una herramienta. Cada cita se copió del archivo guardado. "
-        '<span class="interp">(interpretación)</span> El orden sigue la fuerza de la evidencia: varios autores, y meses tempranos y tardíos.'
+        f"<li><strong>{html.escape(name)}.</strong> {html.escape(reason)}{refs(keys)}</li>"
+        for name, reason, keys in DISCARDED
     )
     return (
-        '<section id="principios">'
-        "<h2>Underlying Principles</h2>"
-        f'<p class="section-lead">{lead}</p>'
+        '<section class="topic" id="principios">'
+        '<!-- ilustracion: Las reglas se ponen a prueba. Sin ejemplos se presume consenso, con ellos se ve qué dijo cada autor. Interacción sugerida, selecciona autor y mes. -->'
+        '<details><summary><h2>Underlying Principles</h2></summary>'
+        '<p class="section-lead">Ocho principios para poner a prueba. Cada uno reúne citas de varios autores y meses. El orden es editorial (interpretación).</p>'
         + "".join(cards)
-        + '<article class="card"><h3>Candidatos fuertes que no se quedaron</h3>'
-        '<p><span class="interp">(interpretación)</span> Estos aparecieron con fuerza en la lectura, y se descartaron porque no cruzan autores o no se sostienen de julio a diciembre.</p>'
-        f'<ul class="checks">{discarded}</ul></article>'
-        "</section>"
+        + '<article class="card"><h3>Ideas que dependen del contexto</h3>'
+        f'<ul class="checks">{discarded}</ul></article></details></section>'
     )

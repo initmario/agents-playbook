@@ -1,42 +1,32 @@
 # Día 25 — Pasa una rutina a un evento
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: VECTOR ya te dijo cuándo debe despertar el flujo.
+Un evento puede despertar al agente cuando algo cambia. Ensaya el flujo en papel antes de programarlo.
 
-## La práctica
+## Pedido para el chat
 
-Una rutina es una tarea que corre sola. Lauren pide pasar rutinas a eventos, para que el bot despierte solo cuando hace falta. Un evento es un disparador: un mensaje, un commit o un correo.
+Solo lectura. Simula en una tabla un aviso válido, uno repetido, uno tardío y uno con el flujo apagado. Identifica cuándo se produciría un borrador. No programes automatizaciones. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Exige como máximo un borrador por evento válido y ninguno al apagar. Si no puedes reconocer un duplicado, detente.
+
+## Originales de referencia
 
 ```text
 ask your bot to convert your routines to event based ones so it only wakes when it needs to!
 ```
 
-## Dónde aplicarlo
-
-Grok Bot. Si todavía no tienes rutinas, crea una sola para el flujo del día 24 y pide que sea por evento.
-
-## Cómo sabes que funcionó
-
-La rutina tiene un disparador escrito. No corre cada hora sin motivo.
-
 ## Fuentes
 
 - Post: https://x.com/poteto/status/2127826975704088770
 - Archivo: `posts/poteto/2026-12-01-2127826975704088770.md`
+- Post: https://x.com/poteto/status/2107513933838065821
+- Archivo: `posts/poteto/2026-10-06-2107510472601985336.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Una rutina que despierta a cada rato gasta de más. La pasé a un evento.
+Si no hay evento claro, la rutina todavía no está lista. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Le pedí a Grok Bot el cambio que describe Lauren.
-
-**Qué contar:** Si no hay evento claro, la rutina todavía no está lista.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/poteto/status/2127826975704088770
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Pasa una rutina a un evento. Sin la práctica, cada aviso repite trabajo. Con ella, se filtra por identificador. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

@@ -1,14 +1,18 @@
 # Día 27 — Diseña un sitio con referencias
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: La meta del día 26 era de velocidad. Hoy el criterio es visual.
+Elige una referencia de diseño y dibuja dos variantes del mismo formulario. Mantén los mismos textos y datos.
 
-## La práctica
+## Pedido para el chat
 
-Rasmic parte de referencias, arma un sistema de diseño y luego pide construir. Un sistema de diseño es el juego de colores, tipos y espacios que se repite.
+Solo lectura. Propón dos distribuciones y una prueba a 360 px con teclado, estado de carga, error y reintento. Conserva los campos escritos. Devuelve solo el plan. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Pide a alguien que reintente un envío ficticio. Anota dónde pierde el foco o los datos y cuál variante lo evita.
+
+## Originales de referencia
 
 ```text
 Step 1: find inspo on mobbin
@@ -17,29 +21,15 @@ Step 3: tweak design system to liking (use paper comment feature)
 Step 4: tell agent to build
 ```
 
-## Dónde aplicarlo
-
-Un sitio de cliente. Si no tienes Mobbin o Paper, junta tres capturas de referencia y escribe el sistema en un archivo. Anota qué herramienta te faltó. (interpretación)
-
-## Cómo sabes que funcionó
-
-Hay un archivo con colores y tipos, y una pantalla construida a partir de eso. Compara la pantalla con la referencia.
-
 ## Fuentes
 
 - Post: https://x.com/Rasmic/status/2129614689327816756
 - Archivo: `posts/Rasmic/2026-12-06-2129614689327816756.md`
+- Post: https://x.com/mattpocockuk/status/2105573381265301884
+- Archivo: `posts/mattpocockuk/2026-10-01-2105563604384915639.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Antes de pedirle la pantalla al agente, junté referencias y un sistema chico.
+Si el agente diseña sin referencia, el resultado se parece a cualquier otro sitio. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Seguí los cuatro pasos de Rasmic en un sitio de cliente.
-
-**Qué contar:** Si el agente diseña sin referencia, el resultado se parece a cualquier otro sitio.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/Rasmic/status/2129614689327816756
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Diseña un sitio con referencias. Sin la práctica, se evalúa una foto. Con ella, se prueba el reintento. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

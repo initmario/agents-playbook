@@ -1,35 +1,37 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Día 23 — Delega una tarea de código desde Grok Bot</title>
+  <title>Día 23 — Delega un solo diagnóstico</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
-    <h1>Día 23 — Delega una tarea de código desde Grok Bot</h1>
-<p>Tiempo: 30-45 min.</p>
-<p>Se apoya en: La conexión del día 22 ya tiene que existir, o hoy solo dejas listo el pedido.</p>
-<h2>La práctica</h2>
-<p>Theo propone decirle a Grok Bot que llame a T3 Code. El post nombra Opus 5.5. Tú usas Codex o Claude. Copia la frase tal cual en tus notas y, en el pedido real, cambia solo el modelo. (interpretación)</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>Tell Grok Bot &quot;call T3 Code with Opus 5.5 for any task where it is applicable&quot;</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>Una tarea chica del sitio de cliente o del juego. Pide que Grok Bot la mande a T3 Code.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>La tarea apareció en T3 Code, o Grok Bot dijo por qué no pudo. No aceptes un “listo” sin el hilo.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/theo/status/2119994608516276256" target="_blank" rel="noopener noreferrer">https://x.com/theo/status/2119994608516276256</a></li><li>Archivo: <a href="leer.html?f=posts/theo/2026-11-09-2119994608516276256.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Le pedí a Grok Bot que mandara una tarea de código a T3 Code.</p>
-<p><strong>Qué intenté:</strong> Usé la idea del post de Theo y cambié el modelo por el que sí tengo.</p>
-<p><strong>Qué contar:</strong> Delegar sirve si puedo abrir el hilo y ver el trabajo.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/theo/status/2119994608516276256" target="_blank" rel="noopener noreferrer">https://x.com/theo/status/2119994608516276256</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Delega un solo diagnóstico. Sin la práctica, una orden se vuelve permanente. Con ella, se atiende un caso. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
+    <h1>Día 23 — Delega un solo diagnóstico</h1>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>30-45 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Guarda y recupera la posición del jugador.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Repite el envío sin crear dos solicitudes.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Compara el ticket con el registro de cargos.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Repite un lote con dos entregas distintas de cuatro cajas.</p>
+    <p>Abre un solo hilo de prueba. Sirve un hilo manual de T3 Code aunque no tengas Grok Bot.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Diagnostica únicamente el problema descrito. Devuelve el identificador disponible de la tarea, el repo, la versión y una hipótesis. No inicies otras tareas ni cambies la configuración. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Ubica el hilo correcto y verifica que no aparecieron tareas adicionales. Si falta un dato, márcalo como desconocido.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2119994608516276256">Tell Grok Bot &quot;call T3 Code with Opus 5.5 for any task where it is applicable&quot;</pre></details>
+    <div class="sources"><span><a href="https://x.com/theo/status/2119994608516276256" target="_blank" rel="noopener noreferrer">@theo · 2026-11-09</a> <a href="leer.html?f=posts/theo/2026-11-09-2119994608516276256.md&amp;id=2119994608516276256">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-23" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>¿En qué hilo quedó el diagnóstico y cómo acotaste la tarea? Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><nav class="switcher"><a href="dia-22.html">← Día 22</a>23 de 30<a href="dia-24.html">Día 24 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

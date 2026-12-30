@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,27 +9,29 @@
 </head>
 <body>
   <main class="wrap plan">
-    <p><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></p>
+    <nav><a href="index.html">Volver a la guía</a> · <a href="plan.html">Plan de 30 días</a></nav>
+    <!-- ilustracion: Repaso: ¿puedes retomar el trabajo mañana?. Sin la práctica, reinicias desde cero. Con ella, retomas la decisión. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
     <h1>Día 14 — Repaso: ¿puedes retomar el trabajo mañana?</h1>
-<p>Tiempo: 20-30 min.</p>
-<p>Se apoya en: Repaso ligero de los días 8 a 13.</p>
-<h2>La práctica</h2>
-<p>Cierra la sesión de hoy. Mañana, o en diez minutos, abre una nueva y apunta al documento de decisiones. No pegues otra vez todo el chat.</p>
-<h2>Copia esto</h2>
-<div class="prompt"><div class="prompt-bar"><span>Copia esto</span><button class="copy" type="button" data-copy>Copiar</button></div><pre>2b. You can also just @-mention the artifacts that matter in a new session</pre></div>
-<h2>Dónde aplicarlo</h2>
-<p>La sesión nueva del juego. Menciona <code>docs/decisiones.md</code> o <code>docs/DESIGN.md</code>.</p>
-<h2>Cómo sabes que funcionó</h2>
-<p>El agente resumió las decisiones leyendo el archivo. Anota qué faltó en el documento.</p>
-<h2>Fuentes</h2>
-<ul><li>Post: <a href="https://x.com/dexhorthy/status/2107211004132368843" target="_blank" rel="noopener noreferrer">https://x.com/dexhorthy/status/2107211004132368843</a></li><li>Archivo: <a href="leer.html?f=posts/dexhorthy/2026-10-05-2107211004132368843.md">Archivo .md</a></li></ul>
-<h2>Semilla para X</h2>
-<p><strong>Gancho:</strong> Probé si una sesión nueva puede seguir sin que yo le cuente todo otra vez.</p>
-<p><strong>Qué intenté:</strong> Abrí un chat nuevo y le pasé solo el archivo de decisiones.</p>
-<p><strong>Qué contar:</strong> Si tuvo que adivinar, el archivo todavía no alcanza.</p>
-<p><strong>Tu resultado:</strong> [TU RESULTADO: captura / número / error]</p>
-<p><strong>Crédito:</strong> <a href="https://x.com/dexhorthy/status/2107211004132368843" target="_blank" rel="noopener noreferrer">https://x.com/dexhorthy/status/2107211004132368843</a></p>
-<p>Esto es una semilla, no el post final.</p>
+    <div class="switcher"><label hidden data-picker>Proyecto <select data-project><option value="juego">Tapachula 3D</option><option value="sitio">Sitio de cliente</option><option value="pos">POS del restaurante</option><option value="tacsa">TACSA</option></select></label><span>20-30 min · Práctica (interpretación)</span></div>
+    <p class="note" data-mission="juego"><strong>Tapachula 3D</strong> · Anota qué puede tapar la cámara.</p><p class="note" data-mission="sitio"><strong>Sitio de cliente</strong> · Conserva el nombre al reintentar.</p><p class="note" data-mission="pos"><strong>POS del restaurante</strong> · Define qué significa pendiente.</p><p class="note" data-mission="tacsa"><strong>TACSA</strong> · Aclara cuándo una caja queda disponible.</p>
+    <p>Oculta la implementación y comparte solo la decisión y un requisito nuevo.</p>
+    <h2>Pedido para el chat</h2>
+    <p class="note">Primero comparte el caso de tu proyecto en una copia local. Omite secretos y datos de clientes.</p>
+    <div class="prompt"><div class="prompt-bar"><span>Para el chat · (interpretación)</span>
+    <button class="copy" type="button" data-copy>Copiar pedido</button></div><pre>Solo lectura. Usa la nota para proponer un cambio compatible con la decisión. Dime qué probarías antes y después y qué te falta saber. Usa datos ficticios. No publiques ni uses servicios externos.</pre></div>
+    <h2>Cómo sabes que funcionó</h2>
+    <p>Mide cuánto tardas en retomar el trabajo. Repite la prueba anterior y señala si el cambio propuesto la respetaría.</p>
+    <details class="original"><summary>Ver originales · pueden pedir más permisos</summary>
+    <pre data-source="2107211004132368843">2b. You can also just @-mention the artifacts that matter in a new session</pre></details>
+    <div class="sources"><span><a href="https://x.com/dexhorthy/status/2107211004132368843" target="_blank" rel="noopener noreferrer">@dexhorthy · 2026-10-05</a> <a href="leer.html?f=posts/dexhorthy/2026-10-05-2107211004132368843.md&amp;id=2107211004132368843">Leer aquí</a></span></div>
+    <form class="journal card" data-log="dia-14" hidden>
+    <h3>Mi bitácora · <span data-name></span></h3>
+    <p class="note">Solo en este navegador. Usa referencias sin datos privados. Tú evalúas la prueba.</p>
+    <label>Evidencia o bloqueo <input name="proof" maxlength="300" required placeholder="Ej. La segunda entrada sumó 8 en vez de 4"></label>
+    <label>Siguiente paso <input name="next" maxlength="200" required placeholder="Ej. Repetir con dos folios distintos"></label>
+    <label>Resultado <select name="state"><option>En curso</option><option>Bloqueado</option><option>Demostrado</option></select></label>
+    <button>Guardar avance</button> <output aria-live="polite"></output></form>
+    <details><summary>Nota opcional para X</summary><p>Si tuvo que adivinar, el archivo todavía no alcanza. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.</p></details><details class="card"><summary>Reto sorpresa · Entrega el contexto</summary><p>Deja una decisión de diseño del sitio y una prueba que otro hilo pueda repetir. El cliente usa un nombre de 60 caracteres. ¿Puedes completar el formulario en el celular?</p><div class="sources"><span><a href="https://x.com/dexhorthy/status/2107211004132368843" target="_blank" rel="noopener noreferrer">@dexhorthy · 2026-10-05</a> <a href="leer.html?f=posts/dexhorthy/2026-10-05-2107211004132368843.md&amp;id=2107211004132368843">Leer aquí</a></span><span><a href="https://x.com/Rasmic/status/2129614689327816756" target="_blank" rel="noopener noreferrer">@Rasmic · 2026-12-06</a> <a href="leer.html?f=posts/Rasmic/2026-12-06-2129614689327816756.md&amp;id=2129614689327816756">Leer aquí</a></span></div></details><nav class="switcher"><a href="dia-13.html">← Día 13</a>14 de 30<a href="dia-15.html">Día 15 →</a></nav>
   </main>
   <script src="app.js"></script>
 </body>

@@ -1,14 +1,18 @@
-# Día 18 — Pide /show-me antes de revisar
+# Día 18 — Dibuja la ruta con o sin /show-me
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Ya tienes pruebas. Hoy pides que el agente te explique el cambio para revisarlo más rápido.
+Usa /show-me si ya lo tienes. También sirve un dibujo en papel.
 
-## La práctica
+## Pedido para el chat
 
-show-me es una skill de Dex. Sirve para que el agente te muestre el estado, no solo un diff largo.
+Solo lectura. Traza entrada, decisión y efecto de una ruta concreta. Vincula cada paso con un archivo y una línea. Señala qué parte falta comprobar. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Abre el archivo de la última flecha y comprueba su efecto en la app. Corrige el diagrama si difiere.
+
+## Originales de referencia
 
 ```text
 npx skills add humanlayer/skills --skill show-me
@@ -18,14 +22,6 @@ npx skills add humanlayer/skills --skill show-me
 After installing the skill, invoke /show-me or ask the agent to use the show-me skill. Point it at a route, service, feature, pull request, or current topic, or just use it to ask the model to restate a question or statement.
 ```
 
-## Dónde aplicarlo
-
-El repo del cambio de esta semana. Instala la skill y apunta /show-me al flujo que cambiaste.
-
-## Cómo sabes que funcionó
-
-Recibiste una explicación que puedes contrastar con la app. Si el comando de instalación falla, guarda el error.
-
 ## Fuentes
 
 - Post: https://x.com/dexhorthy/status/2107557043565666502
@@ -33,16 +29,8 @@ Recibiste una explicación que puedes contrastar con la app. Si el comando de in
 - Post: https://x.com/dexhorthy/status/2087569590268391897
 - Archivo: `posts/dexhorthy/2026-08-12-2087569590268391897.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Antes de revisar el diff, le pedí al agente que me muestre el cambio.
+Si la explicación no coincide con la app, el diff todavía no está listo. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Instalé show-me y lo apunté al flujo de esta semana.
-
-**Qué contar:** Si la explicación no coincide con la app, el diff todavía no está listo.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/dexhorthy/status/2107557043565666502
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Dibuja la ruta con o sin /show-me. Sin la práctica, el dibujo inventa una flecha. Con ella, la app confirma la ruta. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

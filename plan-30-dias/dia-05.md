@@ -1,14 +1,18 @@
 # Día 05 — Cuando corrijas, quita la causa
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: Ya corregiste al agente en los días anteriores. Hoy esa corrección no se queda solo en el chat.
+Elige una corrección real o introduce un dato inválido en una copia desechable.
 
-## La práctica
+## Pedido para el chat
 
-Lauren ordena qué hacer cuando tienes que intervenir. Lo más valioso es que el error ya no pueda pasar. Lo menos valioso es que un humano lo vuelva a cazar.
+Solo lectura. Busca la causa de este fallo. Compara impedirlo con un tipo, una regla automática o una prueba. Propón la alternativa más pequeña. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Demuestra que la entrada incorrecta se rechaza y que una válida todavía pasa. Si falta la defensa, guarda el caso para el día 19.
+
+## Originales de referencia
 
 ```text
 in order of value:
@@ -18,29 +22,13 @@ in order of value:
 4. have humans review the code to catch it (ngmi)
 ```
 
-## Dónde aplicarlo
-
-Toma la última corrección que le hiciste al agente en el juego o en un sitio de cliente. CI es la revisión automática que corre en cada cambio. Un lint es una regla que marca código malo.
-
-## Cómo sabes que funcionó
-
-Elegiste uno de los cuatro niveles y dejaste algo escrito: un test, un lint, una skill o una nota de por qué hoy solo pudiste revisarlo a mano.
-
 ## Fuentes
 
 - Post: https://x.com/poteto/status/2089067865098113024
 - Archivo: `posts/poteto/2026-08-16-2089067865098113024.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Cada vez que corrijo al agente, intento que esa corrección no haga falta otra vez.
+Revisar a mano queda al final. Primero va un cambio que el error ya no pueda repetir. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Apliqué el orden de Lauren a un error real de esta semana.
-
-**Qué contar:** Revisar a mano queda al final. Primero va un cambio que el error ya no pueda repetir.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/poteto/status/2089067865098113024
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Cuando corrijas, quita la causa. Sin la práctica, regresa el mismo error. Con ella, la regla lo bloquea. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

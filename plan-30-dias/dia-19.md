@@ -1,42 +1,32 @@
 # Día 19 — Convierte un bug pasado en un check
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: El día 5 pidió no repetir la corrección. Hoy eso se vuelve un check.
+La integración continua (CI) ejecuta comprobaciones automáticas. El objetivo del post es ambicioso. Boris reportó alrededor de 30 a 40 % en su caso. Aquí basta una regresión.
 
-## La práctica
+## Pedido para el chat
 
-Un check de CI corre solo. Boris pide mirar bugs pasados y agregar la revisión que los habría frenado. Hoy haz uno, no el 90%. El 90% es la meta del prompt, no la de estos 45 minutos. (interpretación)
+Solo en local. En la copia desechable, reproduce solo el fallo que te describí. Añade una prueba que falle por esa causa, aplica el arreglo mínimo y repite. Muestra ambas salidas y el diff. Detente si no logras reproducirlo. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Desactiva solo el arreglo en la copia. La prueba debe fallar otra vez. Restáuralo y confirma que también pasa el control válido.
+
+## Originales de referencia
 
 ```text
 Look at every past bug and regression, and implement the ci checks that would have prevented them. Prefer simple checks like using types and lint rules where possible. Make sure your fixes are robust and won’t quickly regress as the codebase evolves. Hill climb until you find the guardrails that would have prevented 90% of past breakages.
 ```
 
-## Dónde aplicarlo
-
-Elige un bug que ya te pasó en el juego o en un cliente. Si no hay CI, corre el check en tu máquina y anótalo.
-
-## Cómo sabes que funcionó
-
-Reintrodujiste el bug a propósito en una copia y el check falló. Luego lo quitaste.
-
 ## Fuentes
 
 - Post: https://x.com/bcherny/status/2136639215517786301
 - Archivo: `posts/bcherny/2026-12-25-2136639215517786301.md`
+- Post: https://x.com/poteto/status/2130046873268334977
+- Archivo: `posts/poteto/2026-12-07-2130046873268334977.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Tomé un bug que ya me había pasado y le puse un check.
+El check sirve si falla cuando el bug vuelve. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Usé el prompt de Boris y me quedé con un solo check que sí pude probar.
-
-**Qué contar:** El check sirve si falla cuando el bug vuelve.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/bcherny/status/2136639215517786301
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Convierte un bug pasado en un check. Sin la práctica, el fallo se escapa. Con ella, el control falla y vuelve a pasar. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->

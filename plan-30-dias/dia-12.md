@@ -1,14 +1,18 @@
 # Día 12 — Escribe una decisión de diseño
 
-Tiempo: 30-45 min.
+30-45 min · Práctica (interpretación)
 
-Se apoya en: El documento del día 10 puede crecer. Hoy separas el diseño.
+Prepara dos tomas de la cámara o dos versiones del formulario. Decide qué debe permanecer visible.
 
-## La práctica
+## Pedido para el chat
 
-Boris guarda principios en archivos del repo. DESIGN.md es el de diseño. Un principio es una regla que usas para decidir, no un tutorial.
+Solo lectura. Redacta una regla de diseño que descarte una de las variantes que te mostré. Explica qué observar y qué dato te haría cambiar de decisión. Usa datos ficticios. No publiques ni uses servicios externos.
 
-## Copia esto
+## Cómo sabes que funcionó
+
+Señala el punto exacto donde una variante rompe la regla. Anota la decisión para el relevo.
+
+## Originales de referencia
 
 ```text
 - docs/PRODUCT.md
@@ -16,29 +20,13 @@ Boris guarda principios en archivos del repo. DESIGN.md es el de diseño. Un pri
 - docs/SECURITY.md
 ```
 
-## Dónde aplicarlo
-
-Juego de Tapachula. Crea `docs/DESIGN.md` con tres decisiones visuales, por ejemplo escala de las calles o qué no debe tapar la cámara.
-
-## Cómo sabes que funcionó
-
-El archivo existe. En la siguiente sesión, el agente citó una de esas decisiones sin que se la repitieras de memoria.
-
 ## Fuentes
 
 - Post: https://x.com/bcherny/status/2135821797371326959
 - Archivo: `posts/bcherny/2026-12-23-2135821781680509089.md`
 
-## Semilla para X
+## Nota opcional para X
 
-**Gancho:** Puse las decisiones de diseño del juego en un archivo, no en el chat.
+Si el agente no lee el archivo, el enlace desde AGENTS.md todavía falta. Eso lo anoto. Cuenta con tus palabras qué intentaste y qué pasó. Acredita las fuentes de arriba y omite datos privados.
 
-**Qué intenté:** Escribí docs/DESIGN.md con tres reglas del juego de Tapachula.
-
-**Qué contar:** Si el agente no lee el archivo, el enlace desde AGENTS.md todavía falta. Eso lo anoto.
-
-**Tu resultado:** [TU RESULTADO: captura / número / error]
-
-**Crédito:** https://x.com/bcherny/status/2135821797371326959
-
-Esto es una semilla, no el post final.
+<!-- ilustracion: Escribe una decisión de diseño. Sin la práctica, gana el gusto personal. Con ella, una regla separa las variantes. Interacción sugerida, alterna ambos casos y predice el resultado antes de revelarlo. -->
