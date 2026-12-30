@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 382" class="blueprint" role="img" aria-label="La skill pulsa el botón de una app y guarda una captura del resultado.">
+  <defs>
+    <marker id="probe-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="currentColor"/>
+    </marker>
+    <g id="app-ui">
+      <rect width="195" height="134" rx="6" fill="var(--paper)"/>
+      <path d="M0 21V6Q0 0 6 0h183q6 0 6 6v15Z" fill="var(--wash)"/>
+      <circle cx="11" cy="11" r="3" fill="currentColor" stroke="none"/><circle cx="22" cy="11" r="3"/><circle cx="33" cy="11" r="3"/>
+      <rect x="49" y="6" width="114" height="10" rx="4" fill="var(--paper)"/>
+      <path d="M177 7h9m-9 4h9m-9 4h9"/>
+      <rect x="14" y="35" width="70" height="84" rx="3" fill="var(--wash)"/>
+      <circle cx="60" cy="57" r="9" fill="var(--side)"/>
+      <path d="M14 97 41 64 68 103 78 90 84 97v19q0 3-3 3H17q-3 0-3-3z" fill="var(--side)"/>
+      <path d="M102 40h61" stroke-width="6"/>
+      <path d="M100 54h78m-78 8h62m-62 8h71m-71 8h45"/>
+      <rect x="100" y="86" width="83" height="29" rx="5" fill="currentColor" stroke="none"/>
+      <path d="M130 100h23m-9-8 9 8-9 8" stroke="var(--paper)" stroke-width="3" fill="none"/>
+    </g>
+    <g id="probe-rim">
+      <path d="M-26 0a26 12 0 0 0 52 0v7a26 12 0 0 1-52 0z" fill="var(--side)"/>
+      <path d="M-26 0a26 12 0 1 1 52 0a26 12 0 1 1-52 0" fill="var(--wash)"/>
+    </g>
+    <g id="bolt">
+      <ellipse rx="6" ry="3.2" fill="var(--wash)"/><path d="M-3-1.4 3 1.4"/>
+    </g>
+  </defs>
+
+  <!-- Registrador y salida de papel -->
+  <path d="M127 260v16q0 5 6 8l183 82q6 3 12 0l122-66q6-3 6-8v-16" class="wash"/>
+  <path d="M322 351v17l6-2 122-66q6-3 6-8v-16Z" class="side"/>
+  <g transform="matrix(1 .45 -1 .54 261 188)">
+    <rect width="195" height="134" rx="6" class="surface"/>
+    <rect x="10" y="10" width="175" height="114" rx="4" class="wash"/>
+    <path d="M25 71h144M25 78h144M25 85h144M25 92h144" class="fine"/>
+    <rect x="29" y="99" width="136" height="13" rx="4" class="side"/>
+    <path d="M38 105h118" stroke-width="3"/>
+  </g>
+  <use href="#bolt" x="145" y="260"/><use href="#bolt" x="322" y="338"/><use href="#bolt" x="437" y="275"/>
+  <g transform="matrix(1 .45 0 1 136 268)">
+    <rect width="134" height="10" rx="3" class="ink"/>
+    <circle cx="157" cy="6" r="3.4" class="side"/><circle cx="169" cy="6" r="3.4" class="ink"/>
+  </g>
+  <g transform="matrix(1 -.54 0 1 353 341)" stroke-width="2">
+    <path d="M0 0v8M5 0v8M10 0v8M15 0v8M20 0v8M25 0v8M30 0v8M35 0v8M40 0v8M45 0v8M50 0v8M55 0v8M60 0v8M65 0v8"/>
+  </g>
+  <g transform="matrix(1 .45 -1 .54 160 283)">
+    <path class="surface" d="M0 0h90v76H0z"/>
+    <use href="#app-ui" transform="translate(6 6) scale(.4)" stroke-width="3"/>
+    <path d="M6 66h27m3 0h7" stroke-width="2"/>
+    <g data-fade="" data-range=".93 1">
+      <circle cx="76" cy="59" r="17" class="ink"/>
+      <path d="M67 59l6 6 12-13" stroke="var(--paper)" stroke-width="4"/>
+    </g>
+  </g>
+  <g data-fade="" data-range=".95 0" class="guide">
+    <path d="M145 188v72m177 6v72m115-136v73"/>
+  </g>
+
+  <!-- La ventana baja hasta el registrador -->
+  <g data-move="0 56" data-range=".28 .95">
+    <path d="M127 188v8q0 4 6 7l183 82q6 3 12 0l122-66q6-3 6-8v-8" class="side"/>
+    <path d="M322 278v9l6-2 122-66q6-3 6-8v-8Z" class="deep"/>
+    <use href="#app-ui" transform="matrix(1 .45 -1 .54 261 116)"/>
+  </g>
+  <path class="guide" d="M304 192v42" data-fade="" data-range=".3 0"/>
+  <!-- Sonda de la skill -->
+  <g data-move="0 98">
+    <g transform="translate(304 0)">
+      <path d="M-5 153v35l5 6 5-6v-35" class="wash"/>
+      <path class="ink" d="M-5 184v4l5 6 5-6v-4z"/>
+      <path class="side" d="M-13 131v22a13 6 0 0 0 26 0v-22"/>
+      <path class="fine" d="M-13 143a13 6 0 0 0 26 0m-26 5a13 6 0 0 0 26 0"/>
+      <path class="surface" d="M-20 106v25a20 10 0 0 0 40 0v-25"/>
+      <path class="side" d="M6 114v26q14-2 14-9v-25"/>
+      <use href="#probe-rim" y="115"/>
+      <path d="M-22 49v67a22 10 0 0 0 44 0V49z" class="surface"/>
+      <path d="M6 55v70q16-2 16-9V49z" class="side"/>
+      <path d="M-22 95a22 10 0 0 0 44 0v15a22 10 0 0 1-44 0z" class="ink"/>
+      <path d="M-16 65v23m5-20v23m5-22v23m5-22v23m5-23v23m5-24v23m5-26v23m5-26v23"/>
+      <use href="#probe-rim" y="43"/>
+      <path d="M-18 23v19a18 8 0 0 0 36 0V23Z" class="side"/>
+      <ellipse cy="23" rx="18" ry="8" class="wash"/>
+      <path class="fine" d="M-18 30a18 8 0 0 0 36 0m-36 5a18 8 0 0 0 36 0"/>
+      <ellipse cy="23" rx="10" ry="4.6" class="ink"/>
+    </g>
+  </g>
+  <g data-fade="" data-range=".4 0">
+    <g class="label">
+      <text x="139" y="84">SKILL</text>
+      <text x="507" y="193">APP</text>
+      <text x="15" y="311">CAPTURA</text>
+    </g>
+    <g marker-end="url(#probe-arrow)" stroke-width="1">
+      <path d="M202 79h72"/><path d="M496 188h-64"/><path d="M92 306h18"/>
+    </g>
+  </g>
+</svg>

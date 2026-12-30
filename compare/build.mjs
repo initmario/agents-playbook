@@ -29,7 +29,7 @@ function pair(id, index, title, concept, anatomy, manual) {
       <h2><span>${index}</span>${title}</h2>
       <p>${concept}</p>
     </div>
-    <div class="pair">${figure("A", "Anatomy", ...anatomy)}${manual ? figure("B", "SVG a mano", ...manual) : ""}
+    <div class="pair">${figure("A", "Anatomy", ...anatomy)}${figure("B", "SVG a mano", ...manual)}
     </div>
   </section>`;
 }
@@ -65,7 +65,7 @@ const page = `<!DOCTYPE html>
     ["Ensamblar el agente", ["Despiece", "En proceso", "Ensamblado"], read("empieza.svg")])}
   ${pair("verificar", "02", "Verificar el trabajo", "Probar la app y guardar evidencia con una skill.",
     ["Ejecutar la prueba", ["Preparado", "Probando", "Verificado"], verify()],
-    null)}
+    ["Ejecutar la prueba", ["Preparado", "Probando", "Verificado"], read("verificar.svg")])}
 </main>
 </body>
 </html>

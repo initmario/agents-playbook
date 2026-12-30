@@ -4,16 +4,16 @@
       <path d="M0 0 6 3 0 6Z" fill="currentColor"/>
     </marker>
     <g id="socket">
-      <ellipse rx="6" ry="3.1" class="surface"/>
-      <ellipse rx="3" ry="1.5" class="ink"/>
+      <ellipse rx="6" ry="3.1" fill="var(--paper)"/>
+      <ellipse rx="3" ry="1.5" fill="currentColor" stroke="none"/>
     </g>
     <g id="pins" stroke-width="2.2">
       <path d="M0 0v6m5-6v6m5-6v6m5-6v6m5-6v6m5-6v6m5-6v6m5-6v6"/>
     </g>
     <g id="memory">
-      <path d="M0 0h32v10H0z" class="side"/>
+      <path d="M0 0h32v10H0z" fill="var(--side)"/>
       <path d="M3-2v2m5-2v2m5-2v2m5-2v2m5-2v2m5-2v2M3 10v2m5-2v2m5-2v2m5-2v2m5-2v2m5-2v2"/>
-      <circle cx="4" cy="5" r="1.5" class="ink"/>
+      <circle cx="4" cy="5" r="1.5" fill="currentColor" stroke="none"/>
     </g>
     <path id="fins" stroke-width="2.1" d="M0 0v21M4 0v21M8 0v21M12 0v21M16 0v21M20 0v21M24 0v21M28 0v21M32 0v21M36 0v21M40 0v21"/>
   </defs>
